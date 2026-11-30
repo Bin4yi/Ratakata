@@ -18,7 +18,7 @@ Welcome, team. This is how Ratakata is built. Ratakata takes a rural Sri Lankan 
 
 ### s02 — Five layers
 
-Here is the big picture: five layers. At the top, the phone: a Next.js progressive web app. Below it, API routes that check every input with zod. Then the AI layer: a router that talks to Meta first, and OpenAI as a fallback. Then the data: UN Comtrade trade numbers, HS codes, and a cited knowledge base. And at the bottom, Google Cloud Run. The rule of thumb: anything that must be exact is plain code. Anything that needs language or judgement is AI.
+Here is the big picture: five layers. At the top, the phone: a Next.js progressive web app. Below it, API routes that check every input with zod. Then the AI layer: a router that talks to Meta first, with a second Meta model and OpenAI as backups. Then the data: UN Comtrade trade numbers, HS codes, and a cited knowledge base. And at the bottom, Google Cloud Run. The rule of thumb: anything that must be exact is plain code. Anything that needs language or judgement is AI.
 
 ### s03 — The phone
 
@@ -26,7 +26,7 @@ The front end is Next.js sixteen, with React nineteen and TypeScript. Tailwind's
 
 ### s04 — The AI router
 
-Now, the most important file: the AI router. Every AI request goes through one function. It tries the Meta model first, with a thirty second timeout and one retry. The answer must be JSON that passes a zod schema. If not, the model gets one chance to fix it. If Meta still fails, OpenAI answers. And if everything fails, demo fixtures answer, so the app never breaks.
+Now, the most important file: the AI router. Every AI request goes through one function. It tries the Meta model first, with a thirty second timeout and one retry. The answer must be JSON that passes a zod schema. If not, the model gets one chance to fix it. If it still fails, a second Meta model answers, and then OpenAI. And if everything fails, demo fixtures answer, so the app never breaks.
 
 ### s05 — Step 1 · Discover
 

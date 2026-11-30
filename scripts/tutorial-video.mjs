@@ -65,7 +65,7 @@ const S = {
     ...[
       ["Phone · Next.js PWA", "phone", C.maroon],
       ["API routes · zod", "API", C.ink],
-      ["AI router · Meta → OpenAI", "AI layer", C.teal],
+      ["AI router · Meta → backups", "AI layer", C.teal],
       ["Data · Comtrade · HS · knowledge", "data", C.saffron],
       ["Google Cloud Run", "bottom", C.leaf],
     ].flatMap(([label, cue, color], i) => [
@@ -99,7 +99,9 @@ const S = {
     { t: "note", x: 1210, y: 340, w: 560, h: 120, rot: -2, color: C.note, text: "JSON ✓ zod schema", cue: "zod" },
     { t: "text", x: 1210, y: 480, w: 600, size: 40, color: C.maroon, text: "invalid → “fix your JSON” once", cue: "fix" },
     { t: "arrow", x1: 955, y1: 400, x2: 955, y2: 600, color: C.maroon, cue: "still fails" },
-    { t: "box", x: 730, y: 610, w: 450, h: 130, color: C.saffron, label: "OpenAI · gpt-5-nano", cue: "OpenAI" },
+    { t: "box", x: 730, y: 610, w: 450, h: 130, color: C.teal, label: "Meta · muse-spark 1.2", cue: "second Meta" },
+    { t: "arrow", x1: 1190, y1: 675, x2: 1300, y2: 675, color: C.maroon, cue: "then OpenAI" },
+    { t: "box", x: 1310, y: 610, w: 460, h: 130, color: C.saffron, label: "OpenAI · gpt-5-nano", cue: "then OpenAI" },
     { t: "arrow", x1: 955, y1: 750, x2: 955, y2: 860, color: C.maroon, cue: "everything fails" },
     { t: "box", x: 730, y: 870, w: 450, h: 120, color: C.leaf, label: "demo fixtures", cue: "demo" },
     { t: "img", src: "wali-thinking.png", x: 150, y: 640, w: 300, h: 300, frame: false, cue: "most important" },
