@@ -1,0 +1,82 @@
+// Ratakata data model.
+// SQLite for local dev and the demo container. To use PostgreSQL (e.g. Cloud SQL), change
+// `provider` to "postgresql" and set DATABASE_URL — no app code changes (JSON is stored as text).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id         String    @id
+  name       String
+  role       String    // "maker" | "officer"
+  pinHash    String?
+  district   String?
+  locale     String    @default("si")
+  officerId  String?
+  officer    User?     @relation("OfficerMakers", fields: [officerId], references: [id])
+  makers     User[]    @relation("OfficerMakers")
+  projects   Project[]
+  drafts     Draft[]
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+}
+
+model Project {
+  id         String   @id
+  userId     String
+  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title      String
+  productKey String
+  hsCode     String
+  slug       String   @unique
+  // JSON: idea, checklist, listing, price inputs, etc.
+  data       String   @default("{}")
+  stepsDone  Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  drafts     Draft[]
+}
+
+model Draft {
+  id                   String          @id
+  userId               String
+  user                 User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  projectId            String?
+  project              Project?        @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  kind                 String          // listing | reply | poster | animated | story
+  content              String          // JSON
+  status               String          @default("pending") // pending | approved | rejected
+  editedBeforeApproval Boolean         @default(false)
+  provider             String?
+  createdAt            DateTime        @default(now())
+  decidedAt            DateTime?
+  events               ApprovalEvent[]
+}
+
+model ApprovalEvent {
+  id      String   @id @default(cuid())
+  draftId String
+  draft   Draft    @relation(fields: [draftId], references: [id], onDelete: Cascade)
+  action  String   // created | edited | approved | rejected
+  at      DateTime @default(now())
+}
+
+model AiCallLog {
+  id            String   @id @default(cuid())
+  task          String
+  provider      String
+  model         String
+  latencyMs     Int
+  fellBack      Boolean
+  attempts      String
+  inputTokens   Int?
+  outputTokens  Int?
+  promptVersion String
+  at            DateTime @default(now())
+}
