@@ -60,6 +60,22 @@ Command Prompt: use `copy .env.example .env` instead of `Copy-Item`.
 
 Then open **Settings → Load Kamala's demo story** to fill every step with the demo.
 
+## How to test (team)
+
+Full guide with a step-by-step checklist: **[docs/TESTING.md](docs/TESTING.md)**.
+
+| I want to… | Do this |
+|---|---|
+| See the app with **no keys, no cost** | `.env`: `DEMO_MODE=true` → `npm run dev` → http://localhost:3000 → Settings → *Load Kamala's demo story* |
+| Test the **real AI (live)** | `.env`: `META_API_KEY=…`, `DEMO_MODE=false` → `npm run dev` → check http://localhost:3000/api/health says `demoMode: false` → Settings → turn on *Show AI details* to see **which model answered** |
+| Check every AI task from the terminal | `npm run smoke -- --full` (each line should say `✓ … meta`) |
+| Prove the fallback | `$env:AI_FORCE_FAIL="meta"; npm run dev` → answers now come from **meta-backup** |
+| Test on **my phone** | Same Wi-Fi: `npm run dev -- -H 0.0.0.0`, open `http://<your PC's IPv4>:3000` on the phone (`ipconfig` shows the IP). For install/offline use USB + `chrome://inspect` port forwarding — see the guide. |
+| Run the **automated tests** (free) | `npm test` (unit) · `npm run test:e2e` (Playwright on 6 phone/tablet/desktop sizes) |
+| Watch the e2e tests as a **video** | See *Automated tests* in [docs/TESTING.md](docs/TESTING.md) → `docs/e2e-video/ratakata-e2e-tests.mp4` |
+
+Sample buyer messages for the scam check, the demo officer login (**Nimal / 1234**) and troubleshooting are in the guide.
+
 ## Environment variables
 
 | Variable | Purpose |
@@ -130,7 +146,7 @@ Google Cloud Run (`asia-south1`) with Secret Manager: see [docs/DEPLOY.md](docs/
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Ethics](docs/ETHICS.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [Assets](docs/ASSETS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Deploy](docs/DEPLOY.md) · [Decisions](DECISIONS.md) · [Team tutorial](docs/TUTORIAL.md)
+[Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Ethics](docs/ETHICS.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [Assets](docs/ASSETS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Deploy](docs/DEPLOY.md) · [Testing](docs/TESTING.md) · [Decisions](DECISIONS.md) · [Team tutorial](docs/TUTORIAL.md)
 
 ## Troubleshooting
 

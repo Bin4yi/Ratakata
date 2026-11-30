@@ -6,6 +6,9 @@ const withNextIntl = createNextIntlPlugin("./i18n/request.ts");
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  // Lets teammates open the dev server from a phone on the same Wi-Fi (http://<PC-IP>:3000).
+  // Dev only; private network ranges, one wildcard per IP label.
+  allowedDevOrigins: ["192.168.*.*", "10.*.*.*", "172.*.*.*"],
   serverExternalPackages: ["sharp", "@prisma/client"],
   turbopack: {
     rules: {
