@@ -19,6 +19,7 @@ flowchart TB
   subgraph AI["3 · AI / model layer"]
     router["Router: order, timeout, retry, JSON repair, logging"]
     meta["Meta Model API<br/>muse-spark-1.3 (primary)"]
+    metab["Meta muse-spark-1.2<br/>(backup)"]
     oai["OpenAI gpt-5-nano<br/>(fallback)"]
     demo["Demo fixtures<br/>(always last)"]
     emb["OpenAI embeddings<br/>(knowledge index, build time + query)"]
@@ -42,7 +43,8 @@ flowchart TB
   svc --> plain
   svc --> router
   router --> meta
-  router -- "on failure" --> oai
+  router -- "on failure" --> metab
+  metab -- "on failure" --> oai
   router -- "on failure / Demo Mode" --> demo
   svc --> comtrade & hs & kb
   kb --> emb
@@ -66,7 +68,7 @@ Route handlers are thin: validate with zod (`lib/ai/schemas.ts`), call a service
 
 `lib/ai/router.ts` is the only door to a model.
 
-1. Provider order from `AI_PROVIDER_ORDER` (default `meta,openai`); Demo fixtures are always appended last. No keys or `DEMO_MODE=true` → Demo only.
+1. Provider order from `AI_PROVIDER_ORDER` (default `meta,meta-backup,openai`: Meta `muse-spark-1.3`, then Meta `muse-spark-1.2`, then OpenAI); Demo fixtures are always appended last. No keys or `DEMO_MODE=true` → Demo only.
 2. Per call: 30 s timeout, one retry on HTTP 429/5xx, then the next provider.
 3. Every task asks for **JSON**; the reply is parsed and validated with zod. If it fails, the same model gets one "fix your JSON" turn, then the next provider is tried.
 4. Each call is logged (memory + `AiCallLog` table) for `/api/health` and the evaluation.

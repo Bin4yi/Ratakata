@@ -24,7 +24,8 @@
     "animations:build": "tsx scripts/build-animations.ts",
     "contrast:check": "tsx scripts/check-contrast.ts",
     "clean": "rimraf .next test-results playwright-report",
-    "pretest:e2e": "next build"
+    "pretest:e2e": "next build",
+    "tutorial:build": "node scripts/tutorial-build.mjs"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

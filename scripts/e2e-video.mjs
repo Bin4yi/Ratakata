@@ -67,7 +67,9 @@ clips.forEach((t, i) => {
   const src = resolve(t.video);
   const secs = t.duration / 1000;
   const cap = t.file.includes("kamala") && t.project === "galaxy-360" ? 120 : 45;
-  const speed = Math.max(1, secs / cap);
+  // Real-time playback: nothing is sped up (earlier version was too fast to follow).
+  const speed = 1;
+  void cap;
   const pass = t.status === "passed";
   const fTitle = txt(`c${i}a`, t.title.replace(/(.{1,34})(\s|$)/g, "$1\n").trim());
   const fDev = txt(`c${i}b`, DEVICES[t.project] ?? t.project);

@@ -26,9 +26,9 @@ export default defineConfig({
     baseURL: `http://localhost:${PORT}`,
     trace: "retain-on-failure",
     serviceWorkers: "block",
-    ...(VIDEO ? { video: "on" as const, launchOptions: { slowMo: 350 } } : {}),
+    ...(VIDEO ? { video: "on" as const, launchOptions: { slowMo: Number(process.env.E2E_SLOWMO || 1200) } } : {}),
   },
-  ...(VIDEO ? { timeout: 300_000, outputDir: "test-results/video" } : {}),
+  ...(VIDEO ? { timeout: 900_000, outputDir: "test-results/video" } : {}),
   webServer: {
     command: `npx next start -p ${PORT}`,
     url: `http://localhost:${PORT}/api/health`,

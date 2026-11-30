@@ -31,6 +31,7 @@ describe("router", () => {
       process.env.META_API_KEY = "test-meta";
       process.env.OPENAI_API_KEY = "test-openai";
       process.env.AI_PROVIDER_ORDER = "meta,openai";
+      process.env.META_FALLBACK_MODEL = "none";
     });
 
     it("orders providers meta → openai → demo", () => {
@@ -68,6 +69,15 @@ describe("router", () => {
       expect(r.meta.provider).toBe("demo");
       expect(r.data.answer).toBe("safety-net");
     });
+  });
+
+  it("default order puts the Meta backup model before OpenAI", () => {
+    process.env.DEMO_MODE = "false";
+    process.env.META_API_KEY = "k";
+    process.env.OPENAI_API_KEY = "k";
+    delete process.env.AI_PROVIDER_ORDER;
+    delete process.env.META_FALLBACK_MODEL;
+    expect(providerOrder().map((p) => p.name)).toEqual(["meta", "meta-backup", "openai", "demo"]);
   });
 
   it("extractJson handles code fences and stray text", () => {

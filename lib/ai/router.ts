@@ -1,7 +1,7 @@
 import type { ZodType } from "zod";
 import { demoProvider } from "./demo";
 import { geminiProvider } from "./gemini";
-import { metaProvider } from "./meta";
+import { metaBackupProvider, metaProvider } from "./meta";
 import { openaiProvider } from "./openai";
 import { recordCall } from "./log";
 import { ProviderError, type AIProvider, type CallMeta, type ChatResult, type Msg, type ProviderName } from "./types";
@@ -14,6 +14,7 @@ import { ProviderError, type AIProvider, type CallMeta, type ChatResult, type Ms
  */
 const PROVIDERS: Record<ProviderName, AIProvider> = {
   meta: metaProvider,
+  "meta-backup": metaBackupProvider,
   openai: openaiProvider,
   gemini: geminiProvider,
   demo: demoProvider,
@@ -26,7 +27,7 @@ export function isDemoMode() {
 
 export function providerOrder(): AIProvider[] {
   if (isDemoMode()) return [demoProvider];
-  const names = (process.env.AI_PROVIDER_ORDER || "meta,openai")
+  const names = (process.env.AI_PROVIDER_ORDER || "meta,meta-backup,openai")
     .split(",")
     .map((s) => s.trim())
     .filter((s): s is ProviderName => s in PROVIDERS && s !== "demo");

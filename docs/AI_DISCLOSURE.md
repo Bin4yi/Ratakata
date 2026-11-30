@@ -5,7 +5,8 @@
 | Purpose | Model / API | When |
 |---|---|---|
 | Vision (materials in photos), Discover ranking, export coach, listing writing, buyer reply, scam classifier | **Meta Model API**, `muse-spark-1.3` | Primary, every request |
-| Same tasks, fallback | **OpenAI** `gpt-5-nano` | Only when Meta fails or times out |
+| Same tasks, first fallback | **Meta Model API**, `muse-spark-1.2` | When the primary Meta model fails or times out |
+| Same tasks, second fallback | **OpenAI** `gpt-5-nano` | Only when both Meta models fail |
 | Knowledge-base retrieval embeddings | **OpenAI** `text-embedding-3-small` | At build time (chunks) and per coach question |
 | Demo Mode | No model — hand-written fixtures and plain-code fallbacks | No keys, `DEMO_MODE=true`, or all providers down |
 
@@ -17,7 +18,7 @@
 | Sinhala/Tamil translations of knowledge-base chunks (for retrieval) | OpenAI `gpt-5-mini` (`data/knowledge-translations.json`) |
 | Synthetic scam evaluation messages | OpenAI `gpt-5-mini` (`data/eval/scam_messages.jsonl`, labelled synthetic) |
 | LLM judge for coach accuracy; literal-translation baseline for listings | OpenAI `gpt-5-mini` / `gpt-5-nano` |
-| Tutorial video narration | OpenAI text-to-speech (`gpt-4o-mini-tts`) |
+| Tutorial video narration | OpenAI text-to-speech (`gpt-4o-mini-tts`, voice "coral") for chapters 1–5; the built-in Windows voice (Microsoft Zira) as a temporary track for chapters 6–12 until the OpenAI account has credits again. The video itself is rendered with HyperFrames from HTML/SVG written for this project. |
 | Code, documentation and UI text | Written with the help of an AI coding assistant; reviewed and owned by the team |
 
 ## Built in code (no image generation)

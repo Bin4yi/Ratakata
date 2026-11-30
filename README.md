@@ -69,7 +69,8 @@ Then open **Settings → Load Kamala's demo story** to fill every step with the 
 | `OPENAI_API_KEY`, `OPENAI_TEXT_MODEL` | Fallback AI (`gpt-5-nano`), embeddings, image generation, tutorial voice. |
 | `OPENAI_EMBED_MODEL` | Coach embeddings (`text-embedding-3-small`). |
 | `OPENAI_IMAGE_MODEL`, `ASSET_BUDGET_USD` | Asset generation model and the hard budget ($1.50). |
-| `AI_PROVIDER_ORDER` | `meta,openai` by default. Demo fixtures are always the last fallback. |
+| `AI_PROVIDER_ORDER` | `meta,meta-backup,openai` by default. Demo fixtures are always the last fallback. |
+| `META_FALLBACK_MODEL` | Second Meta model tried when the primary fails (`muse-spark-1.2`; `none` disables it). |
 | `AI_TIMEOUT_MS` | Per-call timeout (30000). |
 | `AI_FORCE_FAIL` | e.g. `meta` — makes a provider fail on purpose to show the fallback. |
 | `DEMO_MODE` | `true` = fixtures only, no paid calls. Also automatic when no keys are set. |
