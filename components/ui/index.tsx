@@ -93,7 +93,7 @@ export function GoldenRule({ className = "" }: { className?: string }) {
 export function SampleBadge({ sample }: { sample: boolean }) {
   const t = useTranslations("common");
   if (!sample) return null;
-  return <span className="rounded-full bg-clay px-2 py-0.5 text-xs font-bold text-white">{t("sampleData")}</span>;
+  return <span className="rounded-full bg-[#8b4520] px-2 py-0.5 text-xs font-bold text-white">{t("sampleData")}</span>;
 }
 
 /** Bottom sheet built on Radix Dialog (accessible focus trap, Esc to close). */

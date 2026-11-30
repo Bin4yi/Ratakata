@@ -59,7 +59,7 @@ export const RULES: Rule[] = [
   {
     id: "cheque",
     weight: 2,
-    re: /((cheque|check) (will be |is being )?(mailed|sent|posted|couriered)|cashier'?s (cheque|check)|money order|certified (cheque|check))/i,
+    re: /((cheque|check) (will be |is being )?(mailed|sent|posted|couriered)|pay(ing)? (you )?(by|with) (a )?(cheque|check)|cashier'?s (cheque|check)|money order|certified (cheque|check))/i,
     reason: { en: "Wants to pay by posted cheque or money order. These can bounce after you ship.", si: "තැපෑලෙන් චෙක්පතක් හෝ මුදල් ඇණවුමක් එවීමට කියයි. ඔබ යැවීමෙන් පසු එය අවලංගු විය හැක.", ta: "தபால் காசோலை அல்லது பண ஆணை மூலம் செலுத்த விரும்புகிறார். நீங்கள் அனுப்பிய பிறகு அது திரும்பலாம்." },
   },
   {

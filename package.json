@@ -12,7 +12,7 @@
     "db:push": "prisma db push --skip-generate",
     "db:seed": "tsx prisma/seed.ts",
     "setup": "npm run db:push",
-    "test": "cross-env NODE_ENV=test DEMO_MODE=true vitest run",
+    "test": "cross-env NODE_ENV=test DEMO_MODE=true node scripts/vitest.mjs run",
     "test:e2e": "playwright test",
     "test:screens": "playwright test tests/e2e/screens.spec.ts",
     "eval": "tsx scripts/eval/run-all.ts",

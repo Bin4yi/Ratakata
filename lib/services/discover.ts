@@ -83,14 +83,10 @@ const FIRST_STEP = {
 function demoIdeas(input: DiscoverIn, ranked: { p: HsProduct; trend: Trend }[]): DiscoverOut {
   const tags = new Set(toMaterialTags([...input.materials, input.extra ?? ""]));
   const isKamala = tags.has("old_sari") && tags.has("coconut_husk") && input.skills.includes("sewing");
-  if (isKamala) return { ideas: kamala.discover[input.locale] };
+  const allowed = new Set(ranked.map((r) => r.p.key));
+  if (isKamala && kamala.discover[input.locale].every((i) => allowed.has(i.key))) return { ideas: kamala.discover[input.locale] };
   const l = input.locale;
   const top = ranked.slice(0, 3);
-  // Always return 3: pad with the best remaining products if the filter found fewer.
-  for (const p of HS_PRODUCTS) {
-    if (top.length >= 3) break;
-    if (!top.some((t) => t.p.key === p.key)) top.push({ p, trend: trendForProduct(p) });
-  }
   return {
     ideas: top.map(({ p, trend }) => ({
       key: p.key,
@@ -116,8 +112,13 @@ export interface Idea {
 }
 
 export async function discoverIdeas(input: DiscoverIn) {
-  const ranked = rankCandidates(input, 8);
-  const candidates = ranked.length >= 3 ? ranked : rankCandidates({ ...input, skills: [...input.skills, "sewing", "basketry", "carving"] }, 8);
+  const ranked = rankCandidates(input, 10);
+  // Always offer at least 3 candidates: widen the skills, then pad with easy products.
+  let candidates = ranked.length >= 3 ? ranked : rankCandidates({ ...input, skills: [...input.skills, "sewing", "basketry", "carving"] }, 10);
+  for (const p of HS_PRODUCTS.filter((x) => x.difficulty === 1)) {
+    if (candidates.length >= 3) break;
+    if (!candidates.some((c) => c.p.key === p.key)) candidates = [...candidates, { p, trend: trendForProduct(p), score: 0 }];
+  }
   const keys = new Set(candidates.map((c) => c.p.key));
 
   const schema = DiscoverOut.refine((o) => o.ideas.every((i) => keys.has(i.key)) && new Set(o.ideas.map((i) => i.key)).size === 3, {
