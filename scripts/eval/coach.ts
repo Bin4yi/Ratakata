@@ -9,7 +9,7 @@ import "dotenv/config";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { askCoach } from "../../lib/services/coach";
-import { csv, DOCS_EVAL, EVAL_DIR, openaiJson, pool, saveResult } from "./common";
+import { csv, DOCS_EVAL, EVAL_DIR, judgeJson, pool, saveResult } from "./common";
 
 interface Q {
   id: string;
@@ -19,7 +19,7 @@ interface Q {
   source: string;
 }
 
-const JUDGE = process.env.EVAL_JUDGE_MODEL || "gpt-5-mini";
+const judges = new Set<string>();
 
 export async function runCoachEval() {
   const { questions } = JSON.parse(readFileSync(join(EVAL_DIR, "coach_questions.json"), "utf8")) as { questions: Q[] };
@@ -28,12 +28,12 @@ export async function runCoachEval() {
     const cited = r.citations.map((c) => c.id.split("#")[0] + ".md");
     let correct: boolean | null = null;
     let why = "";
-    if (q.in_scope && !r.unknown && process.env.OPENAI_API_KEY && process.env.DEMO_MODE !== "true") {
-      const j = await openaiJson<{ correct: boolean; reason: string }>(
-        JUDGE,
+    if (q.in_scope && !r.unknown && process.env.DEMO_MODE !== "true") {
+      const { data: j, judge } = await judgeJson<{ correct: boolean; reason: string }>(
         'You grade answers from an export help bot. Say "correct": true only if the ANSWER states the key facts of the EXPECTED answer without contradicting it (extra correct detail is fine). Return JSON {"correct": boolean, "reason": string}.',
         `QUESTION: ${q.q}\nEXPECTED: ${q.expected}\nANSWER: ${r.answer}`,
       );
+      judges.add(judge);
       correct = j.correct;
       why = j.reason;
     } else if (q.in_scope) correct = false;
@@ -43,7 +43,7 @@ export async function runCoachEval() {
   const out = rows.filter((r) => !r.in_scope);
   const pct = (n: number, d: number) => Math.round((n / Math.max(d, 1)) * 1000) / 10;
   const summary = {
-    judge: JUDGE,
+    judge: [...judges].join(", ") || "none",
     inScope: inScope.length,
     outOfScope: out.length,
     accuracyPct: pct(inScope.filter((r) => r.correct).length, inScope.length),

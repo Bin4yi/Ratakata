@@ -84,21 +84,44 @@ function tokens(s: string) {
 /** Topic hints so keyword search also works for the quick questions in si/ta. */
 const TOPIC_HINTS: [RegExp, string][] = [
   [/regist|ලියාපදිංචි|பதிவு/i, "registration"],
-  [/pack|ඇසුරුම්|பொதி/i, "packaging"],
-  [/paid|payment|pay|ගෙවීම|මුදල්|பணம்|கட்டண/i, "payment"],
-  [/ship|post|courier|නැව්|அனுப்ப/i, "shipping"],
-  [/label|ලේබල්|லேபிள்/i, "labelling"],
-  [/fee|levy|cess|charge|ගාස්තු|கட்டணம்/i, "pricing"],
+  [/pack|box|carton|ඇසුරුම්|පෙට්ටි|பொதி|பெட்டி/i, "packaging"],
+  [/paid|payment|pay|money|bank|letter of credit|insurance|ගෙවීම|මුදල්|බැංකු|பணம்|கட்டண|வங்கி/i, "payment"],
+  [/post|parcel|ems|තැපැල්|පාර්සල්|பார்சல்|தபால்/i, "post"],
+  [/ship|courier|send|document|invoice|certificate|agent|නැව්|යවන්න|ලේඛන|சான்றிதழ்|அனுப்ப|ஆவண/i, "shipping"],
+  [/label|ලේබල්|லேபிள்/i, "packaging"],
+  [/price|pricing|cost|fee|levy|cess|charge|මිල|ගාස්තු|விலை|கட்டணம்/i, "pricing"],
+  [/craft|council|ncc|artisan|training|ශිල්ප|කලා|කෞශල|கைவினை|பயிற்சி/i, "quality"],
   [/cinnamon|කුරුඳු|கறுவா/i, "labelling"],
+  [/inspect|examin|check my (shipment|goods)|permit|hs code|tariff|පරීක්ෂා|பரிசோத/i, "registration"],
 ];
 
+/** Everyday words → the official words used in the sources (helps keyword search). */
+const SYNONYMS: Record<string, string[]> = {
+  inspect: ["examination", "examin"],
+  check: ["examination"],
+  money: ["payment", "proceed"],
+  paid: ["payment"],
+  pay: ["payment"],
+  box: ["carton"],
+  parcel: ["ems", "post"],
+  label: ["labell"],
+  certificate: ["certificat"],
+  fee: ["charg", "levi"],
+  register: ["registration"],
+};
+
 export function keywordSearch(query: string, k = 4): (Chunk & { score: number })[] {
-  const q = tokens(query);
-  const topics = TOPIC_HINTS.filter(([re]) => re.test(query)).map(([, t]) => t);
+  const base = tokens(query);
+  const q = [...new Set([...base, ...base.flatMap((t) => SYNONYMS[t] ?? []).flatMap((w) => tokens(w))])];
+  let topics = TOPIC_HINTS.filter(([re]) => re.test(query)).map(([, t]) => t);
+  // A parcel/post question is about Sri Lanka Post, not cargo clearance: the specific topic wins.
+  if (topics.includes("post")) topics = topics.filter((t) => t !== "shipping");
   return loadIndex()
     .chunks.map((c) => {
       const ct = new Set(tokens(`${c.title} ${c.heading} ${c.text} ${c.textSi ?? ""} ${c.textTa ?? ""}`));
-      let score = q.reduce((s, t) => s + (ct.has(t) ? 1 : 0), 0) / Math.max(q.length, 1);
+      const ht = new Set(tokens(c.heading));
+      // Words in the section heading count double: headings name what the passage is about.
+      let score = q.reduce((s, t) => s + (ct.has(t) ? 1 : 0) + (ht.has(t) ? 1 : 0), 0) / Math.max(base.length, 1);
       if (topics.includes(c.topic)) score += 0.5;
       return { ...c, vectors: undefined, score };
     })

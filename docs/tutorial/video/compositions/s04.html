@@ -19,33 +19,37 @@
     <div id="s04-root" style="position:absolute;inset:0">
       <div id="s04-chap" class="chap">The AI router</div>
       <div id="s04-num" class="num">4 / 12</div>
-      <svg id="s04-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s04-e0" class="ink" d="M132.5 418.7 L486.2 420 Q500 420 501.4 435.5 L499.5 554.5 Q500 570 485.1 569 L134.4 569.9 Q120 570 120.1 555.1 L121.4 434.6 Q120 420 140 420.7" stroke="#1E1A17" stroke-width="5"/><path id="s04-e1" class="ink" d="M510 495 Q611.6 413.3 720 330" stroke="#0E5E63" stroke-width="5"/><path id="s04-e1-h" class="ink" d="M698.5 334.7 L720 330 L710.3 349.8" stroke="#0E5E63" stroke-width="5"/><path id="s04-e2" class="ink" d="M743.9 250.3 L1165.3 248.7 Q1180 250 1179.7 264.8 L1180.2 376.9 Q1180 390 1166.8 391.4 L743.1 388.9 Q730 390 729.3 377.1 L730 264.1 Q730 250 750 250.8" stroke="#0E5E63" stroke-width="5"/><path id="s04-e6" class="ink" d="M955 400 Q950.1 503.8 955 600" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e6-h" class="ink" d="M964.6 580.2 L955 600 L945.4 580.2" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e7" class="ink" d="M743.4 609 L1166.1 611 Q1180 610 1178.5 624.4 L1180.8 727.1 Q1180 740 1166.3 740.3 L742.8 739.6 Q730 740 728.6 725.5 L730.7 625.5 Q730 610 750 610.3" stroke="#B87C06" stroke-width="5"/><path id="s04-e8" class="ink" d="M955 750 Q954.3 809.6 955 860" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e8-h" class="ink" d="M964.6 840.2 L955 860 L945.4 840.2" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e9" class="ink" d="M745.3 870.6 L1167.2 870.9 Q1180 870 1179.6 883.1 L1178.9 976 Q1180 990 1164.6 989.7 L743.4 990.1 Q730 990 729.4 976.9 L731.1 885.1 Q730 870 750 870.2" stroke="#2F6A2B" stroke-width="5"/></svg>
-      <div id="s04-e0-l" class="label" style="left:120px;top:420px;width:380px;height:150px;color:#1E1A17">runJson(task)</div><div id="s04-e2-l" class="label" style="left:730px;top:250px;width:450px;height:140px;color:#0E5E63">Meta · muse-spark</div><div id="s04-e3" class="txt " style="left:1210px;top:260px;width:600px;font-size:40px;color:#6B6158">30 s timeout · 1 retry</div><div id="s04-e4" class="note" style="left:1210px;top:340px;width:560px;height:120px;background:#FFE89A;font-size:44px"><span>JSON ✓ zod schema</span></div><div id="s04-e5" class="txt " style="left:1210px;top:480px;width:600px;font-size:40px;color:#7A1F1F">invalid → “fix your JSON” once</div><div id="s04-e7-l" class="label" style="left:730px;top:610px;width:450px;height:130px;color:#B87C06">OpenAI · gpt-5-nano</div><div id="s04-e9-l" class="label" style="left:730px;top:870px;width:450px;height:120px;color:#2F6A2B">demo fixtures</div><img id="s04-e10" class="pic " src="assets/img/wali-thinking.png" alt="" style="left:150px;top:640px;width:300px;height:300px"/>
+      <svg id="s04-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s04-e0" class="ink" d="M132.5 418.7 L486.2 420 Q500 420 501.4 435.5 L499.5 554.5 Q500 570 485.1 569 L134.4 569.9 Q120 570 120.1 555.1 L121.4 434.6 Q120 420 140 420.7" stroke="#1E1A17" stroke-width="5"/><path id="s04-e1" class="ink" d="M510 495 Q611.6 413.3 720 330" stroke="#0E5E63" stroke-width="5"/><path id="s04-e1-h" class="ink" d="M698.5 334.7 L720 330 L710.3 349.8" stroke="#0E5E63" stroke-width="5"/><path id="s04-e2" class="ink" d="M743.9 250.3 L1165.3 248.7 Q1180 250 1179.7 264.8 L1180.2 376.9 Q1180 390 1166.8 391.4 L743.1 388.9 Q730 390 729.3 377.1 L730 264.1 Q730 250 750 250.8" stroke="#0E5E63" stroke-width="5"/><path id="s04-e6" class="ink" d="M955 400 Q950.1 503.8 955 600" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e6-h" class="ink" d="M964.6 580.2 L955 600 L945.4 580.2" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e7" class="ink" d="M743.4 609 L1166.1 611 Q1180 610 1178.5 624.4 L1180.8 727.1 Q1180 740 1166.3 740.3 L742.8 739.6 Q730 740 728.6 725.5 L730.7 625.5 Q730 610 750 610.3" stroke="#0E5E63" stroke-width="5"/><path id="s04-e8" class="ink" d="M1190 675 Q1244.3 679.6 1300 675" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e8-h" class="ink" d="M1280.2 665.4 L1300 675 L1280.2 684.6" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e9" class="ink" d="M1325.3 610.6 L1757.2 610.9 Q1770 610 1769.6 623.1 L1768.9 726 Q1770 740 1754.6 739.7 L1323.4 740.1 Q1310 740 1309.4 726.9 L1311.1 625.1 Q1310 610 1330 610.2" stroke="#B87C06" stroke-width="5"/><path id="s04-e10" class="ink" d="M955 750 Q957.3 808.9 955 860" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e10-h" class="ink" d="M964.6 840.2 L955 860 L945.4 840.2" stroke="#7A1F1F" stroke-width="5"/><path id="s04-e11" class="ink" d="M744.7 870.3 L1167.4 870.2 Q1180 870 1179.2 884.1 L1180.1 977.4 Q1180 990 1167 990.7 L744.3 988.9 Q730 990 730.8 975.1 L731 885.2 Q730 870 750 869.5" stroke="#2F6A2B" stroke-width="5"/></svg>
+      <div id="s04-e0-l" class="label" style="left:120px;top:420px;width:380px;height:150px;color:#1E1A17">runJson(task)</div><div id="s04-e2-l" class="label" style="left:730px;top:250px;width:450px;height:140px;color:#0E5E63">Meta · muse-spark</div><div id="s04-e3" class="txt " style="left:1210px;top:260px;width:600px;font-size:40px;color:#6B6158">30 s timeout · 1 retry</div><div id="s04-e4" class="note" style="left:1210px;top:340px;width:560px;height:120px;background:#FFE89A;font-size:44px"><span>JSON ✓ zod schema</span></div><div id="s04-e5" class="txt " style="left:1210px;top:480px;width:600px;font-size:40px;color:#7A1F1F">invalid → “fix your JSON” once</div><div id="s04-e7-l" class="label" style="left:730px;top:610px;width:450px;height:130px;color:#0E5E63">Meta · muse-spark 1.2</div><div id="s04-e9-l" class="label" style="left:1310px;top:610px;width:460px;height:130px;color:#B87C06">OpenAI · gpt-5-nano</div><div id="s04-e11-l" class="label" style="left:730px;top:870px;width:450px;height:120px;color:#2F6A2B">demo fixtures</div><img id="s04-e12" class="pic " src="assets/img/wali-thinking.png" alt="" style="left:150px;top:640px;width:300px;height:300px"/>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s04-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
     tl.fromTo("#s04-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
-    tl.fromTo("#s04-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 5.26);
-    tl.fromTo("#s04-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.71);
-    tl.fromTo("#s04-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 7.33);
-    tl.fromTo("#s04-e1-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 7.78);
-    tl.fromTo("#s04-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.33);
-    tl.fromTo("#s04-e2-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.78);
-    tl.fromTo("#s04-e3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 9.41);
-    tl.fromTo("#s04-e4", { opacity: 0, scale: 0.85, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 15.24);
-    tl.fromTo("#s04-e5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 19.39);
-    tl.fromTo("#s04-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 21.06);
-    tl.fromTo("#s04-e6-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 21.51);
-    tl.fromTo("#s04-e7", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 21.89);
-    tl.fromTo("#s04-e7-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 22.34);
-    tl.fromTo("#s04-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 23.55);
-    tl.fromTo("#s04-e8-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 24.00);
-    tl.fromTo("#s04-e9", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 24.38);
-    tl.fromTo("#s04-e9-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 24.83);
-    tl.fromTo("#s04-e10", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 0.68);
-    tl.to("#s04-root", { opacity: 0, duration: 0.35 }, 28.36);
+    tl.fromTo("#s04-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 4.43);
+    tl.fromTo("#s04-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.88);
+    tl.fromTo("#s04-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 6.19);
+    tl.fromTo("#s04-e1-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 6.64);
+    tl.fromTo("#s04-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 6.19);
+    tl.fromTo("#s04-e2-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.64);
+    tl.fromTo("#s04-e3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 7.95);
+    tl.fromTo("#s04-e4", { opacity: 0, scale: 0.85, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 12.89);
+    tl.fromTo("#s04-e5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 16.41);
+    tl.fromTo("#s04-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 17.82);
+    tl.fromTo("#s04-e6-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 18.27);
+    tl.fromTo("#s04-e7", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 18.88);
+    tl.fromTo("#s04-e7-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 19.33);
+    tl.fromTo("#s04-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 20.64);
+    tl.fromTo("#s04-e8-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 21.09);
+    tl.fromTo("#s04-e9", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 20.64);
+    tl.fromTo("#s04-e9-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.09);
+    tl.fromTo("#s04-e10", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 22.05);
+    tl.fromTo("#s04-e10-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 22.50);
+    tl.fromTo("#s04-e11", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 22.75);
+    tl.fromTo("#s04-e11-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 23.20);
+    tl.fromTo("#s04-e12", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 0.55);
+    tl.to("#s04-root", { opacity: 0, duration: 0.35 }, 26.22);
     window.__timelines["s04"] = tl;
   </script>
 </template>

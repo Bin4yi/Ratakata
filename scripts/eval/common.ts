@@ -113,3 +113,30 @@ export function percentile(xs: number[], p: number) {
   const s = [...xs].sort((a, b) => a - b);
   return s[Math.min(s.length - 1, Math.ceil((p / 100) * s.length) - 1)];
 }
+
+/**
+ * JSON from an LLM for evaluation tooling: OpenAI first (a different model family from the coach),
+ * then the Meta backup model (muse-spark-1.2, a different version from the coach's 1.3) when
+ * OpenAI is unavailable. Returns which judge answered.
+ */
+export async function judgeJson<T>(system: string, user: string): Promise<{ data: T; judge: string }> {
+  const model = process.env.EVAL_JUDGE_MODEL || "gpt-5-mini";
+  if (process.env.OPENAI_API_KEY) {
+    try {
+      return { data: await openaiJson<T>(model, system, user), judge: model };
+    } catch {
+      /* fall through to Meta */
+    }
+  }
+  const metaModel = process.env.META_FALLBACK_MODEL && process.env.META_FALLBACK_MODEL !== "none" ? process.env.META_FALLBACK_MODEL : "muse-spark-1.2";
+  const base = (process.env.META_API_BASE_URL || process.env.META_BASE_URL || "https://api.meta.ai/v1").replace(/\/$/, "");
+  const res = await fetch(`${base}/chat/completions`, {
+    method: "POST",
+    headers: { Authorization: `Bearer ${process.env.META_API_KEY}`, "Content-Type": "application/json" },
+    body: JSON.stringify({ model: metaModel, reasoning_effort: "low", max_completion_tokens: 3000, response_format: { type: "json_object" }, messages: [{ role: "system", content: system }, { role: "user", content: user }] }),
+  });
+  if (!res.ok) throw new Error(`Meta judge HTTP ${res.status}`);
+  const j = (await res.json()) as { choices: { message: { content: string } }[] };
+  const c = j.choices[0].message.content;
+  return { data: JSON.parse(c.slice(c.indexOf("{"), c.lastIndexOf("}") + 1)) as T, judge: metaModel };
+}

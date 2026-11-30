@@ -23,13 +23,17 @@ const TR_MODEL = process.env.KNOWLEDGE_TRANSLATE_MODEL || "gpt-5-mini";
 
 type Tr = Record<string, { si: string; ta: string }>;
 
+/** Translate with the Meta API (primary); OpenAI only if Meta is not configured. */
 async function translate(text: string): Promise<{ si: string; ta: string }> {
-  const res = await fetch("https://api.openai.com/v1/chat/completions", {
+  const meta = Boolean(process.env.META_API_KEY);
+  const url = meta ? `${(process.env.META_API_BASE_URL || process.env.META_BASE_URL || "https://api.meta.ai/v1").replace(/\/$/, "")}/chat/completions` : "https://api.openai.com/v1/chat/completions";
+  const res = await fetch(url, {
     method: "POST",
-    headers: { Authorization: `Bearer ${process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
+    headers: { Authorization: `Bearer ${meta ? process.env.META_API_KEY : process.env.OPENAI_API_KEY}`, "Content-Type": "application/json" },
     body: JSON.stringify({
-      model: TR_MODEL,
+      model: meta ? process.env.META_MODEL || "muse-spark-1.3" : TR_MODEL,
       reasoning_effort: "low",
+      max_completion_tokens: 6000,
       response_format: { type: "json_object" },
       messages: [
         { role: "system", content: "Translate the text into simple Sinhala (si) and simple Tamil (ta) for rural readers. Keep numbers, names, phone numbers, URLs and terms like CusDec, HS code, EDB, ASYCUDA unchanged. Return JSON {\"si\": string, \"ta\": string}." },
@@ -39,13 +43,14 @@ async function translate(text: string): Promise<{ si: string; ta: string }> {
   });
   if (!res.ok) throw new Error(`translate HTTP ${res.status}`);
   const data = (await res.json()) as { choices: { message: { content: string } }[] };
-  return JSON.parse(data.choices[0].message.content);
+  const c = data.choices[0].message.content;
+  return JSON.parse(c.slice(c.indexOf("{"), c.lastIndexOf("}") + 1));
 }
 
 async function main() {
   const chunks = chunkKnowledge();
-  if (!process.env.OPENAI_API_KEY) {
-    console.warn("OPENAI_API_KEY not set: writing chunks without vectors (keyword search only).");
+  if (!process.env.META_API_KEY && !process.env.OPENAI_API_KEY) {
+    console.warn("No API keys: writing chunks without translations or vectors (keyword search only).");
     writeFileSync(INDEX_FILE, JSON.stringify({ model: null, builtAt: new Date().toISOString(), chunks }));
     return;
   }
@@ -64,7 +69,16 @@ async function main() {
     const x = c as typeof c & { textSi: string; textTa: string };
     return [`${c.title}\n${c.heading}\n${c.text}`, x.textSi, x.textTa];
   });
-  const vectors = await embed(all);
+  let vectors: number[][];
+  try {
+    vectors = await embed(all);
+  } catch (e) {
+    // The Meta API has no embeddings endpoint; without OpenAI the coach uses keyword search over
+    // the en/si/ta text, which still finds the right passages for the knowledge base size we have.
+    console.warn(`Embeddings unavailable (${(e as Error).message}); writing a keyword-search index with si/ta text.`);
+    writeFileSync(INDEX_FILE, JSON.stringify({ model: null, builtAt: new Date().toISOString(), chunks }));
+    return;
+  }
   const r = (v: number[]) => v.map((n) => Math.round(n * 1e4) / 1e4);
   chunks.forEach((c, i) => {
     Object.assign(c, { vectors: [r(vectors[i * 3]), r(vectors[i * 3 + 1]), r(vectors[i * 3 + 2])] });

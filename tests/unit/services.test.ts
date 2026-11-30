@@ -33,8 +33,13 @@ describe("Coach (Demo Mode, keyword retrieval)", () => {
     expect(r.unknown).toBe(false);
     expect(r.citations[0].source_url).toContain("srilankabusiness.com");
   });
-  it("says it does not know for placeholder topics", async () => {
-    const r = await askCoach({ locale: "en", question: "How do I get paid from abroad?" });
+  it("answers payment questions from the EDB source", async () => {
+    const r = await askCoach({ locale: "en", question: "What payment methods can I use to get paid from abroad?" });
+    expect(r.unknown).toBe(false);
+    expect(r.citations[0].id).toMatch(/payment|proceeds/);
+  });
+  it("says it does not know when the sources do not cover the question", async () => {
+    const r = await askCoach({ locale: "en", question: "What is the US dollar exchange rate today?" });
     expect(r.unknown).toBe(true);
     expect(r.answer).toMatch(/don't know/i);
   });

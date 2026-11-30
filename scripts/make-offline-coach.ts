@@ -11,8 +11,8 @@ const TOPICS = [
   { key: "register", match: "regist|ලියාපදිංචි|பதிவு", chunk: "edb-registration#1" },
   { key: "charges", match: "charge|fee|levy|ගාස්තු|கட்டண", chunk: "customs-charges-levies#1" },
   { key: "cusdec", match: "cusdec|declar|ප්‍රකාශ|அறிவிப்பு", chunk: "customs-export-declaration#1" },
-  { key: "pack", match: "pack|ඇසුරුම්|பொதி", chunk: null },
-  { key: "paid", match: "paid|payment|ගෙවීම|මුදල්|பணம்", chunk: null },
+  { key: "pack", match: "pack|ඇසුරුම්|பொதி", chunk: "slpost-ems-parcels#3" },
+  { key: "paid", match: "paid|payment|ගෙවීම|මුදල්|பணம்", chunk: "edb-payment-methods#1" },
 ];
 
 const clean = (s: string) => s.replace(/^#+\s.*$/gm, "").replace(/\*\*/g, "").trim();

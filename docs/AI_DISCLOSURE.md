@@ -15,7 +15,7 @@
 | What | Model / API |
 |---|---|
 | Mascot **Wali** (all moods, sprite sheets) and illustrations (hero, onboarding, OG background) | **OpenAI Images API**, `gpt-image-2.6-sunburst` (generations for `wali-base` and illustrations; edits endpoint with `wali-base` as the reference for every other Wali asset). Spend is recorded in `scripts/.asset-ledger.json` and `docs/ASSETS.md`. |
-| Sinhala/Tamil translations of knowledge-base chunks (for retrieval) | OpenAI `gpt-5-mini` (`data/knowledge-translations.json`) |
+| Sinhala/Tamil translations of knowledge-base chunks (for retrieval) | OpenAI `gpt-5-mini` for the first 30 chunks, Meta `muse-spark-1.3` for the passages added on 2026-12-01 (`data/knowledge-translations.json`) |
 | Synthetic scam evaluation messages | OpenAI `gpt-5-mini` (`data/eval/scam_messages.jsonl`, labelled synthetic) |
 | LLM judge for coach accuracy; literal-translation baseline for listings | OpenAI `gpt-5-mini` / `gpt-5-nano` |
 | Tutorial video narration | OpenAI text-to-speech (`gpt-4o-mini-tts`, voice "coral") for chapters 1–5; the built-in Windows voice (Microsoft Zira) as a temporary track for chapters 6–12 until the OpenAI account has credits again. The video itself is rendered with HyperFrames from HTML/SVG written for this project. |

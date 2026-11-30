@@ -58,7 +58,7 @@ Photos → `/api/ai/vision` → materials. Answers → `/api/ai/discover`:
 
 ## 6. Step 2 — Learn (RAG)
 
-- Knowledge files: `lib/data/knowledge/*.md` with `source_url` and `verified_by_team: false`. Placeholders say `TODO`.
+- Knowledge files: `lib/data/knowledge/*.md` with `source_url` and `verified_by_team: false`. A file marked `placeholder: true` is never used as an answer.
 - `npm run knowledge:build`: chunk by `##` → translate each chunk to si/ta once → embed all 3 → `data/knowledge-index.json`.
 - Question → embed → top-5 cosine (max over the 3 languages) → model answers only from those passages, cites ids, or says "I don't know, ask the EDB".
 
@@ -98,7 +98,7 @@ Photos → `/api/ai/vision` → materials. Answers → `/api/ai/discover`:
 
 ## 13. Your first tasks as a teammate
 
-1. Verify the knowledge base pages and set `verified_by_team: true`; fill the 5 placeholders.
+1. Verify the knowledge base pages and set `verified_by_team: true`; check the newer Central Bank rules on export proceeds (2024, 2026) and add them.
 2. Get the Discover and Listing rating sheets filled by co-op officers and native English readers.
 3. Native speakers review `messages/si.json` and `messages/ta.json`.
 4. Update `LKR_PER_USD` and confirm the "closest" HS codes with Customs.

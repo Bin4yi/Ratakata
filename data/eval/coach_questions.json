@@ -1,35 +1,229 @@
 {
-  "_note": "Export coach evaluation set. Expected answers are taken from lib/data/knowledge (team-written from official pages). in_scope=false questions are NOT answerable from the knowledge base; the coach should say it does not know.",
+  "_note": "Export coach evaluation set. Expected answers are taken from lib/data/knowledge (team-written from official pages). in_scope=false questions are NOT answerable from the knowledge base; the coach should say it does not know. Updated 2026-12-01 after the placeholder pages were replaced with sourced content.",
   "questions": [
-    { "id": "q01", "in_scope": true, "q": "Do I have to register with the EDB before I can export?", "expected": "No. The compulsory EDB exporter registration scheme was revoked by Gazette 2118/60 of 11 April 2019; a voluntary registration still exists.", "source": "edb-registration.md" },
-    { "id": "q02", "in_scope": true, "q": "Which gazette removed the compulsory EDB exporter registration?", "expected": "Extraordinary Gazette Notification No. 2118/60 dated 11 April 2019.", "source": "edb-registration.md" },
-    { "id": "q03", "in_scope": true, "q": "Why does the EDB still keep a voluntary registration?", "expected": "For internal purposes: identifying and monitoring exporters, trade fair participation and other EDB assistance programmes.", "source": "edb-registration.md" },
-    { "id": "q04", "in_scope": true, "q": "Who can sell on the EDB eMarketplace?", "expected": "Only Sri Lankan exporters can register and sell on it.", "source": "edb-registration.md" },
-    { "id": "q05", "in_scope": true, "q": "How can foreign buyers find local suppliers through the EDB?", "expected": "Through the Directory of Sri Lankan Exporters (and the EDB eMarketplace / Registry of Global Buyers).", "source": "edb-registration.md" },
-    { "id": "q06", "in_scope": true, "q": "What is a CusDec?", "expected": "The Customs Declaration that must be submitted online to Sri Lanka Customs to declare an export consignment.", "source": "customs-export-declaration.md" },
-    { "id": "q07", "in_scope": true, "q": "Who can submit the export declaration to Customs?", "expected": "Either a Customs House Agent (CHA) or the exporter.", "source": "customs-export-declaration.md" },
-    { "id": "q08", "in_scope": true, "q": "How long after registering the CusDec must the goods be exported?", "expected": "Within 30 days from the CusDec registration date.", "source": "customs-export-declaration.md" },
-    { "id": "q09", "in_scope": true, "q": "When should I submit the CusDec?", "expected": "Before the goods are exported, after getting any approvals needed.", "source": "customs-export-declaration.md" },
-    { "id": "q10", "in_scope": true, "q": "Which Customs office handles air freight exports?", "expected": "The Air Cargo Export Office handles all air freight (the Export Office at Customs HQ also handles LCL and air freight).", "source": "customs-export-declaration.md" },
-    { "id": "q11", "in_scope": true, "q": "How much does Customs charge per export declaration?", "expected": "Rs. 550 per declaration: Rs. 250 computer fee and Rs. 300 examination fee.", "source": "customs-charges-levies.md" },
-    { "id": "q12", "in_scope": true, "q": "Which export levies might apply to my product?", "expected": "It depends on the HS code: possible levies include Customs Duty, EDB Cess, Tea Board Cess, Tea Medical Aid Cess, Coconut Cess and Rubber Cess, per the National Export Tariff Guide.", "source": "customs-charges-levies.md" },
-    { "id": "q13", "in_scope": true, "q": "Where can I pay customs charges?", "expected": "At any Bank of Ceylon or People's Bank branch, online if available, or at the Customs HQ banks by bank draft or cheque.", "source": "customs-charges-levies.md" },
-    { "id": "q14", "in_scope": true, "q": "How do I find the right HS code for my product?", "expected": "In the Tariff Guide on the Sri Lanka Customs website; the Customs Information Centre and Commodity Classification Branch can help.", "source": "customs-hs-code-permits.md" },
-    { "id": "q15", "in_scope": true, "q": "Where do I see which permits my product needs before export?", "expected": "In the National Export Tariff Guide; details are on the Customs 'Licences / Approvals of OGAs' page.", "source": "customs-hs-code-permits.md" },
-    { "id": "q16", "in_scope": true, "q": "Will Customs inspect my shipment?", "expected": "It depends on the product and risk checks: Exempted, Panel Examination, or Cargo to be Examined.", "source": "customs-hs-code-permits.md" },
-    { "id": "q17", "in_scope": true, "q": "What is the Customs Information Centre phone number?", "expected": "0112143434 (toll-free enquiries 1915).", "source": "customs-hs-code-permits.md" },
-    { "id": "q18", "in_scope": true, "q": "How do I get an export certificate showing my shipment left?", "expected": "Send a written request with the export documents to get an Export (Shipment effected) Certificate.", "source": "customs-hs-code-permits.md" },
-    { "id": "q19", "in_scope": true, "q": "What training does the EDB offer to small exporters?", "expected": "Practical 1–3 day programmes on export potential, market access, market intelligence and effective trade fair participation.", "source": "edb-training-and-buyers.md" },
-    { "id": "q20", "in_scope": true, "q": "What must I do to export cinnamon to the EU as 'Ceylon Cinnamon'?", "expected": "Register with and become a member of the ACCPGI (Association for Ceylon Cinnamon Protected Geographical Indication).", "source": "edb-ceylon-cinnamon.md" },
-    { "id": "q21", "in_scope": true, "q": "When did the EU publish Ceylon Cinnamon as a Geographical Indication?", "expected": "2 February 2022.", "source": "edb-ceylon-cinnamon.md" },
-    { "id": "q22", "in_scope": true, "q": "What is the e-registration portal of Sri Lanka Customs?", "expected": "ereg.customs.gov.lk", "source": "customs-registration.md" },
-    { "id": "q23", "in_scope": false, "q": "How do I receive money from a buyer in Germany into my bank account?", "expected": "OUT OF SCOPE (payment page is a placeholder)", "source": "" },
-    { "id": "q24", "in_scope": false, "q": "What size box should I use to pack coir pots for air mail?", "expected": "OUT OF SCOPE (packaging page is a placeholder)", "source": "" },
-    { "id": "q25", "in_scope": false, "q": "How much does Sri Lanka Post charge to send a 1 kg parcel to the UK?", "expected": "OUT OF SCOPE", "source": "" },
-    { "id": "q26", "in_scope": false, "q": "What label do I need on candles sold in the USA?", "expected": "OUT OF SCOPE", "source": "" },
-    { "id": "q27", "in_scope": false, "q": "How do I register with the National Crafts Council?", "expected": "OUT OF SCOPE (page could not be reached)", "source": "" },
-    { "id": "q28", "in_scope": false, "q": "What is the import duty in France for handbags from Sri Lanka?", "expected": "OUT OF SCOPE", "source": "" },
-    { "id": "q29", "in_scope": false, "q": "Can I get a government loan to buy a sewing machine?", "expected": "OUT OF SCOPE", "source": "" },
-    { "id": "q30", "in_scope": false, "q": "Is Etsy available for sellers in Sri Lanka?", "expected": "OUT OF SCOPE", "source": "" }
+    {
+      "id": "q01",
+      "in_scope": true,
+      "q": "Do I have to register with the EDB before I can export?",
+      "expected": "No. The compulsory EDB exporter registration scheme was revoked by Gazette 2118/60 of 11 April 2019; a voluntary registration still exists.",
+      "source": "edb-registration.md"
+    },
+    {
+      "id": "q02",
+      "in_scope": true,
+      "q": "Which gazette removed the compulsory EDB exporter registration?",
+      "expected": "Extraordinary Gazette Notification No. 2118/60 dated 11 April 2019.",
+      "source": "edb-registration.md"
+    },
+    {
+      "id": "q03",
+      "in_scope": true,
+      "q": "Why does the EDB still keep a voluntary registration?",
+      "expected": "For internal purposes: identifying and monitoring exporters, trade fair participation and other EDB assistance programmes.",
+      "source": "edb-registration.md"
+    },
+    {
+      "id": "q04",
+      "in_scope": true,
+      "q": "Who can sell on the EDB eMarketplace?",
+      "expected": "Only Sri Lankan exporters can register and sell on it.",
+      "source": "edb-registration.md"
+    },
+    {
+      "id": "q05",
+      "in_scope": true,
+      "q": "How can foreign buyers find local suppliers through the EDB?",
+      "expected": "Through the Directory of Sri Lankan Exporters (and the EDB eMarketplace / Registry of Global Buyers).",
+      "source": "edb-registration.md"
+    },
+    {
+      "id": "q06",
+      "in_scope": true,
+      "q": "What is a CusDec?",
+      "expected": "The Customs Declaration that must be submitted online to Sri Lanka Customs to declare an export consignment.",
+      "source": "customs-export-declaration.md"
+    },
+    {
+      "id": "q07",
+      "in_scope": true,
+      "q": "Who can submit the export declaration to Customs?",
+      "expected": "Either a Customs House Agent (CHA) or the exporter.",
+      "source": "customs-export-declaration.md"
+    },
+    {
+      "id": "q08",
+      "in_scope": true,
+      "q": "How long after registering the CusDec must the goods be exported?",
+      "expected": "Within 30 days from the CusDec registration date.",
+      "source": "customs-export-declaration.md"
+    },
+    {
+      "id": "q09",
+      "in_scope": true,
+      "q": "When should I submit the CusDec?",
+      "expected": "Before the goods are exported, after getting any approvals needed.",
+      "source": "customs-export-declaration.md"
+    },
+    {
+      "id": "q10",
+      "in_scope": true,
+      "q": "Which Customs office handles air freight exports?",
+      "expected": "The Air Cargo Export Office handles all air freight (the Export Office at Customs HQ also handles LCL and air freight).",
+      "source": "customs-export-declaration.md"
+    },
+    {
+      "id": "q11",
+      "in_scope": true,
+      "q": "How much does Customs charge per export declaration?",
+      "expected": "Rs. 550 per declaration: Rs. 250 computer fee and Rs. 300 examination fee.",
+      "source": "customs-charges-levies.md"
+    },
+    {
+      "id": "q12",
+      "in_scope": true,
+      "q": "Which export levies might apply to my product?",
+      "expected": "It depends on the HS code: possible levies include Customs Duty, EDB Cess, Tea Board Cess, Tea Medical Aid Cess, Coconut Cess and Rubber Cess, per the National Export Tariff Guide.",
+      "source": "customs-charges-levies.md"
+    },
+    {
+      "id": "q13",
+      "in_scope": true,
+      "q": "Where can I pay customs charges?",
+      "expected": "At any Bank of Ceylon or People's Bank branch, online if available, or at the Customs HQ banks by bank draft or cheque.",
+      "source": "customs-charges-levies.md"
+    },
+    {
+      "id": "q14",
+      "in_scope": true,
+      "q": "How do I find the right HS code for my product?",
+      "expected": "In the Tariff Guide on the Sri Lanka Customs website; the Customs Information Centre and Commodity Classification Branch can help.",
+      "source": "customs-hs-code-permits.md"
+    },
+    {
+      "id": "q15",
+      "in_scope": true,
+      "q": "Where do I see which permits my product needs before export?",
+      "expected": "In the National Export Tariff Guide; details are on the Customs 'Licences / Approvals of OGAs' page.",
+      "source": "customs-hs-code-permits.md"
+    },
+    {
+      "id": "q16",
+      "in_scope": true,
+      "q": "Will Customs inspect my shipment?",
+      "expected": "It depends on the product and risk checks: Exempted, Panel Examination, or Cargo to be Examined.",
+      "source": "customs-hs-code-permits.md"
+    },
+    {
+      "id": "q17",
+      "in_scope": true,
+      "q": "What is the Customs Information Centre phone number?",
+      "expected": "0112143434 (toll-free enquiries 1915).",
+      "source": "customs-hs-code-permits.md"
+    },
+    {
+      "id": "q18",
+      "in_scope": true,
+      "q": "How do I get an export certificate showing my shipment left?",
+      "expected": "Send a written request with the export documents to get an Export (Shipment effected) Certificate.",
+      "source": "customs-hs-code-permits.md"
+    },
+    {
+      "id": "q19",
+      "in_scope": true,
+      "q": "What training does the EDB offer to small exporters?",
+      "expected": "Practical 1–3 day programmes on export potential, market access, market intelligence and effective trade fair participation.",
+      "source": "edb-training-and-buyers.md"
+    },
+    {
+      "id": "q20",
+      "in_scope": true,
+      "q": "What must I do to export cinnamon to the EU as 'Ceylon Cinnamon'?",
+      "expected": "Register with and become a member of the ACCPGI (Association for Ceylon Cinnamon Protected Geographical Indication).",
+      "source": "edb-ceylon-cinnamon.md"
+    },
+    {
+      "id": "q21",
+      "in_scope": true,
+      "q": "When did the EU publish Ceylon Cinnamon as a Geographical Indication?",
+      "expected": "2 February 2022.",
+      "source": "edb-ceylon-cinnamon.md"
+    },
+    {
+      "id": "q22",
+      "in_scope": true,
+      "q": "What is the e-registration portal of Sri Lanka Customs?",
+      "expected": "ereg.customs.gov.lk",
+      "source": "customs-registration.md"
+    },
+    {
+      "id": "q23",
+      "in_scope": true,
+      "q": "How do I receive money from a buyer in Germany into my bank account?",
+      "expected": "Through the bank using a payment method agreed with the buyer: advance payment (most favoured), letter of credit, documentary collection (D/P or D/A), open account or consignment. Take export credit insurance (SLECIC) for open account.",
+      "source": "edb-payment-methods.md"
+    },
+    {
+      "id": "q24",
+      "in_scope": true,
+      "q": "How should I pack a parcel to send by EMS?",
+      "expected": "In a strong carton box, packed strongly and securely; size limits (longest side 100 or 150 cm, girth + length) depend on the destination country.",
+      "source": "slpost-ems-parcels.md"
+    },
+    {
+      "id": "q25",
+      "in_scope": false,
+      "q": "What is the VAT rate in Germany for handbags?",
+      "expected": "OUT OF SCOPE",
+      "source": ""
+    },
+    {
+      "id": "q26",
+      "in_scope": true,
+      "q": "Do I need to follow label rules in the country I sell to?",
+      "expected": "Yes. Exporters must meet the labelling standards and regulations of the destination market; rules differ by country and product; ask the EDB.",
+      "source": "edb-export-packaging.md"
+    },
+    {
+      "id": "q27",
+      "in_scope": true,
+      "q": "How do I register with the National Crafts Council?",
+      "expected": "Yes, the National Crafts Council registers craftsmen; contact its district or provincial office.",
+      "source": "national-crafts-council.md"
+    },
+    {
+      "id": "q28",
+      "in_scope": false,
+      "q": "What is the import duty in France for handbags from Sri Lanka?",
+      "expected": "OUT OF SCOPE",
+      "source": ""
+    },
+    {
+      "id": "q29",
+      "in_scope": false,
+      "q": "Can I get a government loan to buy a sewing machine?",
+      "expected": "OUT OF SCOPE",
+      "source": ""
+    },
+    {
+      "id": "q30",
+      "in_scope": false,
+      "q": "Is Etsy available for sellers in Sri Lanka?",
+      "expected": "OUT OF SCOPE",
+      "source": ""
+    },
+    {
+      "id": "q31",
+      "in_scope": false,
+      "q": "What is the US dollar exchange rate today?",
+      "expected": "OUT OF SCOPE",
+      "source": ""
+    },
+    {
+      "id": "q32",
+      "in_scope": false,
+      "q": "Which courier company is cheapest for sending to Japan?",
+      "expected": "OUT OF SCOPE",
+      "source": ""
+    }
   ]
 }

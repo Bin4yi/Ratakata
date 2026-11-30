@@ -30,7 +30,7 @@ Ratakata serves rural makers — many of them women and first-time exporters —
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
 | AI recommends a product that does not sell | Medium | Medium (time, small money) | Candidates come from real demand data; "start small" notice; first step is one sample; difficulty and time shown |
-| Coach gives a wrong legal/fee answer | Low–Medium | High | Answers only from cited passages; citation chips; "I don't know" fallback; placeholders never answered; team must verify sources |
+| Coach gives a wrong legal/fee answer | Low–Medium | High | Answers only from cited passages; citation chips; "I don't know" fallback; unsourced topics never answered; team must verify sources |
 | Scam message rated low risk | Medium | High (loss of goods/money) | Rules + AI, final = higher of the two; recall target ≥ 0.9; high-risk screen says stop and talk to the co-op officer; reply drafts never agree to overpayment, agents or fees |
 | Genuine buyer flagged as scam | Medium | Low–Medium (lost sale) | Reasons shown in simple words so the maker can judge; Medium ≠ block |
 | Listing overstates the product | Low | Medium (returns, trust) | Prompt forbids unverifiable claims (organic, certified, sizes not given); maker sees a translation before approving and can edit |

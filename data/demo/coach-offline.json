@@ -59,23 +59,39 @@
  {
   "key": "pack",
   "match": "pack|ඇසුරුම්|பொதி",
-  "unknown": true,
+  "unknown": false,
   "answer": {
-   "en": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
-   "si": "මම දන්නේ නැහැ. කරුණාකර අපනයන සංවර්ධන මණ්ඩලයෙන් (EDB) අහන්න: +94 11 2300705.",
-   "ta": "எனக்குத் தெரியாது. ஏற்றுமதி அபிவிருத்திச் சபையிடம் (EDB) கேளுங்கள்: +94 11 2300705."
+   "en": "Pack every parcel strongly and securely so it survives handling and transport. Poor packing can lead to damage, or the parcel may not be accepted.",
+   "si": "හැම පාර්සලයක්ම හොඳින් තදට සහ ආරක්ෂිතව අසුරන්න. එවිට අදින විට සහ ප්‍රවාහනයේදී එය කැඩෙන්නේ නැහැ. හොඳින් අසුරා නැතිනම් බඩුවලට හානි විය හැකියි, නැතිනම් පාර්සලය භාර නොගත හැකියි.",
+   "ta": "ஒவ்வொரு பார்சலையும் நன்கு உறுதியாகவும் பாதுகாப்பாகவும் கட்டுங்கள். அப்போதுதான் தூக்கும்போதும் கொண்டு செல்லும்போதும் உடையாமல் இருக்கும். சரியாகக் கட்டவில்லை என்றால் பொருட்கள் உடைந்துவிடலாம், அல்லது பார்சலை ஏற்க மாட்டார்கள்."
   },
-  "citation": null
+  "citation": {
+   "id": "slpost-ems-parcels#3",
+   "title": "Sending a parcel abroad by Sri Lanka Post EMS",
+   "heading": "Packing",
+   "source_url": "https://slpost.gov.lk/services/ems/",
+   "source_name": "Sri Lanka Post (Department of Posts) — EMS",
+   "verified": false,
+   "placeholder": false
+  }
  },
  {
   "key": "paid",
   "match": "paid|payment|ගෙවීම|මුදල්|பணம்",
-  "unknown": true,
+  "unknown": false,
   "answer": {
-   "en": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
-   "si": "මම දන්නේ නැහැ. කරුණාකර අපනයන සංවර්ධන මණ්ඩලයෙන් (EDB) අහන්න: +94 11 2300705.",
-   "ta": "எனக்குத் தெரியாது. ஏற்றுமதி அபிவிருத்திச் சபையிடம் (EDB) கேளுங்கள்: +94 11 2300705."
+   "en": "The EDB says the payment terms depend on how well you know the buyer, the risk, and the size of the business. The methods are:\n- Advance payment — the most favoured method for exporters. The buyer sends the money before the goods are shipped, usually with the order.\n- Letter of credit (L/C) — the buyer's bank promises to pay you up to a stated amount, within a time limit, when you give the bank the documents the credit asks for.\n- Documentary collection — your bank (remitting bank) works with a bank in the buyer's country (collecting bank). With D/P (documents against payment) the buyer gets the shipping documents only after paying. With D/A (documents against acceptance) the buyer gets them after accepting a bill and pays on the due date.\n- Open account — goods and documents go straight to the buyer, who pays later, for example at the end of the month. This is risky for a new exporter.\n- Consignment — goods go to the buyer, who pays after selling them.",
+   "si": "අපනයන සඳහා මුදල් ලබාගන්නා ක්‍රම\n\nEDB කියන්නේ, මුදල් ලබාගන්නා විදිහ තීරණය වෙන්නේ ඔබ ගැනුම්කරුවාව කොතරම් දන්නවාද, අවදානම කොතරම්ද, සහ ව්‍යාපාරයේ තරම අනුව කියලා. ක්‍රම මේවායි:\n\n- Advance payment — අපනයන කරන අයට වඩාත් හොඳම ක්‍රමය. භාණ්ඩ යවන්න කලින්, ඇණවුමත් එක්කම ගැනුම්කරු සල්ලි එවනවා.\n- Letter of credit (L/C) — ගැනුම්කරුගේ බැංකුව පොරොන්දු වෙනවා ඔබට මුදල් දෙනවා කියලා. කියපු ගානක් දක්වා, කියපු කාලයක් ඇතුළත, credit එකේ ඉල්ලන ලියකියවිලි බැංකුවට දුන්නොත් මුදල් ලැබෙනවා.\n- Documentary collection — ඔබේ බැංකුව (remitting bank) ගැනුම්කරුගේ රටේ බැංකුවක් (collecting bank) සමග වැඩ කරනවා. D/P (documents against payment) ක්‍රමයේදී ගැනුම්කරු මුදල් ගෙව්වට පසුවයි නැව්ගත කිරීමේ ලියකියවිලි ලැබෙන්නේ. D/A (documents against acceptance) ක්‍රමයේදී බිලට අත්සන් කර පිළිගැනීමෙන් පසුව ලියකියවිලි ලැබෙනවා, මුදල් ගෙවන්නේ නියමිත දිනට.\n- Open account — භාණ්ඩ සහ ලියකියවිලි කෙලින්ම ගැනුම්කරුට යවනවා, ඔහු පසුව මුදල් ගෙවනවා, උදාහරණයක් ලෙස මාසේ අන්තිමට. අලුත් අපනයනකරුවෙකුට මේක අවදානම්.\n- Consignment — භාණ්ඩ ගැනුම්කරුට යවනවා, ඔහු භාණ්ඩ විකුණුවට පසුවයි මුදල් ගෙවන්නේ.",
+   "ta": "ஏற்றுமதிக்குப் பணம் பெறும் முறைகள்\n\nEDB சொல்கிறது, பணம் பெறும் முறை வாங்குபவரை உங்களுக்கு எவ்வளவு தெரியும், ஆபத்து எவ்வளவு, தொழில் எவ்வளவு பெரியது என்பதைப் பொறுத்தது. முறைகள் இவை:\n\n- Advance payment — ஏற்றுமதி செய்பவர்களுக்கு மிகவும் நல்ல முறை. பொருட்களை அனுப்புவதற்கு முன்பே, order உடன் வாங்குபவர் பணத்தை அனுப்பிவிடுவார்.\n- Letter of credit (L/C) — வாங்குபவரின் வங்கி உங்களுக்குப் பணம் தருவதாக வாக்கு கொடுக்கும். சொன்ன தொகை வரை, சொன்ன நேரத்திற்குள், credit கேட்கும் ஆவணங்களை வங்கியிடம் கொடுத்தால் பணம் கிடைக்கும்.\n- Documentary collection — உங்கள் வங்கி (remitting bank) வாங்குபவர் நாட்டில் உள்ள வங்கியுடன் (collecting bank) சேர்ந்து வேலை செய்யும். D/P (documents against payment) முறையில் வாங்குபவர் பணம் கட்டிய பிறகுதான் கப்பல் ஆவணங்கள் கிடைக்கும். D/A (documents against acceptance) முறையில் bill-ஐ ஏற்று கையெழுத்து போட்ட பிறகு ஆவணங்கள் கிடைக்கும், பணம் குறித்த தேதியில் கட்டுவார்.\n- Open account — பொருட்களும் ஆவணங்களும் நேராக வாங்குபவருக்குச் செல்லும், அவர் பிறகு பணம் கட்டுவார், உதாரணமாக மாத இறுதியில். புதிய ஏற்றுமதியாளருக்கு இது ஆபத்தானது.\n- Consignment — பொருட்கள் வாங்குபவரிடம் செல்லும், அவர் பொருட்களை விற்ற பிறகுதான் பணம் கட்டுவார்."
   },
-  "citation": null
+  "citation": {
+   "id": "edb-payment-methods#1",
+   "title": "Getting paid from abroad",
+   "heading": "Payment methods for exports",
+   "source_url": "https://www.srilankabusiness.com/exporters/guide/exporters-frequently-asked-questions.html",
+   "source_name": "Sri Lanka Export Development Board — Exporters FAQ (payment)",
+   "verified": false,
+   "placeholder": false
+  }
  }
 ]

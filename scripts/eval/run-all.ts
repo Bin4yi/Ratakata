@@ -73,7 +73,7 @@ Test errors of the combined system: ${scam?.testErrors.length ? scam.testErrors.
 ## 2. Export coach (RAG)
 
 **Data:** \`data/eval/coach_questions.json\` — 30 questions: ${s?.inScope ?? 22} answerable from the knowledge base (expected answers written from it), ${s?.outOfScope ?? 8} out of scope (topics whose pages are placeholders or not covered).
-**Method:** each answer is graded by an LLM judge (\`${s?.judge ?? "gpt-5-mini"}\`, OpenAI) against the expected answer; a human spot-check sheet is exported to \`docs/eval/coach_spotcheck_sheet.csv\`.
+**Method:** each answer is graded by an LLM judge (\`${s?.judge ?? "gpt-5-mini"}\`; OpenAI when it has credits, otherwise the Meta backup model, a different version from the coach's model) against the expected answer; a human spot-check sheet is exported to \`docs/eval/coach_spotcheck_sheet.csv\`.
 
 | Metric | Result |
 |---|---|
@@ -112,7 +112,7 @@ ${sys?.latency.map((l) => `| ${l.task} | ${l.n} | ${(l.p50ms / 1000).toFixed(1)}
 ## Limitations
 
 - The scam set is **synthetic** and in English only; real scam messages are more varied and may mix languages. The rules were not tuned on the test split, but the same team wrote both the rules and the prompts.
-- The coach is graded by an LLM judge; a human spot-check (sheet provided) is still needed. The knowledge base is small (13 files, 5 are placeholders) and **not yet verified by the team**.
+- The coach is graded by an LLM judge; a human spot-check (sheet provided) is still needed. The knowledge base is small (14 files from Sri Lanka Customs, the EDB, the Central Bank, Sri Lanka Post and the Ministry of Industry) and **not yet verified by the team**. Without OpenAI credits, retrieval uses keyword search over the English, Sinhala and Tamil text instead of embeddings.
 - Discover and Listing quality need human raters; the sheets are ready but not yet filled.
 - Latency numbers come from a development laptop on a home internet connection, not from Cloud Run.
 - Trade data are world **imports** reported to UN Comtrade (2020–2024); they show demand for a product category, not demand for one maker's product. HS codes marked "closest" need confirming with Sri Lanka Customs.

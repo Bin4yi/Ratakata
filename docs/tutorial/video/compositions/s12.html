@@ -27,22 +27,22 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#s12-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
     tl.fromTo("#s12-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
-    tl.fromTo("#s12-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 2.48);
-    tl.fromTo("#s12-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.93);
-    tl.fromTo("#s12-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 0.73);
-    tl.fromTo("#s12-e1-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 1.18);
-    tl.fromTo("#s12-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 0.73);
-    tl.fromTo("#s12-e2-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.18);
-    tl.fromTo("#s12-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 4.23);
-    tl.fromTo("#s12-e3-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 4.68);
-    tl.fromTo("#s12-e4", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 4.23);
-    tl.fromTo("#s12-e4-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.68);
-    tl.fromTo("#s12-e5", { opacity: 0, scale: 0.85, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.5, ease: "back.out(1.6)" }, 9.04);
-    tl.fromTo("#s12-e6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 10.79);
-    tl.fromTo("#s12-e7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 16.92);
-    tl.fromTo("#s12-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" }, 19.11);
-    tl.fromTo("#s12-e9", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 16.92);
-    tl.to("#s12-root", { opacity: 0, duration: 0.35 }, 20.20);
+    tl.fromTo("#s12-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 1.95);
+    tl.fromTo("#s12-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.40);
+    tl.fromTo("#s12-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 0.55);
+    tl.fromTo("#s12-e1-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 1.00);
+    tl.fromTo("#s12-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 0.55);
+    tl.fromTo("#s12-e2-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.00);
+    tl.fromTo("#s12-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 3.36);
+    tl.fromTo("#s12-e3-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 3.81);
+    tl.fromTo("#s12-e4", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 3.36);
+    tl.fromTo("#s12-e4-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.81);
+    tl.fromTo("#s12-e5", { opacity: 0, scale: 0.85, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.5, ease: "back.out(1.6)" }, 7.21);
+    tl.fromTo("#s12-e6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 8.62);
+    tl.fromTo("#s12-e7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 13.53);
+    tl.fromTo("#s12-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" }, 15.28);
+    tl.fromTo("#s12-e9", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 13.53);
+    tl.to("#s12-root", { opacity: 0, duration: 0.35 }, 16.28);
     window.__timelines["s12"] = tl;
   </script>
 </template>
