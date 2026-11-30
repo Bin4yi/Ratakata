@@ -1,0 +1,96 @@
+{
+  "_note": "Demo Mode fixtures for the 'Kamala from Kalutara' story. Kamala is a fictional maker. All text here was written for the demo.",
+  "profile": {
+    "name": "Kamala",
+    "district": "Kalutara",
+    "skills": ["sewing"],
+    "hoursPerWeek": 12,
+    "budgetLkr": 5000,
+    "extra": "I have many old saris from my family and coconut husks from our garden."
+  },
+  "vision": {
+    "en": [["Coconut husks", "Coconut husks"], ["Old saris", "Old saris"], ["Coconut shells", "Coconut shells"]],
+    "si": [["Coconut husks", "පොල් ලෙලි"], ["Old saris", "පරණ සාරි"], ["Coconut shells", "පොල් කටු"]],
+    "ta": [["Coconut husks", "தேங்காய் மட்டை"], ["Old saris", "பழைய சேலைகள்"], ["Coconut shells", "தேங்காய் ஓடுகள்"]]
+  },
+  "discover": {
+    "en": [
+      { "key": "sari_tote", "title": "Upcycled sari tote bags", "why": "You already sew and you have many old saris, so you can start with no new materials. World imports of textile handbags grew in the last 5 years, and the USA and France are big buyers.", "first_step": "Sew one sample bag this week from your brightest sari and take photos in daylight." },
+      { "key": "coir_pots", "title": "Coir plant pots", "why": "Coconut husks are free in your garden. Plant pots are light to ship and sell well in the spring garden season in the USA, France and Germany.", "first_step": "Make 5 small pots and test that they hold soil and water for one week." },
+      { "key": "coconut_shell_bowl", "title": "Coconut shell bowls", "why": "You have coconut shells at home. These bowls are simple to make and buyers in the USA and Germany like natural kitchenware.", "first_step": "Clean and polish 3 shells with coconut oil and check for cracks." }
+    ],
+    "si": [
+      { "key": "sari_tote", "title": "පරණ සාරිවලින් ටෝට් බෑග්", "why": "ඔබ මහනවා, ඔබ ළඟ පරණ සාරි ගොඩක් තියෙනවා. ඒ නිසා අලුත් අමුද්‍රව්‍ය නැතුවම පටන් ගන්න පුළුවන්. පසුගිය අවුරුදු 5 තුළ රෙදි බෑග් ලෝක ආනයනය වැඩි වුණා. ඇමරිකාව සහ ප්‍රංශය ප්‍රධාන ගැනුම්කරුවන්.", "first_step": "මේ සතියේ ඔබේ ලස්සනම සාරියෙන් බෑග් එකක් මහලා, දවල් එළියේ ඡායාරූප ගන්න." },
+      { "key": "coir_pots", "title": "කොහු පැළ බඳුන්", "why": "පොල් ලෙලි ඔබේ වත්තේ නොමිලේ තියෙනවා. පැළ බඳුන් බර අඩුයි, ඇමරිකාව, ප්‍රංශය, ජර්මනියේ වසන්ත උද්‍යාන සමයේ හොඳින් විකිණෙනවා.", "first_step": "කුඩා බඳුන් 5ක් හදලා, සතියක් පස් සහ වතුර දරනවාද කියලා බලන්න." },
+      { "key": "coconut_shell_bowl", "title": "පොල් කටු බඳුන්", "why": "ඔබේ ගෙදර පොල් කටු තියෙනවා. මේ බඳුන් හදන්න ලේසියි. ඇමරිකාවේ සහ ජර්මනියේ ගැනුම්කරුවන් ස්වාභාවික කුස්සි බඩුවලට කැමතියි.", "first_step": "පොල් කටු 3ක් සුද්ද කරලා පොල් තෙල්වලින් ඔප දමා, පැලුම් තියෙනවාද බලන්න." }
+    ],
+    "ta": [
+      { "key": "sari_tote", "title": "பழைய சேலை டோட் பைகள்", "why": "நீங்கள் தைக்கிறீர்கள், உங்களிடம் பல பழைய சேலைகள் உள்ளன. எனவே புதிய பொருட்கள் இல்லாமல் தொடங்கலாம். கடந்த 5 ஆண்டுகளில் துணிப் பைகளின் உலக இறக்குமதி அதிகரித்தது. அமெரிக்கா, பிரான்ஸ் முக்கிய வாங்குபவர்கள்.", "first_step": "இந்த வாரம் உங்கள் அழகான சேலையில் ஒரு மாதிரி பை தைத்து, பகல் வெளிச்சத்தில் படம் எடுங்கள்." },
+      { "key": "coir_pots", "title": "தென்னை நார் செடி தொட்டிகள்", "why": "தேங்காய் மட்டை உங்கள் தோட்டத்தில் இலவசமாக உள்ளது. செடி தொட்டிகள் எடை குறைவு, அமெரிக்கா, பிரான்ஸ், ஜெர்மனியின் வசந்த தோட்டப் பருவத்தில் நன்றாக விற்கும்.", "first_step": "5 சிறிய தொட்டிகள் செய்து, ஒரு வாரம் மண்ணும் நீரும் தாங்குகிறதா என்று பாருங்கள்." },
+      { "key": "coconut_shell_bowl", "title": "தேங்காய் ஓடு கிண்ணங்கள்", "why": "உங்கள் வீட்டில் தேங்காய் ஓடுகள் உள்ளன. இந்தக் கிண்ணங்களைச் செய்வது எளிது. அமெரிக்கா, ஜெர்மனி வாங்குபவர்கள் இயற்கை சமையலறைப் பொருட்களை விரும்புகிறார்கள்.", "first_step": "3 ஓடுகளைச் சுத்தம் செய்து தேங்காய் எண்ணெயால் மெருகூட்டி, விரிசல் உள்ளதா என்று பாருங்கள்." }
+    ]
+  },
+  "listing": {
+    "title": "Upcycled Silk Sari Tote Bag, Handmade in Sri Lanka, Reusable Shopper",
+    "description": "Each tote is sewn by hand from a pre-loved sari from Kalutara, Sri Lanka. No two bags are the same: the colours and patterns come from the sari it was made from.\n\nThe bag is lined and has a strong double-stitched handle, so it is ready for daily shopping, the beach or work. Buying it gives an old sari a second life and supports a home-based maker.",
+    "bullets": [
+      "Made from a real pre-loved sari, so every bag is one of a kind",
+      "Fully lined with double-stitched handles",
+      "Hand-sewn by Kamala in Kalutara, Sri Lanka",
+      "Folds flat for travel and daily shopping",
+      "Gift-ready: arrives folded in recycled paper"
+    ],
+    "tags": ["sari bag", "upcycled tote", "sri lanka", "handmade bag", "reusable bag", "boho tote", "silk tote", "eco gift", "shopping bag", "one of a kind", "gift for her", "beach bag", "ethnic bag"],
+    "story": "My name is Kamala and I live in Kalutara, on the west coast of Sri Lanka. My mother taught me to sew when I was young. The saris in my family carry many memories, and I did not want to throw them away. Now I turn each one into a bag that someone far away can use every day.",
+    "caption": "One sari, one story, one bag. Handmade in Sri Lanka.",
+    "local": {
+      "si": {
+        "title": "පරණ සිල්ක් සාරියකින් මැසූ ටෝට් බෑග්, ශ්‍රී ලංකාවේ අතින් සෑදූ, නැවත භාවිත කළ හැකි සාප්පු බෑග්",
+        "description": "සෑම බෑග් එකක්ම කළුතරේ පරණ සාරියකින් අතින් මසා ඇත. බෑග් දෙකක් එක සමාන නැහැ: වර්ණ සහ රටා එන්නේ එය සෑදූ සාරියෙන්.\n\nබෑග් එකට ඇතුළු ආවරණයක් සහ දෙවරක් මැසූ ශක්තිමත් අල්ලුවක් ඇත. සාප්පු යාමට, මුහුදු වෙරළට හෝ වැඩට සූදානම්. මෙය මිලදී ගැනීමෙන් පරණ සාරියකට දෙවන ජීවිතයක් ලැබෙන අතර ගෙදර සිට වැඩ කරන නිර්මාණකරුවෙකුට සහාය වේ.",
+        "bullets": ["සැබෑ පරණ සාරියකින් සාදා ඇත, එබැවින් සෑම බෑග් එකක්ම අද්විතීයයි", "සම්පූර්ණ ඇතුළු ආවරණය සහ දෙවරක් මැසූ අල්ලු", "ශ්‍රී ලංකාවේ කළුතරේ කමලා විසින් අතින් මසා ඇත", "ගමන් සහ දෛනික සාප්පු සඳහා නැමිය හැක", "තෑග්ගකට සූදානම්: ප්‍රතිචක්‍රීකරණය කළ කඩදාසියෙන් ඔතා එවයි"],
+        "story": "මගේ නම කමලා, මම ශ්‍රී ලංකාවේ බටහිර වෙරළේ කළුතරේ ජීවත් වෙනවා. මම පොඩි කාලේ අම්මා මට මහන්න ඉගැන්නුවා. අපේ පවුලේ සාරිවල ගොඩක් මතක තියෙනවා, ඒවා විසි කරන්න මට ඕන වුණේ නැහැ. දැන් මම එකින් එක ඈත ඉන්න කෙනෙකුට හැමදාම පාවිච්චි කරන්න පුළුවන් බෑග් එකක් බවට පත් කරනවා.",
+        "caption": "එක සාරියක්, එක කතාවක්, එක බෑග් එකක්. ශ්‍රී ලංකාවේ අතින් සෑදූ."
+      },
+      "ta": {
+        "title": "பழைய பட்டுச் சேலையில் தைத்த டோட் பை, இலங்கையில் கையால் செய்தது, மீண்டும் பயன்படுத்தக்கூடிய ஷாப்பிங் பை",
+        "description": "ஒவ்வொரு பையும் களுத்துறையில் பழைய சேலையிலிருந்து கையால் தைக்கப்பட்டது. இரண்டு பைகள் ஒன்றுபோல் இருக்காது: நிறங்களும் வடிவங்களும் அந்தச் சேலையிலிருந்து வருகின்றன.\n\nபைக்கு உள் துணியும் இருமுறை தைத்த வலுவான கைப்பிடியும் உள்ளது. ஷாப்பிங், கடற்கரை அல்லது வேலைக்குத் தயார். இதை வாங்குவது பழைய சேலைக்கு இரண்டாம் வாழ்க்கை தருகிறது, வீட்டிலிருந்து வேலை செய்யும் கைவினைஞருக்கு உதவுகிறது.",
+        "bullets": ["உண்மையான பழைய சேலையில் செய்தது, எனவே ஒவ்வொரு பையும் தனித்துவமானது", "முழு உள் துணி மற்றும் இருமுறை தைத்த கைப்பிடிகள்", "இலங்கை களுத்துறையில் கமலா கையால் தைத்தது", "பயணம் மற்றும் தினசரி ஷாப்பிங்கிற்கு மடிக்கலாம்", "பரிசுக்குத் தயார்: மறுசுழற்சி காகிதத்தில் மடித்து வரும்"],
+        "story": "என் பெயர் கமலா, நான் இலங்கையின் மேற்குக் கரையில் உள்ள களுத்துறையில் வசிக்கிறேன். சிறு வயதில் என் அம்மா எனக்குத் தையல் கற்றுக்கொடுத்தார். எங்கள் குடும்பச் சேலைகளில் பல நினைவுகள் உள்ளன, அவற்றை எறிய எனக்கு மனமில்லை. இப்போது ஒவ்வொன்றையும் தொலைவில் உள்ள ஒருவர் தினமும் பயன்படுத்தும் பையாக மாற்றுகிறேன்.",
+        "caption": "ஒரு சேலை, ஒரு கதை, ஒரு பை. இலங்கையில் கையால் செய்தது."
+      }
+    }
+  },
+  "buyerMessages": {
+    "scam": "Hello dear, I am very interested in buying 50 of your sari bags for my shop in London. I will pay by cheque for $3,500 which is more than the price. Please cash it and send back the extra $1,200 by Western Union to my shipping agent, who will collect the bags from you. This is urgent, I need it within 24 hours.",
+    "genuine": "Hi Kamala! I love the sari tote I saw on your page. Do you have one in blue or green? And how long would shipping to Germany take? I'd like to buy two as gifts for my sisters."
+  },
+  "buyerReplies": {
+    "scam": {
+      "translation": {
+        "en": "The buyer wants 50 bags for a shop in London. They will send a cheque for $3,500, more than the price, and want you to cash it and send $1,200 back by Western Union to their shipping agent, who will collect the bags. They say it is urgent, within 24 hours.",
+        "si": "ලන්ඩනයේ සාප්පුවක් සඳහා බෑග් 50ක් අවශ්‍ය බව ගැනුම්කරු කියයි. මිලට වඩා වැඩි ඩොලර් 3,500ක චෙක්පතක් එවා, එය මාරු කර ඩොලර් 1,200ක් වෙස්ටර්න් යූනියන් හරහා ඔවුන්ගේ නැව්ගත කිරීමේ නියෝජිතයාට ආපසු යවන්න කියයි. එම නියෝජිතයා බෑග් රැගෙන යයි. පැය 24ක් ඇතුළත, හදිසියි කියා කියයි.",
+        "ta": "லண்டனில் உள்ள கடைக்கு 50 பைகள் வேண்டும் என்கிறார். விலையை விட அதிகமான $3,500 காசோலையை அனுப்பி, அதை மாற்றி $1,200 ஐ வெஸ்டர்ன் யூனியன் மூலம் தனது அனுப்பும் முகவருக்குத் திருப்பி அனுப்பச் சொல்கிறார். முகவர் பைகளை எடுத்துச் செல்வார். 24 மணி நேரத்தில், அவசரம் என்கிறார்."
+      },
+      "reply_en": "Thank you for your interest in my bags. I only accept payment of the exact price through the marketplace checkout, and I ship the bags myself with tracking. I cannot accept cheques, overpayments or send money to agents. If you would like to order, please use the shop checkout.",
+      "reply_local": {
+        "en": "Thank you for your interest in my bags. I only accept payment of the exact price through the marketplace checkout, and I ship the bags myself with tracking. I cannot accept cheques, overpayments or send money to agents. If you would like to order, please use the shop checkout.",
+        "si": "මගේ බෑග් ගැන උනන්දුවට ස්තුතියි. මම නිවැරදි මිල පමණක්, වෙළඳපොළ ගෙවීම් ක්‍රමය හරහා බාරගන්නවා. බෑග් මමම හඹා යා හැකි ලෙස යවනවා. චෙක්පත්, වැඩිපුර ගෙවීම් බාරගැනීමට හෝ නියෝජිතයන්ට මුදල් යැවීමට මට නොහැක. ඇණවුම් කිරීමට කැමති නම්, කරුණාකර සාප්පුවේ ගෙවීම් ක්‍රමය භාවිත කරන්න.",
+        "ta": "என் பைகளில் ஆர்வம் காட்டியதற்கு நன்றி. சரியான விலையை சந்தைத் தளத்தின் கட்டண முறை மூலம் மட்டுமே ஏற்றுக்கொள்கிறேன். பைகளை நானே கண்காணிப்பு எண்ணுடன் அனுப்புகிறேன். காசோலைகள், அதிகப் பணம் ஏற்கவோ முகவர்களுக்குப் பணம் அனுப்பவோ முடியாது. ஆர்டர் செய்ய விரும்பினால், கடையின் கட்டண முறையைப் பயன்படுத்துங்கள்."
+      }
+    },
+    "genuine": {
+      "translation": {
+        "en": "The buyer loves your sari tote. They ask if you have one in blue or green, and how long shipping to Germany takes. They want to buy two as gifts for their sisters.",
+        "si": "ගැනුම්කරු ඔබේ සාරි ටෝට් බෑග් එකට කැමතියි. නිල් හෝ කොළ පාටින් තියෙනවාද, ජර්මනියට යැවීමට කොපමණ කාලයක් යනවාද කියා අහනවා. සහෝදරියන්ට තෑගි ලෙස දෙකක් ගන්න කැමතියි.",
+        "ta": "வாங்குபவருக்கு உங்கள் சேலை டோட் பை பிடித்திருக்கிறது. நீலம் அல்லது பச்சை நிறத்தில் உள்ளதா, ஜெர்மனிக்கு அனுப்ப எவ்வளவு நாள் ஆகும் என்று கேட்கிறார். சகோதரிகளுக்குப் பரிசாக இரண்டு வாங்க விரும்புகிறார்."
+      },
+      "reply_en": "Hello, thank you so much for your kind message! I have one blue and one green sari tote ready now, and I can send photos of both. I will check the exact shipping time and cost to Germany and tell you. If you order both through the shop, I will pack them as gifts.",
+      "reply_local": {
+        "en": "Hello, thank you so much for your kind message! I have one blue and one green sari tote ready now, and I can send photos of both. I will check the exact shipping time and cost to Germany and tell you. If you order both through the shop, I will pack them as gifts.",
+        "si": "ආයුබෝවන්, ඔබේ කාරුණික පණිවිඩයට බොහොම ස්තුතියි! මට දැන් නිල් සහ කොළ සාරි ටෝට් බෑග් එක බැගින් සූදානම්, දෙකේම ඡායාරූප එවන්න පුළුවන්. ජර්මනියට යැවීමට යන නිවැරදි කාලය සහ වියදම බලා මම ඔබට කියන්නම්. සාප්පුව හරහා දෙකම ඇණවුම් කළොත්, මම ඒවා තෑගි ලෙස ඔතලා එවන්නම්.",
+        "ta": "வணக்கம், உங்கள் அன்பான செய்திக்கு மிக்க நன்றி! என்னிடம் இப்போது ஒரு நீல மற்றும் ஒரு பச்சை சேலை டோட் பை தயாராக உள்ளது, இரண்டின் படங்களையும் அனுப்பலாம். ஜெர்மனிக்கு அனுப்ப ஆகும் சரியான நேரத்தையும் செலவையும் பார்த்துச் சொல்கிறேன். கடை மூலம் இரண்டையும் ஆர்டர் செய்தால், பரிசாகப் பொதி செய்து அனுப்புவேன்."
+      }
+    }
+  },
+  "price": { "materialsLkr": 150, "hours": 3, "hourlyRateLkr": 300, "packagingLkr": 120, "shippingLkr": 0, "platformFeePct": 6.5, "paymentFeePct": 4, "marginPct": 30 }
+}
