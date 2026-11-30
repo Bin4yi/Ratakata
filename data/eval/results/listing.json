@@ -1,0 +1,10 @@
+{
+  "at": "2026-11-30T17:35:11.675Z",
+  "products": 20,
+  "baselineModel": "gpt-5-nano",
+  "providers": [
+    "meta"
+  ],
+  "sheet": "docs/eval/listing_ab_sheet.csv",
+  "status": "waiting for human A/B ratings"
+}

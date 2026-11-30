@@ -1,12 +1,11 @@
 import { describe, expect, it } from "vitest";
-import sharp from "sharp";
 import kamala from "@/data/demo/kamala.json";
 import { discoverIdeas, rankCandidates } from "@/lib/services/discover";
 import { askCoach } from "@/lib/services/coach";
 import { writeListing } from "@/lib/services/listing";
 import { scamCheck, draftBuyerReply } from "@/lib/services/buyer";
 import { ListingOut } from "@/lib/ai/schemas";
-import { renderPoster, wrap } from "@/lib/media/poster";
+
 
 const kamalaInput = { locale: "si" as const, materials: ["Coconut husks", "Old saris", "Coconut shells"], skills: ["sewing"], extra: "", district: "Kalutara", hoursPerWeek: 12, budgetLkr: 5000 };
 
@@ -58,13 +57,19 @@ describe("Listing, buyer reply and scam check (Demo Mode)", () => {
   });
 });
 
-describe("posters", () => {
-  it("wraps captions to the max lines", () => {
+// sharp is a native module; some locked-down Windows machines block it (Application Control).
+const sharpOk = await import("sharp").then(() => true).catch(() => false);
+
+describe.skipIf(!sharpOk)("posters", () => {
+  it("wraps captions to the max lines", async () => {
+    const { wrap } = await import("@/lib/media/poster");
     const lines = wrap("one two three four five six seven eight nine ten eleven twelve", 40, 200, 2);
     expect(lines.length).toBe(2);
     expect(lines[1].endsWith("…")).toBe(true);
   });
   it("renders a square PNG poster from a photo", async () => {
+    const sharp = (await import("sharp")).default;
+    const { renderPoster } = await import("@/lib/media/poster");
     const jpg = await sharp({ create: { width: 64, height: 64, channels: 3, background: "#9b2335" } }).jpeg().toBuffer();
     const png = await renderPoster({ template: "square", photo: `data:image/jpeg;base64,${jpg.toString("base64")}`, caption: "Handmade in Sri Lanka", maker: "Kamala", district: "Kalutara" });
     const meta = await sharp(png).metadata();

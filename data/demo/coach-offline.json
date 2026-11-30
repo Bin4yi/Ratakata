@@ -1,0 +1,81 @@
+[
+ {
+  "key": "register",
+  "match": "regist|ලියාපදිංචි|பதிவு",
+  "unknown": false,
+  "answer": {
+   "en": "No. The EDB's compulsory Scheme for Registration of Exporters was revoked by Extraordinary Gazette Notification No. 2118/60 of 11 April 2019. The aim was to reduce the number of registrations exporters need with different institutions.",
+   "si": "EDB සමඟ ලියාපදිංචි වීමට අවශ්‍යද?\n\nනැහැ. EDBගේ \"Scheme for Registration of Exporters\" Extraordinary Gazette Notification No. 2118/60 of 11 April 2019 යටතේ අවලංගු කර ඇත. මෙය කරන ලද්දේ අපනයනකරුවන්ට විවිධ ආයතන සමඟ අවශ්‍ය වන ලියාපදිංචි ගණන අඩු කිරීමයි.",
+   "ta": "EDB இன் பதிவு தேவைதானா?\n\nஇல்லை. EDBயின் \"Scheme for Registration of Exporters\" Extraordinary Gazette Notification No. 2118/60 of 11 April 2019 மூலம் ரத்து செய்யப்பட்டது. இதன் நோக்கம் விற்பனையாளர் பல்வேறு நிறுவனங்களில் செய்ய வேண்டிய பதிவுகளை குறைப்பதாகும்."
+  },
+  "citation": {
+   "id": "edb-registration#1",
+   "title": "Registering as an exporter with the EDB",
+   "heading": "Is registration with the EDB required?",
+   "source_url": "https://www.srilankabusiness.com/exporters/register-with-edb/",
+   "source_name": "Sri Lanka Export Development Board — Register as an Exporter",
+   "verified": false,
+   "placeholder": false
+  }
+ },
+ {
+  "key": "charges",
+  "match": "charge|fee|levy|ගාස්තු|கட்டண",
+  "unknown": false,
+  "answer": {
+   "en": "Customs charges Rs. 550 per declaration: a computer fee of Rs. 250 and an examination fee of Rs. 300.",
+   "si": "ප්‍රකාශනයකට කස්ටම් ගාස්තු Rs. 550 වේ: ඒකට Rs. 250 ක් කම්පියුටර් ගාස්තුවක් සහ Rs. 300 ක් පරීක්ෂණ ගාස්තුවක් ඇතුළත් වේ.",
+   "ta": "ஒவ்வொரு அறிக்கைக்குமான சுங்கக் கட்டணம் Rs. 550: இதில் Rs. 250 கணினி கட்டணம் மற்றும் Rs. 300 பரிசோதனை கட்டணம் அடங்கும்."
+  },
+  "citation": {
+   "id": "customs-charges-levies#1",
+   "title": "Customs charges and export levies",
+   "heading": "Customs charges per declaration",
+   "source_url": "https://www.customs.gov.lk/services/exporting-goods/",
+   "source_name": "Sri Lanka Customs — Exporting Goods",
+   "verified": false,
+   "placeholder": false
+  }
+ },
+ {
+  "key": "cusdec",
+  "match": "cusdec|declar|ප්‍රකාශ|அறிவிப்பு",
+  "unknown": false,
+  "answer": {
+   "en": "Every export must be declared to Sri Lanka Customs with a Customs Declaration, called a CusDec. You submit it online when you are ready to export.\nEither a Customs House Agent (CHA) or the exporter can be the declarant (the person who submits it).",
+   "si": "ඕනෑම අරගන්නා/සිදු කරන ගිණුම් රැප්තීකරණයක් ශ්‍රී ලංකා කස්ටම් දෙපාර්තමේන්තුවට Customs Declaration එකක් ලෙස ඉදිරිපත් කළ යුතුයි. මෙය CusDec කියලා හඳුන්වනවා. ඔබට රප්ත කිරීමට සූදානම් වුනාම මේ CusDec අන්තර්ජාලයෙන් (online) ඉදිරිපත් කරන්න. CusDec ඉදිරිපත් කරන පුද්ගලයා (declarant) විය හැක්කේ Customs House Agent (CHA) කෙනෙක් හෝ exporter (ආයතනය හෝ පුද්ගලයා) විය හැක.",
+   "ta": "எல்லா ஏற்றுமைகளும் ශ්‍රී லங்கா சுங்கத்துறைக்கு Customs Declaration ஆக தெரிவிக்கப்பட வேண்டும். இதை CusDec என்று அழைக்கின்றனர். நீங்கள் ஏற்றுமதிக்கு தயாராகும்போது இதை ஆன்லைனில் சமர்ப்பிக்க வேண்டும். CusDec யை சமர்ப்பிப்பவர் (declarant) அநு Customs House Agent (CHA) ஆவார் அல்லது exporter (ஏற்றுமதியாளர்) ஆவார்."
+  },
+  "citation": {
+   "id": "customs-export-declaration#1",
+   "title": "Declaring an export to Sri Lanka Customs",
+   "heading": "The export declaration (CusDec)",
+   "source_url": "https://www.customs.gov.lk/services/exporting-goods/",
+   "source_name": "Sri Lanka Customs — Exporting Goods",
+   "verified": false,
+   "placeholder": false
+  }
+ },
+ {
+  "key": "pack",
+  "match": "pack|ඇසුරුම්|பொதி",
+  "unknown": true,
+  "answer": {
+   "en": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
+   "si": "මම දන්නේ නැහැ. කරුණාකර අපනයන සංවර්ධන මණ්ඩලයෙන් (EDB) අහන්න: +94 11 2300705.",
+   "ta": "எனக்குத் தெரியாது. ஏற்றுமதி அபிவிருத்திச் சபையிடம் (EDB) கேளுங்கள்: +94 11 2300705."
+  },
+  "citation": null
+ },
+ {
+  "key": "paid",
+  "match": "paid|payment|ගෙවීම|මුදල්|பணம்",
+  "unknown": true,
+  "answer": {
+   "en": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
+   "si": "මම දන්නේ නැහැ. කරුණාකර අපනයන සංවර්ධන මණ්ඩලයෙන් (EDB) අහන්න: +94 11 2300705.",
+   "ta": "எனக்குத் தெரியாது. ஏற்றுமதி அபிவிருத்திச் சபையிடம் (EDB) கேளுங்கள்: +94 11 2300705."
+  },
+  "citation": null
+ }
+]

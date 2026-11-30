@@ -1,0 +1,567 @@
+{
+  "capUsd": 1.5,
+  "entries": [
+    {
+      "name": "wali-base",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "generations",
+      "size": "1024x1024",
+      "quality": "medium",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 183,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 183
+        },
+        "output_tokens": 1449,
+        "output_tokens_details": {
+          "image_tokens": 1449,
+          "text_tokens": 0
+        },
+        "total_tokens": 1632
+      },
+      "costUsd": 0.0444,
+      "costSource": "usage",
+      "at": "2026-11-30T17:25:27.365Z"
+    },
+    {
+      "name": "wali-wave",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1194,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 170
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1858
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:25:55.712Z"
+    },
+    {
+      "name": "wali-thinking",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1201,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 177
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1865
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:26:25.519Z"
+    },
+    {
+      "name": "wali-celebrate",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1193,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 169
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1857
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:26:56.758Z"
+    },
+    {
+      "name": "wali-warning",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1199,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 175
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1863
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:27:24.231Z"
+    },
+    {
+      "name": "wali-idea",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1198,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 174
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1862
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:27:48.453Z"
+    },
+    {
+      "name": "wali-explore",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1199,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 175
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1863
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:28:15.422Z"
+    },
+    {
+      "name": "wali-learn",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1195,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 171
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1859
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:28:39.528Z"
+    },
+    {
+      "name": "wali-market",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1199,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 175
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1863
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:29:05.879Z"
+    },
+    {
+      "name": "wali-ship",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1200,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 176
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1864
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:29:32.461Z"
+    },
+    {
+      "name": "hero-home",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "generations",
+      "size": "1536x1024",
+      "quality": "medium",
+      "background": "opaque",
+      "usage": {
+        "input_tokens": 102,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 102
+        },
+        "output_tokens": 1132,
+        "output_tokens_details": {
+          "image_tokens": 1132,
+          "text_tokens": 0
+        },
+        "total_tokens": 1234
+      },
+      "costUsd": 0.0345,
+      "costSource": "usage",
+      "at": "2026-11-30T17:29:55.007Z"
+    },
+    {
+      "name": "onboarding-maker",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "generations",
+      "size": "1024x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 122,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 122
+        },
+        "output_tokens": 824,
+        "output_tokens_details": {
+          "image_tokens": 824,
+          "text_tokens": 0
+        },
+        "total_tokens": 946
+      },
+      "costUsd": 0.0253,
+      "costSource": "usage",
+      "at": "2026-11-30T17:30:14.610Z"
+    },
+    {
+      "name": "og-image",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "generations",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "opaque",
+      "usage": {
+        "input_tokens": 129,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 129
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 793
+      },
+      "costUsd": 0.0206,
+      "costSource": "usage",
+      "at": "2026-11-30T17:30:45.410Z"
+    },
+    {
+      "name": "wali-camera",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1197,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 173
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1861
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:31:15.497Z"
+    },
+    {
+      "name": "wali-listen",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1196,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 172
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1860
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:31:40.232Z"
+    },
+    {
+      "name": "wali-handshake",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1197,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 173
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1861
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:32:06.912Z"
+    },
+    {
+      "name": "wali-oops",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1198,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 174
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1862
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:32:33.934Z"
+    },
+    {
+      "name": "wali-sleep",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1206,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 182
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1870
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:33:07.989Z"
+    },
+    {
+      "name": "wali-language",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 1192,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 168
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1856
+      },
+      "costUsd": 0.029,
+      "costSource": "usage",
+      "at": "2026-11-30T17:33:33.079Z"
+    },
+    {
+      "name": "hero-discover",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "generations",
+      "size": "1536x1024",
+      "quality": "medium",
+      "background": "opaque",
+      "usage": {
+        "input_tokens": 100,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 100
+        },
+        "output_tokens": 1132,
+        "output_tokens_details": {
+          "image_tokens": 1132,
+          "text_tokens": 0
+        },
+        "total_tokens": 1232
+      },
+      "costUsd": 0.0345,
+      "costSource": "usage",
+      "at": "2026-11-30T17:34:11.503Z"
+    },
+    {
+      "name": "onboarding-officer",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "generations",
+      "size": "1024x1024",
+      "quality": "low",
+      "background": "transparent",
+      "usage": {
+        "input_tokens": 101,
+        "input_tokens_details": {
+          "image_tokens": 0,
+          "text_tokens": 101
+        },
+        "output_tokens": 824,
+        "output_tokens_details": {
+          "image_tokens": 824,
+          "text_tokens": 0
+        },
+        "total_tokens": 925
+      },
+      "costUsd": 0.0252,
+      "costSource": "usage",
+      "at": "2026-11-30T17:34:31.538Z"
+    },
+    {
+      "name": "wali-ship",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "green",
+      "usage": {
+        "input_tokens": 1224,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 200
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1888
+      },
+      "costUsd": 0.0291,
+      "costSource": "usage",
+      "at": "2026-11-30T21:22:58.369Z"
+    },
+    {
+      "name": "wali-listen",
+      "model": "gpt-image-2.6-sunburst",
+      "endpoint": "edits",
+      "size": "1536x1024",
+      "quality": "low",
+      "background": "green",
+      "usage": {
+        "input_tokens": 1220,
+        "input_tokens_details": {
+          "image_tokens": 1024,
+          "text_tokens": 196
+        },
+        "output_tokens": 664,
+        "output_tokens_details": {
+          "image_tokens": 664,
+          "text_tokens": 0
+        },
+        "total_tokens": 1884
+      },
+      "costUsd": 0.0291,
+      "costSource": "usage",
+      "at": "2026-11-30T21:23:31.789Z"
+    }
+  ],
+  "failures": [],
+  "dropped": [],
+  "notes": [
+    "Transparency method: api (decided on wali-base).",
+    "Regenerated wali-ship (--force --green): previous result had a white vignette instead of transparency.",
+    "Regenerated wali-listen (--force --green): previous result had a white vignette instead of transparency."
+  ],
+  "model": "gpt-image-2.6-sunburst",
+  "totalUsd": 0.6777,
+  "transparency": "api"
+}

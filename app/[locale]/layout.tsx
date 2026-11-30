@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     manifest: "/manifest.webmanifest",
     icons: { icon: "/icons/icon-192.png", apple: "/icons/apple-touch-icon.png" },
     appleWebApp: { capable: true, title: "Ratakata", statusBarStyle: "default" },
-    openGraph: { title: "Ratakata", description: t("tagline"), images: ["/assets/og-image.png"] },
+    openGraph: { title: "Ratakata", description: t("tagline"), images: ["/assets/og-image.jpg"] },
     alternates: { languages: { si: "/si", ta: "/ta", en: "/en" } },
     metadataBase: new URL(process.env.PUBLIC_URL || "http://localhost:3000"),
   };

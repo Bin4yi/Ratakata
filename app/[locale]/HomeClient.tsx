@@ -33,7 +33,7 @@ export function HomeProjects() {
       <h2 className="mb-3 text-xl font-bold">{t("projects")}</h2>
       {!projects.length ? (
         <div className="card flex items-center gap-3 p-4">
-          <Wali mood="sleep" size="md" />
+          <Wali mood="sleep" size="sm" />
           <p className="text-muted">{t("noProjects")}</p>
         </div>
       ) : (

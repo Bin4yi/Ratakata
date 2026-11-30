@@ -1,5 +1,6 @@
 "use client";
 
+import coachPack from "@/data/demo/coach-offline.json";
 import kamala from "@/data/demo/kamala.json";
 import { checkRules } from "@/lib/scam-rules";
 import type { Locale } from "./types";
@@ -36,6 +37,14 @@ export function offlineListing(locale: Locale) {
   const l = kamala.listing;
   const local = locale === "en" ? { title: l.title, description: l.description, bullets: l.bullets, story: l.story, caption: l.caption } : l.local[locale];
   return { listing: { ...l, local }, meta: offlineMeta("listing") };
+}
+
+/** Offline coach: answers the quick questions from a small verbatim pack of the knowledge base. */
+export function offlineCoach(locale: Locale, question: string) {
+  const hit = coachPack.find((t) => new RegExp(t.match, "i").test(question));
+  if (!hit) return null;
+  const answer = (hit.answer as Record<Locale, string>)[locale];
+  return { answer, unknown: hit.unknown, citations: hit.citation ? [hit.citation] : [], meta: offlineMeta("coach") };
 }
 
 export const isOffline = () => typeof navigator !== "undefined" && !navigator.onLine;

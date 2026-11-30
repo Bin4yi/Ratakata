@@ -4,7 +4,7 @@ import { Check, ExternalLink, Send } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
 import { useEffect, useRef, useState } from "react";
 import { postJson } from "@/lib/client/api";
-import { isOffline } from "@/lib/client/offline-demo";
+import { isOffline, offlineCoach } from "@/lib/client/offline-demo";
 import { setState, updateProject, useStore } from "@/lib/client/store";
 import { CHECKLIST_STEPS, type ChatMsg, type Locale } from "@/lib/client/types";
 import { LotusRosette } from "@/components/patterns";
@@ -40,6 +40,11 @@ export function Learn() {
     push({ role: "user", content: question });
     setBusy(true);
     try {
+      const offline = isOffline() ? offlineCoach(locale, question) : null;
+      if (offline) {
+        push({ role: "assistant", content: offline.answer, citations: offline.citations, unknown: offline.unknown });
+        return;
+      }
       if (isOffline()) throw new Error("offline");
       const history = chat.slice(-4).map((m) => ({ role: m.role, content: m.content.slice(0, 1500) }));
       const res = await postJson<{ answer: string; unknown: boolean; citations: ChatMsg["citations"] }>("/api/ai/coach", { locale, question, product: project?.title, history });

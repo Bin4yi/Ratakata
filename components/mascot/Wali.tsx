@@ -14,7 +14,7 @@ export type WaliMood =
 
 const SIZES = { sm: 48, md: 96, lg: 160 } as const;
 
-type Entry = { still: string; webp?: string; gif?: string; w: number; h: number; webpKb?: number };
+type Entry = { still: string; stillSm?: string; stillMd?: string; webp?: string; webpMd?: string; webpSm?: string; gif?: string; w: number; h: number; webpKb?: number };
 const MOODS = (manifest as { moods: Record<string, Entry> }).moods;
 
 /**
@@ -60,7 +60,9 @@ export function Wali({ mood, size = "md", label, className = "", priority = fals
       </span>
     );
   }
-  const src = canAnimate && visible && pageVisible ? entry.webp! : entry.still;
+  const anim = size === "sm" ? entry.webpSm ?? entry.webp : size === "md" ? entry.webpMd ?? entry.webp : entry.webp;
+  const still = size === "sm" ? entry.stillSm ?? entry.still : size === "md" ? entry.stillMd ?? entry.still : entry.still;
+  const src = canAnimate && visible && pageVisible ? anim! : still;
   return (
     <span ref={ref} className={`inline-block shrink-0 ${className}`} style={style}>
       {/* eslint-disable-next-line @next/next/no-img-element -- tiny local art; next/image adds JS and no benefit here */}

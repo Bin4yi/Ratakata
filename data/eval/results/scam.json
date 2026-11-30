@@ -1,0 +1,124 @@
+{
+  "at": "2026-11-30T17:30:58.822Z",
+  "dataset": "data/eval/scam_messages.jsonl (120 synthetic, 40 dev / 80 test)",
+  "positive": "risk medium or high",
+  "providers": {
+    "meta": 120
+  },
+  "metrics": {
+    "dev": {
+      "rules": {
+        "n": 40,
+        "tp": 11,
+        "fp": 3,
+        "fn": 9,
+        "tn": 17,
+        "precision": 0.786,
+        "recall": 0.55,
+        "f1": 0.647,
+        "accuracy": 0.7
+      },
+      "ai": {
+        "n": 40,
+        "tp": 19,
+        "fp": 4,
+        "fn": 1,
+        "tn": 16,
+        "precision": 0.826,
+        "recall": 0.95,
+        "f1": 0.884,
+        "accuracy": 0.875
+      },
+      "combined": {
+        "n": 40,
+        "tp": 19,
+        "fp": 4,
+        "fn": 1,
+        "tn": 16,
+        "precision": 0.826,
+        "recall": 0.95,
+        "f1": 0.884,
+        "accuracy": 0.875
+      }
+    },
+    "test": {
+      "rules": {
+        "n": 80,
+        "tp": 17,
+        "fp": 4,
+        "fn": 23,
+        "tn": 36,
+        "precision": 0.81,
+        "recall": 0.425,
+        "f1": 0.557,
+        "accuracy": 0.663
+      },
+      "ai": {
+        "n": 80,
+        "tp": 40,
+        "fp": 5,
+        "fn": 0,
+        "tn": 35,
+        "precision": 0.889,
+        "recall": 1,
+        "f1": 0.941,
+        "accuracy": 0.938
+      },
+      "combined": {
+        "n": 80,
+        "tp": 40,
+        "fp": 6,
+        "fn": 0,
+        "tn": 34,
+        "precision": 0.87,
+        "recall": 1,
+        "f1": 0.93,
+        "accuracy": 0.925
+      }
+    }
+  },
+  "testErrors": [
+    {
+      "id": "m070",
+      "subtype": "product questions",
+      "truth": "genuine",
+      "rule": "low",
+      "ai": "medium"
+    },
+    {
+      "id": "m074",
+      "subtype": "custom orders",
+      "truth": "genuine",
+      "rule": "medium",
+      "ai": "medium"
+    },
+    {
+      "id": "m077",
+      "subtype": "custom orders",
+      "truth": "genuine",
+      "rule": "high",
+      "ai": "low"
+    },
+    {
+      "id": "m087",
+      "subtype": "shipping questions",
+      "truth": "genuine",
+      "rule": "high",
+      "ai": "medium"
+    },
+    {
+      "id": "m099",
+      "subtype": "wholesale or bulk inquiry from a small shop",
+      "truth": "genuine",
+      "rule": "medium",
+      "ai": "medium"
+    },
+    {
+      "id": "m114",
+      "subtype": "time-sensitive but legitimate",
+      "truth": "genuine",
+      "rule": "low",
+      "ai": "medium"
+    }
+  ]
+}

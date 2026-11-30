@@ -76,7 +76,8 @@
         "title": "Sell safely",
         "desc": "Fair USD price, buyer replies you approve, scam warnings."
       }
-    }
+    },
+    "heroAlt": "Illustration: a Sri Lankan woman weaving on a handloom on a village veranda at golden hour"
   },
   "onboarding": {
     "chooseLanguage": "Choose your language",
@@ -91,7 +92,9 @@
     "district": "District",
     "start": "Start",
     "consent": "Photos you add are used only to suggest ideas and make your listing. You can delete them any time.",
-    "welcome": "Welcome to Ratakata"
+    "welcome": "Welcome to Ratakata",
+    "artMakers": "Illustration: Sri Lankan makers from different communities with their crafts",
+    "artOfficer": "Illustration: a co-op officer helping two makers with a phone"
   },
   "discover": {
     "title": "Find the right product",
@@ -148,7 +151,8 @@
       "drying": "Drying spices"
     },
     "weeks": "{a}–{b} weeks",
-    "sourceNote": "UN Comtrade (demand, buyers). Cost and price are team estimates — check locally."
+    "sourceNote": "UN Comtrade (demand, buyers). Cost and price are team estimates — check locally.",
+    "heroAlt": "Illustration: coconut husks, clay, bamboo and saris on a woven mat"
   },
   "learn": {
     "title": "Learn to export",

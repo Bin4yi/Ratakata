@@ -1,0 +1,68 @@
+{
+  "generatedAt": "2026-11-30T21:24:36.708Z",
+  "assets": {
+    "hero-discover": {
+      "files": [
+        "/assets/hero-discover-480.webp",
+        "/assets/hero-discover-960.webp",
+        "/assets/hero-discover-1440.webp"
+      ],
+      "kb": [
+        32.7,
+        105,
+        198.9
+      ],
+      "type": "hero (full-bleed)"
+    },
+    "hero-home": {
+      "files": [
+        "/assets/hero-home-480.webp",
+        "/assets/hero-home-960.webp",
+        "/assets/hero-home-1440.webp"
+      ],
+      "kb": [
+        34,
+        104.9,
+        189.8
+      ],
+      "type": "hero (full-bleed)"
+    },
+    "og-image": {
+      "files": [
+        "/assets/og-image-480.webp",
+        "/assets/og-image-960.webp",
+        "/assets/og-image-1440.webp",
+        "/assets/og-image.jpg"
+      ],
+      "kb": [
+        25.1,
+        76.1,
+        137.7,
+        140.4
+      ],
+      "type": "hero (full-bleed)"
+    },
+    "onboarding-maker": {
+      "files": [
+        "/assets/onboarding-maker-480.webp",
+        "/assets/onboarding-maker-960.webp"
+      ],
+      "kb": [
+        52.8,
+        146.3
+      ],
+      "type": "illustration (opaque, own background)"
+    },
+    "onboarding-officer": {
+      "files": [
+        "/assets/onboarding-officer-480.webp",
+        "/assets/onboarding-officer-960.webp"
+      ],
+      "kb": [
+        30.7,
+        79.5
+      ],
+      "type": "illustration (opaque, own background)"
+    }
+  }
+}

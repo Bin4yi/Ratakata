@@ -65,3 +65,27 @@ Plan (written before the follow-up work started; the first prompt and the follow
 - PWA icons are drawn in code (lotus rosette + circuit node) — crisp at every size, no image-generation cost.
 - On-device fallbacks (`lib/client/offline-demo.ts`) answer the Kamala demo when the phone is offline, so venue Wi-Fi failure does not break the demo.
 - Translations of the UI (si, ta) were written for this build and **need a native-speaker review**.
+
+## Assets (follow-up)
+
+- Image model **gpt-image-2.6-sunburst** was available in `GET /v1/models` (no fallback needed).
+- Pricing from the OpenAI pricing page (2026-11-30): $30 / 1M image output tokens, $8 / 1M image input, $5 / 1M text input. Every cost is computed from the response `usage`.
+- Measured: `wali-base` 1024² medium = **$0.044** (1449 output tokens); 1536×1024 low sprite sheets via edits ≈ **$0.029** (664 output + ~1100 reference-image input tokens); 1536×1024 medium hero ≈ $0.035. The 2.6 "low" did not cost more than the conservative estimate.
+- Dry run: 21 images, estimate $1.27 (≤ $1.30 start limit). Real spend after the run: $0.62. Nothing was dropped.
+- **Transparency method: the API's `background: "transparent"` worked** for `wali-base` and most sprites. `wali-ship` and `wali-listen` came back with a soft white vignette (visible halo on the dark theme) → regenerated **once** each with `--green` (pure #00FF00 + local chroma key with spill removal) for $0.029 each. Final spend **$0.68**.
+- Not generated: `step-1…4` (replaced by Wali step animations), `empty-projects` / `empty-approvals` (replaced by `wali-sleep`), `app-icon-base` (icons drawn in code).
+- The onboarding illustrations were painted on their own dark background; flood-fill keying still ate dark hair touching the edge, so they are used **opaque** inside rounded cards instead of transparent.
+- Animated GIF output from GPT Image 2.6 (`output_format: "gif"`, `frame_count`) exists but needs preview access and offers less control; **sprite sheets** were used for every animation (one image call each) and not tested against GIF output to save budget.
+- Wali animations: 8 frames, 10 fps, 256 px (one at 224 px) animated WebP, all < 150 KB; plus 192 px and 96 px variants and 96/192 px WebP stills so small on-screen sizes download small files. Home route worst case (empty state) loads **290.5 KB** of Wali art (< 300 KB budget).
+- OG image is a JPEG (the PNG was 1.6 MB); its title is drawn in code.
+
+## Environment
+
+- **Windows Application Control blocked sharp's native binary** (`sharp-win32-x64.node`) partway through the build, although it had loaded earlier. Security settings were not changed. Instead: the asset pipeline runs in a Linux Docker container (`node:22-bookworm-slim`, separate `node_modules` volume); the poster routes load sharp lazily, so `next build`, the app and the other routes work on the blocked machine; the poster unit tests skip when sharp cannot load. Posters work in the Docker image and on Cloud Run. To use posters locally on such a machine, allow the file in Windows Security or run the app with Docker.
+- Lowercase drive letters (`c:\…`, from VS Code terminals) make Vitest load itself twice; `scripts/vitest.mjs` restarts it from the uppercase path.
+
+## Evaluation
+
+- Scam data written by OpenAI `gpt-5-mini` (a different model family from the Meta classifier) to reduce self-preference; labelled synthetic. Split once with seed 42 before any evaluation run.
+- Coach accuracy is graded by `gpt-5-mini` as an LLM judge; a human spot-check sheet is exported.
+- Discover and Listing quality are human-rated: blind sheets are generated, scoring scripts are ready.

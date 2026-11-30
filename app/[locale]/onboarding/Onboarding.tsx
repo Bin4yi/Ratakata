@@ -10,6 +10,7 @@ import { enqueue, setState, uid } from "@/lib/client/store";
 import type { Locale, Role, User } from "@/lib/client/types";
 import { Wali } from "@/components/mascot/Wali";
 import { Divider } from "@/components/ui";
+import { Art } from "@/components/ui/Art";
 
 const LANGS: { code: Locale; label: string; sub: string }[] = [
   { code: "si", label: "සිංහල", sub: "Sinhala" },
@@ -78,6 +79,9 @@ export function Onboarding() {
             <p className="font-semibold text-saffron-ink">{t("welcome")}</p>
             <h1 className="text-2xl font-bold text-primary">{t("whoAreYou")}</h1>
           </div>
+        </div>
+        <div className="card mt-4 overflow-hidden">
+          <Art name="onboarding-maker" ratio="1 / 1" className="bg-surface-2" alt={t("artMakers")} />
         </div>
         <div className="mt-4 grid gap-3">
           {(

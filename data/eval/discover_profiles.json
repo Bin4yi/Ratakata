@@ -1,0 +1,20 @@
+{
+  "_note": "15 fictional maker profiles for the Discover evaluation (written for this project).",
+  "profiles": [
+    { "id": "p01", "district": "Kalutara", "materials": ["coconut husks", "old saris", "coconut shells"], "skills": ["sewing"], "hoursPerWeek": 12, "budgetLkr": 5000, "extra": "" },
+    { "id": "p02", "district": "Galle", "materials": ["cotton thread", "lace pillow and bobbins"], "skills": ["lace"], "hoursPerWeek": 20, "budgetLkr": 8000, "extra": "My grandmother taught me Beeralu lace." },
+    { "id": "p03", "district": "Jaffna", "materials": ["palmyra leaves", "natural dyes"], "skills": ["basketry", "weaving"], "hoursPerWeek": 15, "budgetLkr": 3000, "extra": "" },
+    { "id": "p04", "district": "Kandy", "materials": ["wood offcuts", "paint"], "skills": ["carving", "painting"], "hoursPerWeek": 25, "budgetLkr": 15000, "extra": "I used to work in a mask workshop." },
+    { "id": "p05", "district": "Matale", "materials": ["cinnamon bark", "pepper", "cloves"], "skills": ["drying", "cooking"], "hoursPerWeek": 10, "budgetLkr": 30000, "extra": "We have a small spice garden." },
+    { "id": "p06", "district": "Kurunegala", "materials": ["clay", "river sand"], "skills": ["pottery"], "hoursPerWeek": 18, "budgetLkr": 6000, "extra": "" },
+    { "id": "p07", "district": "Batticaloa", "materials": ["reeds", "dye"], "skills": ["weaving"], "hoursPerWeek": 8, "budgetLkr": 2000, "extra": "I weave mats for the house." },
+    { "id": "p08", "district": "Gampaha", "materials": ["cotton fabric", "wax", "dyes"], "skills": ["batik", "painting"], "hoursPerWeek": 20, "budgetLkr": 12000, "extra": "" },
+    { "id": "p09", "district": "Hambantota", "materials": ["bamboo"], "skills": ["basketry", "carving"], "hoursPerWeek": 10, "budgetLkr": 2500, "extra": "" },
+    { "id": "p10", "district": "Ratnapura", "materials": ["beads", "coconut shells", "cotton thread"], "skills": ["jewellery"], "hoursPerWeek": 6, "budgetLkr": 3000, "extra": "I am a student and have little time." },
+    { "id": "p11", "district": "Puttalam", "materials": ["coconut leaves", "coconut oil"], "skills": ["basketry", "cooking"], "hoursPerWeek": 12, "budgetLkr": 4000, "extra": "" },
+    { "id": "p12", "district": "Kegalle", "materials": ["brass scraps"], "skills": ["metalwork"], "hoursPerWeek": 30, "budgetLkr": 40000, "extra": "My family makes brass lamps." },
+    { "id": "p13", "district": "Nuwara Eliya", "materials": ["tea", "paper"], "skills": ["drying", "painting"], "hoursPerWeek": 10, "budgetLkr": 20000, "extra": "I live near a tea estate." },
+    { "id": "p14", "district": "Polonnaruwa", "materials": ["cotton yarn", "handloom"], "skills": ["weaving", "sewing"], "hoursPerWeek": 24, "budgetLkr": 10000, "extra": "I trained at a handloom centre." },
+    { "id": "p15", "district": "Mullaitivu", "materials": ["old saris", "cotton fabric"], "skills": ["sewing"], "hoursPerWeek": 4, "budgetLkr": 1000, "extra": "I can only work in the evening." }
+  ]
+}

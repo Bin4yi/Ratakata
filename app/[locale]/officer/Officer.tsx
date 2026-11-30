@@ -9,6 +9,7 @@ import type { User } from "@/lib/client/types";
 import { PetalProgress } from "@/components/patterns";
 import { Wali } from "@/components/mascot/Wali";
 import { Card, ErrorNote } from "@/components/ui";
+import { Art } from "@/components/ui/Art";
 
 interface Maker {
   id: string;
@@ -112,6 +113,9 @@ export function Officer() {
           <h1 className="text-2xl font-bold text-primary">{t("title")}</h1>
           <p className="text-sm text-muted">{t("intro")}</p>
         </div>
+      </div>
+      <div className="card overflow-hidden">
+        <Art name="onboarding-officer" ratio="1 / 1" className="bg-surface-2" alt={tOn("artOfficer")} />
       </div>
       {err && <ErrorNote onRetry={load} />}
       {makers && !makers.length && <p className="card p-4 text-muted">{t("noMakers")}</p>}

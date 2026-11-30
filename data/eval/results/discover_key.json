@@ -1,0 +1,122 @@
+{
+  "R01": {
+    "system": "baseline",
+    "profile": "p09"
+  },
+  "R02": {
+    "system": "ratakata",
+    "profile": "p08"
+  },
+  "R03": {
+    "system": "baseline",
+    "profile": "p12"
+  },
+  "R04": {
+    "system": "baseline",
+    "profile": "p05"
+  },
+  "R05": {
+    "system": "baseline",
+    "profile": "p11"
+  },
+  "R06": {
+    "system": "baseline",
+    "profile": "p15"
+  },
+  "R07": {
+    "system": "ratakata",
+    "profile": "p09"
+  },
+  "R08": {
+    "system": "ratakata",
+    "profile": "p15"
+  },
+  "R09": {
+    "system": "baseline",
+    "profile": "p04"
+  },
+  "R10": {
+    "system": "ratakata",
+    "profile": "p14"
+  },
+  "R11": {
+    "system": "ratakata",
+    "profile": "p13"
+  },
+  "R12": {
+    "system": "ratakata",
+    "profile": "p11"
+  },
+  "R13": {
+    "system": "ratakata",
+    "profile": "p04"
+  },
+  "R14": {
+    "system": "ratakata",
+    "profile": "p03"
+  },
+  "R15": {
+    "system": "baseline",
+    "profile": "p10"
+  },
+  "R16": {
+    "system": "baseline",
+    "profile": "p02"
+  },
+  "R17": {
+    "system": "ratakata",
+    "profile": "p05"
+  },
+  "R18": {
+    "system": "baseline",
+    "profile": "p13"
+  },
+  "R19": {
+    "system": "ratakata",
+    "profile": "p02"
+  },
+  "R20": {
+    "system": "ratakata",
+    "profile": "p12"
+  },
+  "R21": {
+    "system": "baseline",
+    "profile": "p08"
+  },
+  "R22": {
+    "system": "ratakata",
+    "profile": "p07"
+  },
+  "R23": {
+    "system": "baseline",
+    "profile": "p03"
+  },
+  "R24": {
+    "system": "baseline",
+    "profile": "p06"
+  },
+  "R25": {
+    "system": "ratakata",
+    "profile": "p06"
+  },
+  "R26": {
+    "system": "baseline",
+    "profile": "p07"
+  },
+  "R27": {
+    "system": "ratakata",
+    "profile": "p10"
+  },
+  "R28": {
+    "system": "baseline",
+    "profile": "p14"
+  },
+  "R29": {
+    "system": "baseline",
+    "profile": "p01"
+  },
+  "R30": {
+    "system": "ratakata",
+    "profile": "p01"
+  }
+}

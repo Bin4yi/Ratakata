@@ -1,36 +1,141 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ratakata · රටකට · ரடகட
 
-## Getting Started
+**An AI export partner that takes a rural Sri Lankan maker from "What can I sell abroad?" to a real, safe sale — in Sinhala, Tamil and English.**
 
-First, run the development server:
+*The AI prepares, the human approves.* Nothing is published, sent or saved as final without one tap from the maker.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+<p>
+  <img src="docs/screenshots/home.png" width="180" alt="Home in Sinhala">
+  <img src="docs/screenshots/discover.png" width="180" alt="Discover: 3 product ideas">
+  <img src="docs/screenshots/market.png" width="180" alt="Market: world demand chart">
+  <img src="docs/screenshots/sell.png" width="180" alt="Sell: fair price calculator">
+  <img src="docs/screenshots/home-dark.png" width="180" alt="Home in dark theme">
+</p>
+
+## Meet Wali
+
+<img src="public/assets/wali/wave.gif" width="140" alt="Wali the Sri Lanka junglefowl waving"> 
+
+Wali is a round, friendly **Sri Lanka junglefowl** (the national bird) whose wing carries a liyawela vine that turns into glowing circuit lines — tradition becoming technology. Wali waves on Home, thinks while the AI works, celebrates approvals and raises a shield on scam messages.
+
+<p>
+  <img src="public/assets/wali/explore.png" width="80" alt="explore">
+  <img src="public/assets/wali/learn.png" width="80" alt="learn">
+  <img src="public/assets/wali/market.png" width="80" alt="market">
+  <img src="public/assets/wali/ship.png" width="80" alt="ship">
+  <img src="public/assets/wali/thinking.png" width="80" alt="thinking">
+  <img src="public/assets/wali/celebrate.png" width="80" alt="celebrate">
+  <img src="public/assets/wali/warning.png" width="80" alt="warning">
+  <img src="public/assets/wali/sleep.png" width="80" alt="sleep">
+</p>
+
+Every mood, still and animated: `/en/settings/wali` in the app. Transparent animated WebP in the UI (each < 150 KB), GIF for social sharing, still PNG for reduced motion and Data Saver.
+
+## Features by step
+
+| Step | What the maker gets |
+|---|---|
+| **1 · Find the right product** | Photos of nearby materials → AI lists the materials → 3 product ideas chosen from 47 curated craft products, each with **UN Comtrade** demand growth (2020–2024), top buyer countries, rough cost, USD price range, difficulty and time to first sale. |
+| **2 · Learn to export** | A coach that answers **only** from official Sri Lankan sources (Sri Lanka Customs, EDB) with a source chip on every answer, or says "I don't know, please ask the EDB". Export checklist (quality → payment). |
+| **3 · Research and market** | World import chart, top buyers with flags, best months to sell per country, an English listing (title, description, 13 tags, maker story) shown beside a translation, posters and **animated posts** made from the maker's real photo, a public maker page with QR code. |
+| **4 · Sell safely** | Fair USD price calculator (plain maths), buyer-message translation and a drafted reply the maker approves, and a **scam warning** (rules + AI). |
+| **Approvals** | One inbox for every AI draft: approve, edit or reject, with history. |
+| **Co-op officer mode** | Officers see each maker's progress through the 4 steps. |
+
+Works on low-end Android phones: mobile first (360 px), installable PWA, offline app shell, Data Saver, photos compressed on the phone, Sinhala default.
+
+## Quick start (Windows PowerShell)
+
+```powershell
+git clone <your-repo-url> ratakata
+cd ratakata
+npm install
+Copy-Item .env.example .env      # add META_API_KEY and OPENAI_API_KEY (optional: works without them in Demo Mode)
+npm run setup                    # creates the SQLite database
+npm run db:seed                  # demo officer Nimal / PIN 1234 and 3 demo makers
+npm run dev                      # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Command Prompt: use `copy .env.example .env` instead of `Copy-Item`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Then open **Settings → Load Kamala's demo story** to fill every step with the demo.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment variables
 
-## Learn More
+| Variable | Purpose |
+|---|---|
+| `META_API_KEY`, `META_API_BASE_URL`, `META_MODEL` | Meta Model API (primary AI). Default model `muse-spark-1.3`. |
+| `META_REASONING_EFFORT` | Default reasoning effort for Meta (`low`); tasks override it. |
+| `OPENAI_API_KEY`, `OPENAI_TEXT_MODEL` | Fallback AI (`gpt-5-nano`), embeddings, image generation, tutorial voice. |
+| `OPENAI_EMBED_MODEL` | Coach embeddings (`text-embedding-3-small`). |
+| `OPENAI_IMAGE_MODEL`, `ASSET_BUDGET_USD` | Asset generation model and the hard budget ($1.50). |
+| `AI_PROVIDER_ORDER` | `meta,openai` by default. Demo fixtures are always the last fallback. |
+| `AI_TIMEOUT_MS` | Per-call timeout (30000). |
+| `AI_FORCE_FAIL` | e.g. `meta` — makes a provider fail on purpose to show the fallback. |
+| `DEMO_MODE` | `true` = fixtures only, no paid calls. Also automatic when no keys are set. |
+| `COMTRADE_API_KEY` | Optional; the public preview API works without it. |
+| `LKR_PER_USD`, `LKR_PER_USD_DATE` | Exchange rate for the price calculator (also editable in Settings). **Update it.** |
+| `DATABASE_URL` | `file:./dev.db` (SQLite). For PostgreSQL see `docs/DEPLOY.md`. |
+| `NEXT_PUBLIC_DEFAULT_LOCALE` | `si` |
+| `PUBLIC_URL` | Public base URL used in maker-page QR codes. |
 
-To learn more about Next.js, take a look at the following resources:
+## Demo Mode
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+With `DEMO_MODE=true` (or no keys) every AI call returns realistic fixtures after a 0.6–1.2 s delay. The **Kamala from Kalutara** story (sewing, old saris, coconut husks) runs end to end: Discover suggests sari tote bags, coir plant pots and coconut shell bowls → export checklist and coach → trend card, listing and posters → fair price → a buyer message flagged as a scam. After the first load it also works **fully offline**.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Scripts
 
-## Deploy on Vercel
+| Command | What it does |
+|---|---|
+| `npm run dev` / `build` / `start` | Next.js dev server / production build / production server |
+| `npm test` | Unit tests (Vitest, Demo Mode, never calls paid APIs) |
+| `npm run test:e2e` | Builds, then Playwright tests on 6 device profiles (Demo Mode) |
+| `npm run eval` | Evaluation harness → `docs/EVALUATION.md` |
+| `npm run smoke` | One live call per provider (`-- --full` runs every task once) |
+| `npm run trends:fetch` | Refresh the UN Comtrade snapshot |
+| `npm run knowledge:build` | Chunk, translate (si/ta) and embed the knowledge base |
+| `npm run assets:dry` / `assets:generate` | Image generation dry run / real run (budget-capped) |
+| `npm run animations:build` | Sprite sheets → animated WebP + GIF + stills |
+| `npm run contrast:check` | WCAG AA check of every text/background pair |
+| `npm run db:seed` | Demo officer and makers |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## What the AI does vs what plain code does
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This answers *"What happens if you remove the AI?"*
+
+| Task | AI | Plain code | Without the AI |
+|---|---|---|---|
+| Materials from photos | Vision model lists materials | — | Maker types them |
+| Product ideas | Chooses and explains the best 3 **from data-backed candidates**, in the maker's language | Filters 47 products by materials, skills, budget, hours and demand growth; all numbers on the cards | Generic list, no explanation |
+| Export coach | Answers in si/ta/en **only from retrieved passages**, cites them, refuses when unsure | Retrieval (embeddings, cosine) and citation checks | Raw passage, English-centric |
+| Listing + story | Writes an English listing and a translation for approval | Length/tag checks (zod) | Literal translation (our baseline) |
+| Buyer reply | Translates the message, drafts a safe reply | Never sends anything | Maker must read English |
+| Scam check | Classifier for paraphrased scams | **Rule baseline**; final risk = higher of the two | Rules alone: **recall 0.43 vs 1.00** on our test set |
+| Price | — | Full calculator | Same (no AI by design) |
+| Trends, seasons, posters | — | UN Comtrade data, cited calendar, sharp rendering | Same |
+
+## Evaluation (summary)
+
+See [docs/EVALUATION.md](docs/EVALUATION.md).
+
+- **Scam check** (80 synthetic test messages): rules F1 0.557 (recall 0.425) → AI F1 0.941 → shipped combined **F1 0.930, recall 1.00**.
+- **Export coach** (30 questions): accuracy 95.5% (LLM judge), correct citation 100%, "I don't know" on out-of-scope questions 100%.
+- **Discover** and **listing quality**: blind rating sheets ready for human experts.
+- **System**: p50 latency coach 3.9 s, scam check 2.4 s, listing 7.9 s, discover 14.8 s; fallback rate 0% during the evaluation.
+
+## Deploy
+
+Google Cloud Run (`asia-south1`) with Secret Manager: see [docs/DEPLOY.md](docs/DEPLOY.md). `gcloud builds submit --config cloudbuild.yaml` builds, pushes and deploys.
+
+## Documentation
+
+[Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Ethics](docs/ETHICS.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [Assets](docs/ASSETS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Deploy](docs/DEPLOY.md) · [Decisions](DECISIONS.md) · [Team tutorial](docs/TUTORIAL.md)
+
+## Troubleshooting
+
+- **Posters fail locally on Windows with `ERR_DLOPEN_FAILED: An Application Control policy has blocked this file`** — Windows Smart App Control / Application Control is blocking sharp's native module. Allow the file in Windows Security, or run the app in Docker (`docker build -t ratakata . ; docker run -p 8080:8080 -e DEMO_MODE=true ratakata`). Everything else works without sharp.
+- **`npm test` says "failed to find the current suite"** — use `npm test` (not `npx vitest`); the launcher fixes the lowercase drive letter from VS Code terminals.
+
+## Built with
+
+Meta Model API · OpenAI (fallback, embeddings, Images API, TTS) · UN Comtrade · Google Cloud Run, Cloud Build, Artifact Registry, Secret Manager · Next.js 16 · React 19 · next-intl · Tailwind CSS · Prisma · zod · sharp · Playwright · Vitest

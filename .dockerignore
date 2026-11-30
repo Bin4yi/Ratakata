@@ -1,0 +1,14 @@
+node_modules
+.next
+.git
+.env
+.env.*
+!.env.example
+test-results
+playwright-report
+scripts/.asset-cache
+prisma/*.db
+prisma/*.db-journal
+docs/lighthouse
+docs/tutorial
+*.log

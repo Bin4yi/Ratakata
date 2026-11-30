@@ -1,0 +1,147 @@
+{
+  "at": "2026-11-30T17:33:35.952Z",
+  "baseline": [
+    "Wooden toys",
+    "Handmade leather bags",
+    "Upcycled sari tote bags"
+  ],
+  "outputs": [
+    {
+      "profile": "p01",
+      "aiKeys": [
+        "sari_scrunchie",
+        "sari_tote",
+        "sari_cushion"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p02",
+      "aiKeys": [
+        "beeralu_lace",
+        "lace_doily",
+        "handloom_table"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p03",
+      "aiKeys": [
+        "palmyra_basket",
+        "coconut_leaf_basket",
+        "coir_doormat"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p04",
+      "aiKeys": [
+        "lacquerware",
+        "wooden_mask",
+        "wooden_kitchen"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p05",
+      "aiKeys": [
+        "cinnamon_powder",
+        "cinnamon_quills",
+        "coconut_soap"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p06",
+      "aiKeys": [
+        "clay_cookware",
+        "clay_decor",
+        "coir_pots"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p07",
+      "aiKeys": [
+        "reed_mat",
+        "handloom_table",
+        "handloom_scarf"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p08",
+      "aiKeys": [
+        "batik_wallhanging",
+        "batik_scarf",
+        "batik_fabric"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p09",
+      "aiKeys": [
+        "bamboo_straws",
+        "bamboo_basket",
+        "wooden_kitchen"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p10",
+      "aiKeys": [
+        "beaded_jewellery",
+        "coconut_shell_bowl",
+        "candles"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p11",
+      "aiKeys": [
+        "coconut_leaf_basket",
+        "virgin_coconut_oil",
+        "coconut_soap"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p12",
+      "aiKeys": [
+        "brassware",
+        "bamboo_straws",
+        "candles"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p13",
+      "aiKeys": [
+        "handmade_paper",
+        "greeting_cards",
+        "tea_gift"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p14",
+      "aiKeys": [
+        "handloom_table",
+        "handloom_cushion",
+        "embroidered_linen"
+      ],
+      "provider": "meta"
+    },
+    {
+      "profile": "p15",
+      "aiKeys": [
+        "sari_scrunchie",
+        "sari_tote",
+        "sari_cushion"
+      ],
+      "provider": "meta"
+    }
+  ],
+  "sheet": "docs/eval/discover_rating_sheet.csv",
+  "status": "waiting for human ratings"
+}
