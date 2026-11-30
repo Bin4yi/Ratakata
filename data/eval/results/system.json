@@ -1,44 +1,47 @@
 {
-  "at": "2026-11-30T17:35:11.691Z",
-  "totalCalls": 204,
+  "at": "2026-11-30T22:29:07.372Z",
+  "totalCalls": 294,
   "latency": [
     {
       "task": "buyer-reply",
-      "n": 0,
-      "p50ms": 0,
-      "p95ms": 0
+      "n": 1,
+      "p50ms": 4029,
+      "p95ms": 4029
     },
     {
       "task": "coach",
-      "n": 30,
-      "p50ms": 3853,
-      "p95ms": 6663
+      "n": 116,
+      "p50ms": 3770,
+      "p95ms": 7814
     },
     {
       "task": "discover",
-      "n": 15,
-      "p50ms": 14848,
+      "n": 16,
+      "p50ms": 14489,
       "p95ms": 19207
     },
     {
       "task": "listing",
-      "n": 20,
+      "n": 21,
       "p50ms": 7909,
       "p95ms": 9754
     },
     {
       "task": "scam-check",
-      "n": 120,
+      "n": 121,
       "p50ms": 2376,
       "p95ms": 4757
     }
   ],
   "providerShare": {
     "demo": 19,
-    "meta": 185
+    "meta": 270,
+    "meta-backup": 5
   },
-  "fallbackRatePct": 0,
-  "approvedDrafts": 0,
-  "approvedByKind": {},
-  "approvedWithoutEditsPct": 0
+  "fallbackRatePct": 1.8,
+  "approvedDrafts": 1,
+  "approvedByKind": {
+    "listing": 1
+  },
+  "approvedWithoutEditsPct": 100
 }

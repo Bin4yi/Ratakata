@@ -33,15 +33,17 @@ Test errors of the combined system: `m070` (genuine, product questions; rules lo
 
 ## 2. Export coach (RAG)
 
-**Data:** `data/eval/coach_questions.json` — 30 questions: 22 answerable from the knowledge base (expected answers written from it), 8 out of scope (topics whose pages are placeholders or not covered).
-**Method:** each answer is graded by an LLM judge (`gpt-5-mini`, OpenAI) against the expected answer; a human spot-check sheet is exported to `docs/eval/coach_spotcheck_sheet.csv`.
+**Data:** `data/eval/coach_questions.json` — 30 questions: 26 answerable from the knowledge base (expected answers written from it), 6 out of scope (topics whose pages are placeholders or not covered).
+**Method:** each answer is graded by an LLM judge (`muse-spark-1.2`; OpenAI when it has credits, otherwise the Meta backup model, a different version from the coach's model) against the expected answer; a human spot-check sheet is exported to `docs/eval/coach_spotcheck_sheet.csv`.
 
 | Metric | Result |
 |---|---|
-| Answer accuracy, in-scope (LLM judge) | 95.5% |
+| Answer accuracy, in-scope (LLM judge) | 84.6% |
 | Correct citation (expected source cited), in-scope | 100% |
 | Answered (not "I don't know"), in-scope | 100% |
 | "I don't know" on out-of-scope questions (should be high) | 100% |
+
+**Note on the misses (2026-12-01 run):** all answers judged incorrect were factually right but left out a detail of the expected answer (e.g. the second office to contact, the 100/150 cm parcel limit), because the coach is told to answer in 2–5 short sentences for rural readers.
 
 **Baseline / ablation:** without the AI, Demo Mode answers with the best-matching knowledge chunk verbatim (extractive). It cannot answer in Sinhala/Tamil words the maker uses, cannot combine two passages, and cannot refuse gracefully beyond a score threshold.
 
@@ -65,19 +67,19 @@ AI outputs were produced by: meta.
 
 | Task | Calls | p50 latency | p95 latency |
 |---|---|---|---|
-| buyer-reply | 0 | 0.0 s | 0.0 s |
-| coach | 30 | 3.9 s | 6.7 s |
-| discover | 15 | 14.8 s | 19.2 s |
-| listing | 20 | 7.9 s | 9.8 s |
-| scam-check | 120 | 2.4 s | 4.8 s |
+| buyer-reply | 1 | 4.0 s | 4.0 s |
+| coach | 116 | 3.8 s | 7.8 s |
+| discover | 16 | 14.5 s | 19.2 s |
+| listing | 21 | 7.9 s | 9.8 s |
+| scam-check | 121 | 2.4 s | 4.8 s |
 
-- Provider share: demo 19, meta 185. Fallback rate (live calls answered by a later provider): **0%**.
-- Drafts approved: 0; approved **without edits: 0%** (from the approvals log; mostly demo and test sessions so far).
+- Provider share: demo 19, meta 270, meta-backup 5. Fallback rate (live calls answered by a later provider): **1.8%**.
+- Drafts approved: 1; approved **without edits: 100%** (from the approvals log; mostly demo and test sessions so far).
 
 ## Limitations
 
 - The scam set is **synthetic** and in English only; real scam messages are more varied and may mix languages. The rules were not tuned on the test split, but the same team wrote both the rules and the prompts.
-- The coach is graded by an LLM judge; a human spot-check (sheet provided) is still needed. The knowledge base is small (13 files, 5 are placeholders) and **not yet verified by the team**.
+- The coach is graded by an LLM judge; a human spot-check (sheet provided) is still needed. The knowledge base is small (14 files from Sri Lanka Customs, the EDB, the Central Bank, Sri Lanka Post and the Ministry of Industry) and **not yet verified by the team**. Without OpenAI credits, retrieval uses keyword search over the English, Sinhala and Tamil text instead of embeddings.
 - Discover and Listing quality need human raters; the sheets are ready but not yet filled.
 - Latency numbers come from a development laptop on a home internet connection, not from Cloud Run.
 - Trade data are world **imports** reported to UN Comtrade (2020–2024); they show demand for a product category, not demand for one maker's product. HS codes marked "closest" need confirming with Sri Lanka Customs.

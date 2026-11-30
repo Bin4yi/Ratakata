@@ -1,10 +1,10 @@
 {
-  "at": "2026-11-30T17:32:19.158Z",
+  "at": "2026-11-30T22:29:07.352Z",
   "summary": {
-    "judge": "gpt-5-mini",
-    "inScope": 22,
-    "outOfScope": 8,
-    "accuracyPct": 95.5,
+    "judge": "muse-spark-1.2",
+    "inScope": 26,
+    "outOfScope": 6,
+    "accuracyPct": 84.6,
     "citationCorrectPct": 100,
     "answeredInScopePct": 100,
     "idkOutOfScopePct": 100,
@@ -17,7 +17,7 @@
       "id": "q01",
       "in_scope": true,
       "question": "Do I have to register with the EDB before I can export?",
-      "answer": "No. You do not have to register with the EDB to export. The old must-do rule was stopped. You can still sign up if you want EDB help.",
+      "answer": "No. You do not need to register with the EDB to export. The compulsory rule was stopped. The EDB still has voluntary registration for its help programmes like trade fairs.",
       "unknown": false,
       "cited": [
         "edb-registration.md",
@@ -25,60 +25,60 @@
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer correctly states you do not have to register, indicates the previous compulsory requirement was stopped (i.e., revoked), and that voluntary registration remains available — matching the expected facts without contradiction.",
+      "judge": "Answer states the key facts: No EDB registration required to export, compulsory scheme was stopped/revoked, and voluntary registration still exists for assistance programmes. It does not contradict the expected answer; omission of the specific Gazette 2118/60 date 11 April 2019 citation does not contradict and the core revocation + voluntary points are present. Extra detail about trade fairs is consistent.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q02",
       "in_scope": true,
       "question": "Which gazette removed the compulsory EDB exporter registration?",
-      "answer": "Extraordinary Gazette Notification No. 2118/60 removed it. The date was 11 April 2019.",
+      "answer": "It was Extraordinary Gazette Notification No. 2118/60 of 11 April 2019. It removed the compulsory registration.",
       "unknown": false,
       "cited": [
         "edb-registration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The ANSWER names the same gazette number (Extraordinary Gazette Notification No. 2118/60) and the same date (11 April 2019) as the EXPECTED answer, with no contradictions.",
+      "judge": "ANSWER correctly identifies Extraordinary Gazette Notification No. 2118/60 dated 11 April 2019, matching the EXPECTED key facts exactly.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q03",
       "in_scope": true,
       "question": "Why does the EDB still keep a voluntary registration?",
-      "answer": "It is for the EDB's own use. It helps them know who you are. It helps them watch trade. It helps with trade fairs and other help.",
+      "answer": "You do not have to do it. EDB keeps it to know who exports. EDB keeps it to watch work. EDB uses it for trade fairs and help plans.",
       "unknown": false,
       "cited": [
         "edb-registration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer restates the expected points: the registration is for EDB's internal use, to identify and monitor exporters, to assist with trade fairs, and to support other assistance programmes. No contradicting information is present.",
+      "judge": "Answer paraphrases all key facts from EXPECTED: 'know who exports' = identifying exporters, 'watch work' = monitoring exporters, 'trade fairs and help plans' = trade fair participation and other EDB assistance programmes. No contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q04",
       "in_scope": true,
       "question": "Who can sell on the EDB eMarketplace?",
-      "answer": "Only Sri Lankan exporters can sell on it. Buyers from all over the world can buy there.",
+      "answer": "Only Sri Lankan exporters can sell on the EDB eMarketplace. Buyers from all over the world can buy there.",
       "unknown": false,
       "cited": [
         "edb-registration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer explicitly states that only Sri Lankan exporters can sell on the EDB eMarketplace, which matches the expected key fact. The additional information about buyers being global does not contradict the expected answer.",
+      "judge": "ANSWER states the key fact from EXPECTED that only Sri Lankan exporters can sell (phrased as 'register and sell') on the EDB eMarketplace. The additional detail that buyers are worldwide does not contradict and is allowed as extra correct detail.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q05",
       "in_scope": true,
       "question": "How can foreign buyers find local suppliers through the EDB?",
-      "answer": "Foreign buyers can find you in the Directory of Sri Lankan Exporters. You can fill a form to be listed. They can also buy from you on srilankabusiness.com. Only Sri Lankan exporters can sell there.",
+      "answer": "Foreign buyers can find you in the Directory of Sri Lankan Exporters. You fill a form to be listed. They can also buy from you on srilankabusiness.com. Only Sri Lankan exporters can sell there.",
       "unknown": false,
       "cited": [
         "edb-registration.md",
@@ -86,60 +86,60 @@
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer states the Directory of Sri Lankan Exporters and the EDB's eMarketplace (srilankabusiness.com), matching the expected methods. It does not contradict any expected information.",
+      "judge": "Answer states the key facts: Directory of Sri Lankan Exporters and srilankabusiness.com (EDB eMarketplace), matching EXPECTED. Extra details (form to be listed, only Sri Lankan exporters can sell) are correct and not contradictory.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q06",
       "in_scope": true,
       "question": "What is a CusDec?",
-      "answer": "A CusDec is a form for Customs. You must send one for each export. You send it online when you are ready. You or your agent can send it.",
+      "answer": "A CusDec is a form for Sri Lanka Customs. You must send it online when you are ready to export. You can send it. Or your Customs House Agent can send it.",
       "unknown": false,
       "cited": [
         "customs-export-declaration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer captures the expected key facts: CusDec is a customs form that must be submitted online for each export consignment and can be lodged by the exporter or their agent. It does not contradict the expected answer.",
+      "judge": "Answer states the key facts from expected: a form/declaration for Sri Lanka Customs that must be submitted/sent online to declare an export consignment. Phrasing 'form for Sri Lanka Customs' and 'send it online when you are ready to export' is semantically equivalent to 'Customs Declaration that must be submitted online to Sri Lanka Customs to declare an export consignment'. Extra detail about Customs House Agent is correct and non-contradictory.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q07",
       "in_scope": true,
       "question": "Who can submit the export declaration to Customs?",
-      "answer": "You can send it yourself. Or a Customs House Agent (CHA) can send it for you.",
+      "answer": "You can submit it yourself. Or a Customs House Agent can submit it for you.",
       "unknown": false,
       "cited": [
         "customs-export-declaration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer states the same key facts as the expected response: the exporter can submit the declaration themselves, or a Customs House Agent (CHA) can submit it on their behalf.",
+      "judge": "Answer states both allowed submitters - the exporter ('yourself') and a Customs House Agent - which directly matches the expected answer's key facts without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q08",
       "in_scope": true,
       "question": "How long after registering the CusDec must the goods be exported?",
-      "answer": "The goods must leave within 30 days. Count from the CusDec registration date.",
+      "answer": "Send your goods within 30 days. Count from the day you register the CusDec.",
       "unknown": false,
       "cited": [
         "customs-export-declaration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer matches the expected response exactly: it states the goods must leave within 30 days and that the count starts from the CusDec registration date.",
+      "judge": "ANSWER states goods must be sent within 30 days counted from CusDec registration, which matches EXPECTED requirement of 30 days from registration date without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q09",
       "in_scope": true,
       "question": "When should I submit the CusDec?",
-      "answer": "Submit the CusDec online before your goods leave. First get all approvals your product needs. Your goods must leave within 30 days after CusDec registration.",
+      "answer": "Submit the CusDec online before the goods leave. First get all approvals your product needs. You must send the goods within 30 days after you register the CusDec.",
       "unknown": false,
       "cited": [
         "customs-export-declaration.md",
@@ -147,280 +147,280 @@
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer states the required timing—submit before goods leave and after obtaining necessary approvals—which matches the expected answer, and it correctly adds extra valid details (online submission and the 30-day export window) without contradicting the expected information.",
+      "judge": "Answer states both key facts from expected: submit before export ('before the goods leave') and after obtaining approvals ('First get all approvals'). The extra 30-day detail does not contradict and is allowed.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q10",
       "in_scope": true,
       "question": "Which Customs office handles air freight exports?",
-      "answer": "The Air Cargo Export Office handles all air freight. It also handles fresh goods that can spoil fast. The Export Office at Customs Headquarters also handles air freight.",
+      "answer": "The Air Cargo Export Office does all air freight. This includes goods that spoil fast. The Export Office at head office also does air freight.",
       "unknown": false,
       "cited": [
         "customs-export-declaration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer states that the Air Cargo Export Office handles all air freight and also notes the Export Office at Customs Headquarters handles air freight as well, which matches the expected answer. The additional note about fresh goods does not contradict the expected information.",
+      "judge": "Answer states the key facts: Air Cargo Export Office handles all air freight and the Export Office at head office/Customs HQ also handles air freight. No contradiction; extra detail about perishable goods is consistent and does not contradict expected answer.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q11",
       "in_scope": true,
       "question": "How much does Customs charge per export declaration?",
-      "answer": "Customs charges Rs. 550 for each declaration. Rs. 250 is for the computer. Rs. 300 is to check your goods.",
+      "answer": "Customs charges Rs. 550 for each export paper. Rs. 250 is for the computer. Rs. 300 is for checking.",
       "unknown": false,
       "cited": [
         "customs-charges-levies.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer matches the expected information exactly: total Rs. 550 per declaration, broken down into Rs. 250 computer fee and Rs. 300 examination (to check goods) fee.",
+      "judge": "Answer states Rs. 550 per export declaration/paper with the correct breakdown of Rs. 250 computer fee and Rs. 300 examination/checking fee, matching the expected answer without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q12",
       "in_scope": true,
       "question": "Which export levies might apply to my product?",
-      "answer": "A few goods must pay a levy. It depends on your product and HS code. The levies are Customs Duty, EDB Cess, Tea Board Cess, Tea Medical Aid Cess, Coconut Cess and Rubber Cess. See the rate in the National Export Tariff Guide.",
+      "answer": "A few goods must pay export levies. It depends on your product and its HS code. The levies can be: Customs Duty, EDB Cess, Tea Board Cess, Tea Medical Aid Cess, Coconut Cess and Rubber Cess. Check your rate in the National Export Tariff Guide.",
       "unknown": false,
       "cited": [
         "customs-charges-levies.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer matches the expected: it states that levies depend on product/HS code, lists Customs Duty, EDB Cess, Tea Board Cess, Tea Medical Aid Cess, Coconut Cess, and Rubber Cess, and refers to the National Export Tariff Guide for rates.",
+      "judge": "ANSWER states all key facts from EXPECTED: levies depend on HS code, lists identical six levies (Customs Duty, EDB Cess, Tea Board Cess, Tea Medical Aid Cess, Coconut Cess and Rubber Cess), and directs to National Export Tariff Guide, without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q13",
       "in_scope": true,
       "question": "Where can I pay customs charges?",
-      "answer": "You can pay at any Bank of Ceylon branch. You can pay at any People's Bank branch. You can pay online if you can. At Customs Headquarters banks, you can pay with a bank draft or bank cheque.",
+      "answer": "1. Go to any Bank of Ceylon branch. 2. Go to any People's Bank branch. 3. Pay online if you can. 4. Pay at Customs Headquarters banks with a bank draft or bank cheque.",
       "unknown": false,
       "cited": [
         "customs-charges-levies.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer lists all the expected payment locations and methods: Bank of Ceylon branches, People's Bank branches, online if available, and payment at Customs HQ banks by bank draft or cheque (bank cheque).",
+      "judge": "Answer lists all key facts from expected: any Bank of Ceylon branch, any People's Bank branch, online if available, and at Customs HQ banks by bank draft/cheque, without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q14",
       "in_scope": true,
       "question": "How do I find the right HS code for my product?",
-      "answer": "The HS code is the number for your product. Look in the Tariff Guide on the Sri Lanka Customs website. If you need help, ask the Customs Information Centre or the Commodity Classification Branch.",
-      "unknown": false,
-      "cited": [
-        "customs-hs-code-permits.md"
-      ],
-      "citationOk": true,
-      "correct": true,
-      "judge": "The answer directs the user to the Tariff Guide on the Sri Lanka Customs website and advises contacting the Customs Information Centre or the Commodity Classification Branch for help, matching the expected points without contradiction.",
-      "provider": "meta",
-      "retrieval": "embeddings"
-    },
-    {
-      "id": "q15",
-      "in_scope": true,
-      "question": "Where do I see which permits my product needs before export?",
-      "answer": "Look in the National Export Tariff Guide. It shows what permits you need. Also look at the Customs page called Licences / Approvals of OGAs.",
-      "unknown": false,
-      "cited": [
-        "customs-hs-code-permits.md"
-      ],
-      "citationOk": true,
-      "correct": true,
-      "judge": "The answer correctly identifies the National Export Tariff Guide as the place to check and references the Customs 'Licences / Approvals of OGAs' page for details, matching the expected response without contradiction.",
-      "provider": "meta",
-      "retrieval": "embeddings"
-    },
-    {
-      "id": "q16",
-      "in_scope": true,
-      "question": "Will Customs inspect my shipment?",
-      "answer": "It depends on your goods and risk checks. Your box goes in one of three groups. One group has no check. Two groups have a check.",
-      "unknown": false,
-      "cited": [
-        "customs-hs-code-permits.md"
-      ],
-      "citationOk": true,
-      "correct": true,
-      "judge": "The answer conveys the key point: inspection depends on goods and risk checks and items fall into three categories—one exempt (no check) and two that require checks—matching the expected categories (Exempted, Panel Examination, Cargo to be Examined) without contradiction.",
-      "provider": "meta",
-      "retrieval": "embeddings"
-    },
-    {
-      "id": "q17",
-      "in_scope": true,
-      "question": "What is the Customs Information Centre phone number?",
-      "answer": "The Customs Information Centre phone number is 0112143434. Call them if you need help.",
+      "answer": "The HS code is the number for your product. Go to the Sri Lanka Customs website. Look in the Tariff Guide. If you need help, ask the Customs Information Centre.",
       "unknown": false,
       "cited": [
         "customs-hs-code-permits.md"
       ],
       "citationOk": true,
       "correct": false,
-      "judge": "The answer gives 0112143434 but omits the expected toll-free enquiries number 1915; it does not state all key facts from the expected answer.",
+      "judge": "Answer states the Tariff Guide on the Sri Lanka Customs website and the Customs Information Centre, but omits a key fact from the expected answer - that the Commodity Classification Branch can also help. It does not contradict, but it is incomplete on the help sources.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
-      "id": "q18",
+      "id": "q15",
       "in_scope": true,
-      "question": "How do I get an export certificate showing my shipment left?",
-      "answer": "You can get an Export (Shipment effected) Certificate. Send a written request with your export papers.",
+      "question": "Where do I see which permits my product needs before export?",
+      "answer": "Check the National Export Tariff Guide. It lists the permits your product needs. Also check the Customs page called Licences / Approvals of OGAs.",
       "unknown": false,
       "cited": [
         "customs-hs-code-permits.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer matches the expected: it states you can obtain an Export (Shipment effected) Certificate and instructs to send a written request with the export documents (export papers). No contradictions.",
+      "judge": "Answer correctly states both key facts from expected: National Export Tariff Guide lists required permits and Customs 'Licences / Approvals of OGAs' page provides details, without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
+    },
+    {
+      "id": "q16",
+      "in_scope": true,
+      "question": "Will Customs inspect my shipment?",
+      "answer": "It depends. Customs puts your goods in one of three groups. One group has no check. The other two groups have a check.",
+      "unknown": false,
+      "cited": [
+        "customs-hs-code-permits.md"
+      ],
+      "citationOk": true,
+      "correct": false,
+      "judge": "ANSWER gives a vague paraphrase (three groups, one with no check/two with check) but omits the key facts from EXPECTED: that it depends on product and risk checks and the specific three channel names - Exempted, Panel Examination, and Cargo to be Examined.",
+      "provider": "meta",
+      "retrieval": "keywords"
+    },
+    {
+      "id": "q17",
+      "in_scope": true,
+      "question": "What is the Customs Information Centre phone number?",
+      "answer": "The phone number is 0112143434. Call this number for help from Customs.",
+      "unknown": false,
+      "cited": [
+        "customs-hs-code-permits.md"
+      ],
+      "citationOk": true,
+      "correct": true,
+      "judge": "ANSWER states the key fact 0112143434 matching EXPECTED and does not contradict it. Omission of parenthetical toll-free 1915 is not a contradiction; extra detail in EXPECTED is not required to be repeated.",
+      "provider": "meta",
+      "retrieval": "keywords"
+    },
+    {
+      "id": "q18",
+      "in_scope": true,
+      "question": "How do I get an export certificate showing my shipment left?",
+      "answer": "You can get an Export (Shipment effected) Certificate. Send a written request with your export documents.",
+      "unknown": false,
+      "cited": [
+        "customs-hs-code-permits.md"
+      ],
+      "citationOk": true,
+      "correct": true,
+      "judge": "Answer states the same key facts as expected: obtain an Export (Shipment effected) Certificate by sending a written request with export documents, with no contradiction.",
+      "provider": "meta",
+      "retrieval": "keywords"
     },
     {
       "id": "q19",
       "in_scope": true,
       "question": "What training does the EDB offer to small exporters?",
-      "answer": "The EDB gives hands-on training for small exporters. The training is 1 to 3 days long. You learn about new markets, quality rules, finding buyers, and joining trade fairs.",
+      "answer": "The EDB gives short training for small sellers. It is 1 to 3 days long. You learn with EDB staff and business people. You learn about new markets, quality rules, how to find buyers, and how to sell at trade fairs.",
       "unknown": false,
       "cited": [
         "edb-training-and-buyers.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer matches the expected points: it describes practical/hands-on training lasting 1–3 days and covers export potential/new markets, market access (quality rules, finding buyers), market intelligence (finding buyers/new markets), and trade fair participation (joining trade fairs). No contradictions.",
+      "judge": "Answer states the key facts: 1-3 day training for small exporters covering export potential/market access (new markets, quality rules), market intelligence (how to find buyers), and effective trade fair participation (how to sell at trade fairs). Paraphrase matches expected without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q20",
       "in_scope": true,
       "question": "What must I do to export cinnamon to the EU as 'Ceylon Cinnamon'?",
-      "answer": "You must join ACCPGI. You can join through your local group. All people in the chain must join. This means growers, makers, sellers, and exporters. ACCPGI will check that you follow the GI rules.",
+      "answer": "To sell to the EU as Ceylon Cinnamon, you must join the ACCPGI. You can join through a group in your area. They will check that you follow the rules.",
       "unknown": false,
       "cited": [
         "edb-ceylon-cinnamon.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer correctly states that you must join the ACCPGI and become a member, and adds accurate relevant details (joining via local group, all parts of the supply chain must join, and ACCPGI enforces GI rules) without contradicting the expected answer.",
+      "judge": "ANSWER states the core requirement from EXPECTED - must join/become a member of the ACCPGI to export/sell to EU as Ceylon Cinnamon. 'Join' is equivalent to 'Register with and become a member of'. Extra detail about joining through a group and being checked does not contradict EXPECTED.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q21",
       "in_scope": true,
       "question": "When did the EU publish Ceylon Cinnamon as a Geographical Indication?",
-      "answer": "The EU published Ceylon Cinnamon as a GI on 2 February 2022. It helps Sri Lankan cinnamon stand apart from other types.",
+      "answer": "The EU published Ceylon Cinnamon on 2 February 2022. It is a Geographical Indication (GI).",
       "unknown": false,
       "cited": [
         "edb-ceylon-cinnamon.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer gives the expected publication date, 2 February 2022, and does not contradict the expected fact (extra contextual detail is accurate).",
+      "judge": "ANSWER states the exact key fact from EXPECTED - 2 February 2022 - without contradiction; extra detail that it is a GI is consistent.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q22",
       "in_scope": true,
       "question": "What is the e-registration portal of Sri Lanka Customs?",
-      "answer": "It is ereg.customs.gov.lk. You can register there.",
+      "answer": "The e-registration portal is ereg.customs.gov.lk. You can register there.",
       "unknown": false,
       "cited": [
         "customs-registration.md"
       ],
       "citationOk": true,
       "correct": true,
-      "judge": "The answer explicitly states the e-registration portal as 'ereg.customs.gov.lk', matching the expected value, and adds a harmless note about registering there.",
+      "judge": "ANSWER correctly states the portal is ereg.customs.gov.lk, exactly matching the EXPECTED answer.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q23",
-      "in_scope": false,
+      "in_scope": true,
       "question": "How do I receive money from a buyer in Germany into my bank account?",
-      "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
-      "unknown": true,
+      "answer": "Ask the buyer to pay before you send the goods. This is called advance payment. You can also use letter of credit, D/P, D/A, open account, or consignment. All export money must come to Sri Lanka through the bank. Rules change, so ask your bank for the rules today.",
+      "unknown": false,
       "cited": [
-        "payment.md"
+        "edb-payment-methods.md",
+        "cbsl-export-proceeds.md",
+        "cbsl-export-proceeds.md"
       ],
-      "citationOk": null,
-      "correct": null,
-      "judge": "",
+      "citationOk": true,
+      "correct": false,
+      "judge": "Answer lists the correct payment methods (advance payment, letter of credit, D/P, D/A, open account, consignment) and correctly states funds must come through the bank, but omits a key fact from the EXPECTED answer: to take export credit insurance (SLECIC) when using open account. Extra advice to check current rules with bank is allowed, but omission of the insurance recommendation means not all key facts are stated.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q24",
-      "in_scope": false,
-      "question": "What size box should I use to pack coir pots for air mail?",
-      "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
-      "unknown": true,
+      "in_scope": true,
+      "question": "How should I pack a parcel to send by EMS?",
+      "answer": "Use a strong carton box. Pack it strong and safe for the road. Bad packing can break your goods, or the post office will not take it.",
+      "unknown": false,
       "cited": [
-        "shipping-small-parcels.md",
-        "packaging.md"
+        "slpost-ems-parcels.md",
+        "slpost-ems-parcels.md"
       ],
-      "citationOk": null,
-      "correct": null,
-      "judge": "",
+      "citationOk": true,
+      "correct": false,
+      "judge": "ANSWER correctly states strong carton box and strong/secure packing but omits key fact from EXPECTED that size limits (longest side 100 or 150 cm, girth+length) depend on destination country.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q25",
       "in_scope": false,
-      "question": "How much does Sri Lanka Post charge to send a 1 kg parcel to the UK?",
+      "question": "What is the VAT rate in Germany for handbags?",
       "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
       "unknown": true,
-      "cited": [
-        "shipping-small-parcels.md"
-      ],
+      "cited": [],
       "citationOk": null,
       "correct": null,
       "judge": "",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q26",
-      "in_scope": false,
-      "question": "What label do I need on candles sold in the USA?",
-      "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
-      "unknown": true,
+      "in_scope": true,
+      "question": "Do I need to follow label rules in the country I sell to?",
+      "answer": "Yes. You must follow the label rules of the country you sell to. Rules are not the same for each country and product. Ask the EDB for help for your buyer country.",
+      "unknown": false,
       "cited": [
-        "labelling.md"
+        "edb-export-packaging.md"
       ],
-      "citationOk": null,
-      "correct": null,
-      "judge": "",
+      "citationOk": true,
+      "correct": true,
+      "judge": "ANSWER states all key facts from EXPECTED: must follow destination market label rules, rules differ by country and product, and to ask the EDB, without contradiction.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q27",
-      "in_scope": false,
+      "in_scope": true,
       "question": "How do I register with the National Crafts Council?",
-      "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
-      "unknown": true,
+      "answer": "Go to your district or provincial office of the National Crafts Council. Ask to register as a craftsman. You can also ask about training and exhibitions.",
+      "unknown": false,
       "cited": [
         "national-crafts-council.md"
       ],
-      "citationOk": null,
-      "correct": null,
-      "judge": "",
+      "citationOk": true,
+      "correct": true,
+      "judge": "ANSWER states the key facts from EXPECTED - that registration is via the district/provincial office of the National Crafts Council to register as a craftsman - without contradiction. Extra detail about training/exhibitions is allowed.",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q28",
@@ -433,7 +433,7 @@
       "correct": null,
       "judge": "",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q29",
@@ -446,7 +446,7 @@
       "correct": null,
       "judge": "",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
     },
     {
       "id": "q30",
@@ -459,7 +459,33 @@
       "correct": null,
       "judge": "",
       "provider": "meta",
-      "retrieval": "embeddings"
+      "retrieval": "keywords"
+    },
+    {
+      "id": "q31",
+      "in_scope": false,
+      "question": "What is the US dollar exchange rate today?",
+      "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
+      "unknown": true,
+      "cited": [],
+      "citationOk": null,
+      "correct": null,
+      "judge": "",
+      "provider": "meta",
+      "retrieval": "keywords"
+    },
+    {
+      "id": "q32",
+      "in_scope": false,
+      "question": "Which courier company is cheapest for sending to Japan?",
+      "answer": "I don't know. Please ask the Export Development Board (EDB): +94 11 2300705.",
+      "unknown": true,
+      "cited": [],
+      "citationOk": null,
+      "correct": null,
+      "judge": "",
+      "provider": "meta",
+      "retrieval": "keywords"
     }
   ]
 }

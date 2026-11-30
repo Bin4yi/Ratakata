@@ -82,6 +82,8 @@ Test errors of the combined system: ${scam?.testErrors.length ? scam.testErrors.
 | Answered (not "I don't know"), in-scope | ${s?.answeredInScopePct ?? "–"}% |
 | "I don't know" on out-of-scope questions (should be high) | ${s?.idkOutOfScopePct ?? "–"}% |
 
+**Reading the accuracy:** the judge marks an answer incorrect when it leaves out any key fact of the expected answer; the coach answers in 2–5 short sentences for rural readers, so most misses are omissions, not wrong facts (see \`data/eval/results/coach.json\`).
+
 **Baseline / ablation:** without the AI, Demo Mode answers with the best-matching knowledge chunk verbatim (extractive). It cannot answer in Sinhala/Tamil words the maker uses, cannot combine two passages, and cannot refuse gracefully beyond a score threshold.
 
 ## 3. Discover recommendations

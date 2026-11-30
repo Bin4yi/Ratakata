@@ -131,12 +131,33 @@ This answers *"What happens if you remove the AI?"*
 | Price | — | Full calculator | Same (no AI by design) |
 | Trends, seasons, posters | — | UN Comtrade data, cited calendar, sharp rendering | Same |
 
+## Export coach RAG (how the Learn step answers)
+
+A small **retrieval-augmented generation** system written for this project — **no framework and no vector database**. Full explanation and team guide: **[docs/RAG.md](docs/RAG.md)**.
+
+- **Knowledge:** 14 Markdown files in `lib/data/knowledge/`, each written from one official page (Sri Lanka Customs, EDB, Central Bank, Sri Lanka Post, Ministry of Industry) with its `source_url`. Each `## heading` is one passage.
+- **Index:** one JSON file, `data/knowledge-index.json`, with every passage in English plus Sinhala and Tamil translations (made once with the Meta API, cached in `data/knowledge-translations.json`).
+- **Retrieval:** OpenAI embeddings + cosine similarity when available; otherwise (now, as the Meta API has no embeddings) **keyword search** over all three languages with synonyms, heading weight and topic hints. Top 5 passages.
+- **Generation:** Meta `muse-spark-1.3` must answer **only** from those passages, cite their ids (checked with zod), or say "I don't know, please ask the EDB".
+
+**Reproduce / update it:**
+
+```powershell
+# 1. add or edit lib/data/knowledge/<name>.md   (front-matter: source_url, topic, verified_by_team, placeholder)
+npm run knowledge:build                 # 2. chunk + translate new passages (Meta) + embeddings if OpenAI works
+npx tsx scripts/make-offline-coach.ts   # 3. refresh the offline answer pack
+npx tsx scripts/try-coach.ts            # 4. ask 7 sample questions live (si/ta/en) and see the cited sources
+npx tsx scripts/eval/run-all.ts --only=coach   # 5. 32-question evaluation → docs/EVALUATION.md
+```
+
+Then commit the `.md` files, `data/knowledge-index.json`, `data/knowledge-translations.json` and `data/demo/coach-offline.json`.
+
 ## Evaluation (summary)
 
 See [docs/EVALUATION.md](docs/EVALUATION.md).
 
 - **Scam check** (80 synthetic test messages): rules F1 0.557 (recall 0.425) → AI F1 0.941 → shipped combined **F1 0.930, recall 1.00**.
-- **Export coach** (30 questions): accuracy 95.5% (LLM judge), correct citation 100%, "I don't know" on out-of-scope questions 100%.
+- **Export coach** (32 questions, keyword retrieval, Meta judge): correct source cited 100%, "I don't know" on off-topic questions 100%, judged complete-and-correct 84.6% (the misses were correct but shorter than the expected answer).
 - **Discover** and **listing quality**: blind rating sheets ready for human experts.
 - **System**: p50 latency coach 3.9 s, scam check 2.4 s, listing 7.9 s, discover 14.8 s; fallback rate 0% during the evaluation.
 
@@ -146,7 +167,7 @@ Google Cloud Run (`asia-south1`) with Secret Manager: see [docs/DEPLOY.md](docs/
 
 ## Documentation
 
-[Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Ethics](docs/ETHICS.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [Assets](docs/ASSETS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Deploy](docs/DEPLOY.md) · [Testing](docs/TESTING.md) · [Decisions](DECISIONS.md) · [Team tutorial](docs/TUTORIAL.md)
+[Architecture](docs/ARCHITECTURE.md) · [Evaluation](docs/EVALUATION.md) · [Ethics](docs/ETHICS.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [Assets](docs/ASSETS.md) · [Demo script](docs/DEMO_SCRIPT.md) · [Deploy](docs/DEPLOY.md) · [Testing](docs/TESTING.md) · [RAG](docs/RAG.md) · [Decisions](DECISIONS.md) · [Team tutorial](docs/TUTORIAL.md)
 
 ## Troubleshooting
 
