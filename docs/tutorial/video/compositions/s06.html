@@ -1,0 +1,55 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s06-board { position: absolute; inset: 0; }
+    #s06-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s06-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s06-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s06-root .txt { position: absolute; line-height: 1.15; }
+    #s06-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s06-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s06-root .pic { position: absolute; object-fit: contain; }
+    #s06-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s06-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s06-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s06" data-composition-id="s06" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s06-root" style="position:absolute;inset:0">
+      <div id="s06-chap" class="chap">Step 2 · Learn</div>
+      <div id="s06-num" class="num">6 / 12</div>
+      <svg id="s06-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s06-e0" class="ink" d="M132.5 200.4 L465.1 199 Q480 200 480.3 213.2 L481 304.9 Q480 320 465.7 321.4 L132.8 319.7 Q120 320 119.6 305.1 L120.8 214.6 Q120 200 140 199.8" stroke="#1E1A17" stroke-width="5"/><path id="s06-e1" class="ink" d="M134.7 358.6 L467.4 361.3 Q480 360 481.5 372.6 L479.6 466.6 Q480 480 464.5 479.6 L135.1 478.5 Q120 480 121 464.6 L119.2 375.2 Q120 360 140 359.2" stroke="#1E1A17" stroke-width="5"/><path id="s06-e2" class="ink" d="M490 340 Q562.2 337.1 640 340" stroke="#6B6158" stroke-width="5"/><path id="s06-e2-h" class="ink" d="M620.2 330.4 L640 340 L620.2 349.6" stroke="#6B6158" stroke-width="5"/><path id="s06-e3" class="ink" d="M664.9 280.5 L936 281.4 Q950 280 949.8 293.4 L951.5 386.9 Q950 400 935.6 400.2 L663.1 399.5 Q650 400 649 386.1 L651.1 295 Q650 280 670 280.5" stroke="#0E5E63" stroke-width="5"/><path id="s06-e5" class="ink" d="M1384.1 279.2 L1734.7 279.2 Q1750 280 1749.3 293.5 L1748.9 386.2 Q1750 400 1735.3 400 L1384.2 400.9 Q1370 400 1370.9 384.9 L1370.4 295.4 Q1370 280 1390 279.4" stroke="#B87C06" stroke-width="5"/><path id="s06-e6" class="ink" d="M135.3 619.9 L667.1 619 Q680 620 680.7 634.6 L681 726.6 Q680 740 666.9 738.9 L133.9 741 Q120 740 120.7 724.6 L119.2 635.2 Q120 620 140 619.6" stroke="#7A1F1F" stroke-width="5"/><path id="s06-e7" class="ink" d="M690 680 Q796.8 681.7 900 680" stroke="#7A1F1F" stroke-width="5"/><path id="s06-e7-h" class="ink" d="M880.2 670.4 L900 680 L880.2 689.6" stroke="#7A1F1F" stroke-width="5"/><path id="s06-e8" class="ink" d="M924.6 621.3 L1316.8 619 Q1330 620 1330.4 633.6 L1330.3 726.3 Q1330 740 1317 738.8 L924.4 739.6 Q910 740 911 724.7 L909.4 633.2 Q910 620 930 619.8" stroke="#0E5E63" stroke-width="5"/><path id="s06-e9" class="ink" d="M1340 680 Q1398.7 677.6 1450 680" stroke="#0E5E63" stroke-width="5"/><path id="s06-e9-h" class="ink" d="M1430.2 670.4 L1450 680 L1430.2 689.6" stroke="#0E5E63" stroke-width="5"/><path id="s06-e10" class="ink" d="M1474.4 600.2 L1776.4 600.6 Q1790 600 1791.4 612.6 L1788.6 745 Q1790 760 1777.3 759.8 L1472.9 761.4 Q1460 760 1460.8 745.5 L1461 615.4 Q1460 600 1480 600" stroke="#2F6A2B" stroke-width="5"/></svg>
+      <div id="s06-e0-l" class="label" style="left:120px;top:200px;width:360px;height:120px;color:#1E1A17">Sri Lanka Customs</div><div id="s06-e1-l" class="label" style="left:120px;top:360px;width:360px;height:120px;color:#1E1A17">EDB</div><div id="s06-e3-l" class="label" style="left:650px;top:280px;width:300px;height:120px;color:#0E5E63">chunks</div><div id="s06-e4" class="note" style="left:990px;top:270px;width:340px;height:130px;background:#C9F0E8;font-size:44px"><span>en · සිං · தமி</span></div><div id="s06-e5-l" class="label" style="left:1370px;top:280px;width:380px;height:120px;color:#B87C06">embeddings</div><div id="s06-e6-l" class="label" style="left:120px;top:620px;width:560px;height:120px;color:#7A1F1F">❓ maker’s question</div><div id="s06-e8-l" class="label" style="left:910px;top:620px;width:420px;height:120px;color:#0E5E63">top-5 closest</div><div id="s06-e10-l" class="label" style="left:1460px;top:600px;width:330px;height:160px;color:#2F6A2B">answer + source chip</div><div id="s06-e11" class="note" style="left:560px;top:840px;width:860px;height:130px;background:#FFE89A;font-size:44px"><span>“I don’t know — please ask the EDB”</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s06-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s06-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s06-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 3.37);
+    tl.fromTo("#s06-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.82);
+    tl.fromTo("#s06-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 6.89);
+    tl.fromTo("#s06-e1-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.34);
+    tl.fromTo("#s06-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 8.65);
+    tl.fromTo("#s06-e2-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 9.10);
+    tl.fromTo("#s06-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 9.53);
+    tl.fromTo("#s06-e3-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 9.98);
+    tl.fromTo("#s06-e4", { opacity: 0, scale: 0.85, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 9.97);
+    tl.fromTo("#s06-e5", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 13.49);
+    tl.fromTo("#s06-e5-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 13.94);
+    tl.fromTo("#s06-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 14.37);
+    tl.fromTo("#s06-e6-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 14.82);
+    tl.fromTo("#s06-e7", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 15.69);
+    tl.fromTo("#s06-e7-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 16.14);
+    tl.fromTo("#s06-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 15.69);
+    tl.fromTo("#s06-e8-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 16.14);
+    tl.fromTo("#s06-e9", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 18.33);
+    tl.fromTo("#s06-e9-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 18.78);
+    tl.fromTo("#s06-e10", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 20.97);
+    tl.fromTo("#s06-e10-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.42);
+    tl.fromTo("#s06-e11", { opacity: 0, scale: 0.85, rotation: -4.8 }, { opacity: 1, scale: 1, rotation: 1.2, duration: 0.5, ease: "back.out(1.6)" }, 23.61);
+    tl.to("#s06-root", { opacity: 0, duration: 0.35 }, 26.90);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

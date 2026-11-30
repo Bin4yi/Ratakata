@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s05-board { position: absolute; inset: 0; }
+    #s05-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s05-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s05-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s05-root .txt { position: absolute; line-height: 1.15; }
+    #s05-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s05-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s05-root .pic { position: absolute; object-fit: contain; }
+    #s05-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s05-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s05-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s05" data-composition-id="s05" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s05-root" style="position:absolute;inset:0">
+      <div id="s05-chap" class="chap">Step 1 · Discover</div>
+      <div id="s05-num" class="num">5 / 12</div>
+      <svg id="s05-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s05-e1" class="ink" d="M632.5 189.5 L937.1 191 Q950 190 950.8 202.8 L948.8 286.2 Q950 300 936.9 300.2 L633.6 301.3 Q620 300 619.9 286.6 L619.6 203.1 Q620 190 640 190.3" stroke="#1E1A17" stroke-width="5"/><path id="s05-e2" class="ink" d="M960 245 Q1044.4 243.1 1120 245" stroke="#0E5E63" stroke-width="5"/><path id="s05-e2-h" class="ink" d="M1100.2 235.4 L1120 245 L1100.2 254.6" stroke="#0E5E63" stroke-width="5"/><path id="s05-e3" class="ink" d="M1143.2 190.8 L1676.4 190.2 Q1690 190 1689.7 203.2 L1690.9 284.8 Q1690 300 1676.9 301.5 L1142.5 298.8 Q1130 300 1129.2 285.6 L1129.4 205.1 Q1130 190 1150 189.1" stroke="#0E5E63" stroke-width="5"/><path id="s05-e4" class="ink" d="M635.2 399.3 L1675.7 398.7 Q1690 400 1690 412.7 L1688.5 526.7 Q1690 540 1676.2 539.1 L633.7 541.4 Q620 540 620.4 525.8 L619.8 414.3 Q620 400 640 400.5" stroke="#1E1A17" stroke-width="5"/><path id="s05-e6" class="ink" d="M1155 640 Q1157.5 684.4 1155 720" stroke="#B87C06" stroke-width="5"/><path id="s05-e6-h" class="ink" d="M1164.6 700.2 L1155 720 L1145.4 700.2" stroke="#B87C06" stroke-width="5"/><path id="s05-e7" class="ink" d="M913.3 728.8 L1406.3 730 Q1420 730 1418.5 743 L1419.4 825.5 Q1420 840 1405.5 839 L915.2 839.3 Q900 840 899.9 825.3 L900.8 743.6 Q900 730 920 730.4" stroke="#B87C06" stroke-width="5"/></svg>
+      <img id="s05-e0" class="pic framed" src="assets/img/discover.png" alt="" style="left:110px;top:150px;width:400px;height:889px"/><div id="s05-e1-l" class="label" style="left:620px;top:190px;width:330px;height:110px;color:#1E1A17">📷 photos</div><div id="s05-e3-l" class="label" style="left:1130px;top:190px;width:560px;height:110px;color:#0E5E63">vision AI → materials</div><div id="s05-e4-l" class="label" style="left:620px;top:400px;width:1070px;height:140px;color:#1E1A17">plain code scores 47 products</div><div id="s05-e5" class="txt " style="left:640px;top:560px;width:1050px;font-size:40px;color:#6B6158">materials · skills · time · budget · UN Comtrade growth</div><div id="s05-e7-l" class="label" style="left:900px;top:730px;width:520px;height:110px;color:#B87C06">AI picks 3 from shortlist</div><div id="s05-e8" class="note" style="left:640px;top:880px;width:980px;height:120px;background:#FFE89A;font-size:44px"><span>every number comes from data, never the model</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s05-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s05-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s05-e0", { opacity: 0, scale: 0.92, rotation: -5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.6, ease: "power2.out" }, 0.30);
+    tl.fromTo("#s05-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 1.57);
+    tl.fromTo("#s05-e1-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.02);
+    tl.fromTo("#s05-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 5.00);
+    tl.fromTo("#s05-e2-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 5.45);
+    tl.fromTo("#s05-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 5.00);
+    tl.fromTo("#s05-e3-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 5.45);
+    tl.fromTo("#s05-e4", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.57);
+    tl.fromTo("#s05-e4-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.02);
+    tl.fromTo("#s05-e5", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 11.01);
+    tl.fromTo("#s05-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 19.59);
+    tl.fromTo("#s05-e6-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 20.04);
+    tl.fromTo("#s05-e7", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 17.88);
+    tl.fromTo("#s05-e7-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 18.33);
+    tl.fromTo("#s05-e8", { opacity: 0, scale: 0.85, rotation: -4.5 }, { opacity: 1, scale: 1, rotation: 1.5, duration: 0.5, ease: "back.out(1.6)" }, 20.45);
+    tl.to("#s05-root", { opacity: 0, duration: 0.35 }, 26.25);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

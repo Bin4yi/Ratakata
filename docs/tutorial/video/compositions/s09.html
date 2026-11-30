@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s09-board { position: absolute; inset: 0; }
+    #s09-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s09-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s09-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s09-root .txt { position: absolute; line-height: 1.15; }
+    #s09-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s09-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s09-root .pic { position: absolute; object-fit: contain; }
+    #s09-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s09-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s09-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s09" data-composition-id="s09" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s09-root" style="position:absolute;inset:0">
+      <div id="s09-chap" class="chap">Approvals</div>
+      <div id="s09-num" class="num">9 / 12</div>
+      <svg id="s09-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s09-e1" class="ink" d="M652.5 220 L924.9 218.9 Q940 220 938.5 234.2 L938.8 317 Q940 330 925.2 329 L653.4 330.9 Q640 330 639 316.5 L641.4 233.1 Q640 220 660 220.5" stroke="#1E1A17" stroke-width="5"/><path id="s09-e2" class="ink" d="M950 275 Q990.5 272.1 1040 275" stroke="#6B6158" stroke-width="5"/><path id="s09-e2-h" class="ink" d="M1020.2 265.4 L1040 275 L1020.2 284.6" stroke="#6B6158" stroke-width="5"/><path id="s09-e3" class="ink" d="M1063.2 219.8 L1314.8 220 Q1330 220 1329.3 232.8 L1330.5 315.2 Q1330 330 1317.5 328.7 L1063.4 331.1 Q1050 330 1049 315.7 L1049.9 233.3 Q1050 220 1070 220.3" stroke="#B87C06" stroke-width="5"/><path id="s09-e4" class="ink" d="M1340 275 Q1385 278.7 1430 275" stroke="#6B6158" stroke-width="5"/><path id="s09-e4-h" class="ink" d="M1410.2 265.4 L1430 275 L1410.2 284.6" stroke="#6B6158" stroke-width="5"/><path id="s09-e5" class="ink" d="M1454.9 220.5 L1745.4 218.5 Q1760 220 1761.4 232.7 L1760.9 316.2 Q1760 330 1746.2 329.7 L1454.9 330.8 Q1440 330 1438.8 316.3 L1440.9 234.9 Q1440 220 1460 219.2" stroke="#2F6A2B" stroke-width="5"/><path id="s09-e6" class="ink" d="M654.1 450.4 L1745.3 451 Q1760 450 1759.9 464.5 L1758.9 677.3 Q1760 690 1745.2 690.8 L653.9 690.9 Q640 690 638.8 675 L640.2 464.4 Q640 450 660 450.7" stroke="#0E5E63" stroke-width="5"/></svg>
+      <img id="s09-e0" class="pic framed" src="assets/img/approvals.png" alt="" style="left:120px;top:140px;width:400px;height:889px"/><div id="s09-e1-l" class="label" style="left:640px;top:220px;width:300px;height:110px;color:#1E1A17">created</div><div id="s09-e3-l" class="label" style="left:1050px;top:220px;width:280px;height:110px;color:#B87C06">edited</div><div id="s09-e5-l" class="label" style="left:1440px;top:220px;width:320px;height:110px;color:#2F6A2B">approved</div><div id="s09-e6-l" class="label" style="left:640px;top:450px;width:1120px;height:240px;color:#0E5E63">co-op officer → every maker’s 4 steps</div><img id="s09-e7" class="pic " src="assets/img/wali-handshake.png" alt="" style="left:1640px;top:740px;width:220px;height:220px"/><div id="s09-e8" class="note" style="left:760px;top:790px;width:860px;height:160px;background:#FBD3DC;font-size:72px"><span>HUMAN IN CONTROL</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s09-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s09-e0", { opacity: 0, scale: 0.92, rotation: -5 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.6, ease: "power2.out" }, 0.30);
+    tl.fromTo("#s09-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 3.40);
+    tl.fromTo("#s09-e1-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 3.85);
+    tl.fromTo("#s09-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 6.17);
+    tl.fromTo("#s09-e2-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 6.62);
+    tl.fromTo("#s09-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 6.17);
+    tl.fromTo("#s09-e3-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.62);
+    tl.fromTo("#s09-e4", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 6.17);
+    tl.fromTo("#s09-e4-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 6.62);
+    tl.fromTo("#s09-e5", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 6.17);
+    tl.fromTo("#s09-e5-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 6.62);
+    tl.fromTo("#s09-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 6.96);
+    tl.fromTo("#s09-e6-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 7.41);
+    tl.fromTo("#s09-e7", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 6.96);
+    tl.fromTo("#s09-e8", { opacity: 0, scale: 0.85, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 12.88);
+    tl.to("#s09-root", { opacity: 0, duration: 0.35 }, 16.29);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

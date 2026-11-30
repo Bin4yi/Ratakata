@@ -89,3 +89,11 @@ Plan (written before the follow-up work started; the first prompt and the follow
 - Scam data written by OpenAI `gpt-5-mini` (a different model family from the Meta classifier) to reduce self-preference; labelled synthetic. Split once with seed 42 before any evaluation run.
 - Coach accuracy is graded by `gpt-5-mini` as an LLM judge; a human spot-check sheet is exported.
 - Discover and Listing quality are human-rated: blind sheets are generated, scoring scripts are ready.
+
+## Videos and performance (late additions)
+
+- **E2E video** (requested mid-build): `E2E_VIDEO=1 npx playwright test` records every test (slowMo 350 ms) against the production Docker image; `node scripts/e2e-video.mjs` labels each clip (test, device, viewport, result) and joins them with ffmpeg → `docs/e2e-video/ratakata-e2e-tests.mp4` (48/48 passed, 6 device profiles). Long tests are sped up and say so on screen.
+- Service workers are blocked in most e2e tests (a fresh profile's SW can claim the page mid-navigation and abort it); the offline test turns them back on.
+- **Tutorial video**: HyperFrames (HTML → video, deterministic) whiteboard style; 12 chapters from `docs/tutorial/narration.json`; drawings appear when the narrator says their cue word (cue time = word position × clip length).
+- **OpenAI credits ran out** during narration: 5 of 12 clips use OpenAI TTS (`gpt-4o-mini-tts`, voice "coral"); 7 use the built-in Windows voice (Microsoft Zira) as a **temporary** track (listed in `docs/tutorial/video/assets/voice/FALLBACK.txt`). After topping up: delete those 7 MP3s, run `npx tsx scripts/tutorial-audio.ts`, `node scripts/tutorial-video.mjs`, then render again. The same lack of credits disables the OpenAI fallback, live coach embeddings (keyword search is used) and image generation until topped up.
+- Performance fixes after Lighthouse: Sinhala/Tamil/Fraunces fonts use `display: optional` and two weights (no text waits for a font); Wali animations start 2.5 s after `load`; the lace shimmer starts after 6 s; the glowing circuit nodes stop after 3 cycles; above-the-fold art loads eagerly with `fetchPriority="high"`; space is reserved before stored data loads (no layout shift). Lighthouse scores on this laptop varied strongly with CPU load (benchmark index 646–1681 between runs), so treat single runs with care.

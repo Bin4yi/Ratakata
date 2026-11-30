@@ -1,0 +1,46 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s07-board { position: absolute; inset: 0; }
+    #s07-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s07-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s07-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s07-root .txt { position: absolute; line-height: 1.15; }
+    #s07-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s07-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s07-root .pic { position: absolute; object-fit: contain; }
+    #s07-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s07-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s07-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s07" data-composition-id="s07" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s07-root" style="position:absolute;inset:0">
+      <div id="s07-chap" class="chap">Step 3 · Market</div>
+      <div id="s07-num" class="num">7 / 12</div>
+      <svg id="s07-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s07-e1" class="ink" d="M150 520 L150 220 M150 520 L760 520" stroke="#1E1A17" stroke-width="6"/><path id="s07-e2" class="ink" d="M170 470 Q300 430 390 400 T560 330 T740 250" stroke="#0E5E63" stroke-width="6"/><path id="s07-e5" class="ink" d="M162.5 621.3 L556 619.9 Q570 620 569.7 633.5 L570.3 756.6 Q570 770 554.6 769.6 L165 771.1 Q150 770 149.4 756.6 L149 633.1 Q150 620 170 619.4" stroke="#1E1A17" stroke-width="5"/><path id="s07-e6" class="ink" d="M614 620.8 L1006.7 618.8 Q1020 620 1019.6 634.1 L1019.5 755 Q1020 770 1005.2 770.5 L615.2 768.6 Q600 770 600.5 757.4 L599.1 633.7 Q600 620 620 620.8" stroke="#0E5E63" stroke-width="5"/><path id="s07-e7" class="ink" d="M164.2 819.6 L656.6 818.7 Q670 820 670.3 835.1 L669.7 956.1 Q670 970 657.4 971.2 L163.1 971.2 Q150 970 151.5 956.5 L150.6 834.3 Q150 820 170 819.6" stroke="#B87C06" stroke-width="5"/><path id="s07-e9" class="ink" d="M710 840 L1150 920 M710 920 L1150 840" stroke="#7A1F1F" stroke-width="9"/></svg>
+      <img id="s07-e0" class="pic framed" src="assets/img/market.png" alt="" style="left:1420px;top:140px;width:400px;height:889px"/><div id="s07-e3" class="txt " style="left:800px;top:230px;width:560px;font-size:42px;color:#1E1A17">USA · France · Germany</div><div id="s07-e4" class="note" style="left:800px;top:320px;width:520px;height:120px;background:#FBD3DC;font-size:44px"><span>best months: Nov–Dec, Mar–May</span></div><div id="s07-e5-l" class="label" style="left:150px;top:620px;width:420px;height:150px;color:#1E1A17">English listing</div><div id="s07-e6-l" class="label" style="left:600px;top:620px;width:420px;height:150px;color:#0E5E63">සිංහල meaning</div><div id="s07-e7-l" class="label" style="left:150px;top:820px;width:520px;height:150px;color:#B87C06">poster = real photo + sharp</div><div id="s07-e8" class="txt " style="left:720px;top:860px;width:560px;font-size:46px;color:#7A1F1F">AI product photos</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s07-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s07-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s07-e0", { opacity: 0, scale: 0.92, rotation: -1 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.6, ease: "power2.out" }, 0.30);
+    tl.fromTo("#s07-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, 1.54);
+    tl.fromTo("#s07-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, 2.81);
+    tl.fromTo("#s07-e3", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 5.34);
+    tl.fromTo("#s07-e4", { opacity: 0, scale: 0.85, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 7.45);
+    tl.fromTo("#s07-e5", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 10.83);
+    tl.fromTo("#s07-e5-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 11.28);
+    tl.fromTo("#s07-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 12.52);
+    tl.fromTo("#s07-e6-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 12.97);
+    tl.fromTo("#s07-e7", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 16.75);
+    tl.fromTo("#s07-e7-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 17.20);
+    tl.fromTo("#s07-e8", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 21.82);
+    tl.fromTo("#s07-e9", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 21.82);
+    tl.to("#s07-root", { opacity: 0, duration: 0.35 }, 24.58);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>

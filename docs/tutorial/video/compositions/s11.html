@@ -1,0 +1,49 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s11-board { position: absolute; inset: 0; }
+    #s11-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s11-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s11-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s11-root .txt { position: absolute; line-height: 1.15; }
+    #s11-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s11-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s11-root .pic { position: absolute; object-fit: contain; }
+    #s11-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s11-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s11-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s11" data-composition-id="s11" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s11-root" style="position:absolute;inset:0">
+      <div id="s11-chap" class="chap">Tests and evaluation</div>
+      <div id="s11-num" class="num">11 / 12</div>
+      <svg id="s11-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s11-e0" class="ink" d="M132.5 198.7 L746.8 200.8 Q760 200 760.4 214.9 L760.3 317.4 Q760 330 745.9 331.5 L134.8 330.6 Q120 330 118.6 316.5 L120.8 213.1 Q120 200 140 199.7" stroke="#1E1A17" stroke-width="5"/><path id="s11-e1" class="ink" d="M134.3 400.5 L176.7 400.7 Q190 400 190.9 413.9 L189.2 514.5 Q190 530 174.8 531 L132.7 528.8 Q120 530 121.3 516.7 L118.9 413.8 Q120 400 140 399.1" stroke="#0E5E63" stroke-width="5"/><path id="s11-e2" class="ink" d="M243.3 401.4 L283.4 400.5 Q298 400 299.4 413.8 L297.1 516 Q298 530 285.3 529.3 L241.7 529.3 Q228 530 227 514.8 L229.2 415.2 Q228 400 248 400.9" stroke="#0E5E63" stroke-width="5"/><path id="s11-e3" class="ink" d="M348.8 401 L391.5 400.5 Q406 400 405 415.3 L406.2 516 Q406 530 392.6 529.7 L348.7 529.1 Q336 530 336.5 514.7 L335.3 414.1 Q336 400 356 399.9" stroke="#0E5E63" stroke-width="5"/><path id="s11-e4" class="ink" d="M458.3 399.9 L500.9 399.9 Q514 400 514.8 414.4 L513.3 515.3 Q514 530 498.5 531.5 L457.6 528.8 Q444 530 444 515 L444.7 414.6 Q444 400 464 400.4" stroke="#0E5E63" stroke-width="5"/><path id="s11-e5" class="ink" d="M567 398.8 L636.5 399.7 Q652 400 651.8 414.6 L651.9 460.8 Q652 475 639 476.1 L566.9 475.6 Q552 475 552.9 459.8 L551.7 414.6 Q552 400 572 399.3" stroke="#0E5E63" stroke-width="5"/><path id="s11-e6" class="ink" d="M672.8 399.6 L747.1 398.8 Q760 400 758.8 415.4 L760 460.4 Q760 475 744.8 475.3 L672.6 476 Q660 475 660.2 460.7 L660.4 415.1 Q660 400 680 399.1" stroke="#0E5E63" stroke-width="5"/><path id="s11-e8" class="ink" d="M900 900 L1750 900" stroke="#1E1A17" stroke-width="6"/><rect id="s11-e9" x="960" y="659.2" width="200" height="240.79999999999998" fill="#B87C06" opacity="0.85" rx="6"/><rect id="s11-e11" x="1260" y="340" width="200" height="560" fill="#2F6A2B" opacity="0.85" rx="6"/></svg>
+      <div id="s11-e0-l" class="label" style="left:120px;top:200px;width:640px;height:130px;color:#1E1A17">unit tests · demo mode · $0</div><div id="s11-e7" class="txt " style="left:120px;top:560px;width:660px;font-size:42px;color:#1E1A17">Playwright · 6 screen sizes</div><div id="s11-e10" class="txt " style="left:950px;top:579.2px;width:240px;font-size:44px;color:#1E1A17">rules 43%</div><div id="s11-e12" class="txt " style="left:1235px;top:260px;width:300px;font-size:44px;color:#1E1A17">+AI 100%</div><div id="s11-e13" class="txt " style="left:960px;top:930px;width:800px;font-size:36px;color:#6B6158">scam recall on the test set</div><div id="s11-e14" class="note" style="left:120px;top:700px;width:640px;height:200px;background:#FFE89A;font-size:44px"><span>coach 95% accurate · 100% “I don’t know” off-topic</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s11-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s11-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 2.24);
+    tl.fromTo("#s11-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.69);
+    tl.fromTo("#s11-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.48);
+    tl.fromTo("#s11-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.48);
+    tl.fromTo("#s11-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.48);
+    tl.fromTo("#s11-e4", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.48);
+    tl.fromTo("#s11-e5", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.48);
+    tl.fromTo("#s11-e6", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 7.48);
+    tl.fromTo("#s11-e7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 7.48);
+    tl.fromTo("#s11-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 1.1, ease: "power1.inOut" }, 11.78);
+    tl.fromTo("#s11-e9", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.out" }, 14.64);
+    tl.fromTo("#s11-e10", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 14.64);
+    tl.fromTo("#s11-e11", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.out" }, 20.36);
+    tl.fromTo("#s11-e12", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 20.36);
+    tl.fromTo("#s11-e13", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 19.41);
+    tl.fromTo("#s11-e14", { opacity: 0, scale: 0.85, rotation: -8 }, { opacity: 1, scale: 1, rotation: -2, duration: 0.5, ease: "back.out(1.6)" }, 22.27);
+    tl.to("#s11-root", { opacity: 0, duration: 0.35 }, 27.69);
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

@@ -40,9 +40,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <GoldenRule className="mb-5" />
 
-      <div className="card mb-5 overflow-hidden">
-        <Art name="hero-home" hero alt={t("heroAlt")} />
-      </div>
 
       <h2 className="mb-3 text-xl font-bold">{t("journey")}</h2>
       <ol className="space-y-3">
@@ -59,6 +56,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           </li>
         ))}
       </ol>
+
+      <div className="card mt-6 overflow-hidden">
+        <Art name="hero-home" hero alt={t("heroAlt")} />
+      </div>
 
       <HomeProjects />
     </>

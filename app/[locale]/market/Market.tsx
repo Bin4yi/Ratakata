@@ -14,6 +14,8 @@ export function Market() {
   return (
     <div className="space-y-4">
       <StepIntro mood="market" title={t("title")} intro={t("intro")} step={3} />
+      {/* Reserve space until stored data has loaded, so nothing jumps (CLS). */}
+      {!hydrated && <div className="skeleton h-80" aria-hidden="true" />}
       {hydrated && !project && <NoProject />}
       <ProjectPicker />
       {project && (

@@ -1,0 +1,50 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s10-board { position: absolute; inset: 0; }
+    #s10-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s10-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s10-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s10-root .txt { position: absolute; line-height: 1.15; }
+    #s10-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s10-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s10-root .pic { position: absolute; object-fit: contain; }
+    #s10-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s10-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s10-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s10" data-composition-id="s10" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s10-root" style="position:absolute;inset:0">
+      <div id="s10-chap" class="chap">Wali and the assets</div>
+      <div id="s10-num" class="num">10 / 12</div>
+      <svg id="s10-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s10-e2" class="ink" d="M652.5 200.8 L1725.9 199.8 Q1740 200 1741 214.5 L1741 275.7 Q1740 290 1727 290.2 L652.6 289.2 Q640 290 638.8 275 L639.6 214.6 Q640 200 660 200.1" stroke="#1E1A17" stroke-width="5"/><rect id="s10-e3" x="645" y="205" width="494.1333333333334" height="80" fill="#2F6A2B" opacity="0.85" rx="6"/><path id="s10-e5" class="ink" d="M540 430 Q623.3 454.3 700 470" stroke="#B87C06" stroke-width="5"/><path id="s10-e5-h" class="ink" d="M683.1 455.9 L700 470 L678.5 474.5" stroke="#B87C06" stroke-width="5"/><path id="s10-e11" class="ink" d="M655.4 700.2 L1045.8 701.5 Q1060 700 1059.3 714.2 L1061.2 906.1 Q1060 920 1044.6 918.7 L652.8 920.9 Q640 920 639 907.2 L639.3 714.3 Q640 700 660 700.6" stroke="#1E1A17" stroke-width="5"/><path id="s10-e12" class="ink" d="M1070 810 Q1128.9 807.7 1190 810" stroke="#6B6158" stroke-width="5"/><path id="s10-e12-h" class="ink" d="M1170.2 800.4 L1190 810 L1170.2 819.6" stroke="#6B6158" stroke-width="5"/></svg>
+      <img id="s10-e0" class="pic " src="assets/img/wali-base.png" alt="" style="left:110px;top:200px;width:420px;height:420px"/><div id="s10-e1" class="txt " style="left:140px;top:650px;width:600px;font-size:42px;color:#1E1A17">OpenAI Images API</div><div id="s10-e4" class="txt " style="left:650px;top:310px;width:1100px;font-size:44px;color:#1E1A17">$0.68 spent of the $1.50 cap</div><img id="s10-e6" class="pic " src="assets/img/wali-wave.png" alt="" style="left:710px;top:400px;width:190px;height:190px"/><img id="s10-e7" class="pic " src="assets/img/wali-thinking.png" alt="" style="left:920px;top:400px;width:190px;height:190px"/><img id="s10-e8" class="pic " src="assets/img/wali-celebrate.png" alt="" style="left:1130px;top:400px;width:190px;height:190px"/><img id="s10-e9" class="pic " src="assets/img/wali-explore.png" alt="" style="left:1340px;top:400px;width:190px;height:190px"/><img id="s10-e10" class="pic " src="assets/img/wali-ship.png" alt="" style="left:1550px;top:400px;width:190px;height:190px"/><div id="s10-e11-l" class="label" style="left:640px;top:700px;width:420px;height:220px;color:#1E1A17">sprite sheet 4 × 2</div><div id="s10-e13" class="note" style="left:1200px;top:690px;width:560px;height:240px;background:#C9F0E8;font-size:44px"><span>WebP (app) · GIF (share) · still (reduced motion)</span></div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s10-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s10-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s10-e0", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 0.30);
+    tl.fromTo("#s10-e1", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 3.51);
+    tl.fromTo("#s10-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 5.55);
+    tl.fromTo("#s10-e3", { scaleY: 0, transformOrigin: "50% 100%" }, { scaleY: 1, duration: 0.8, ease: "power2.out" }, 8.39);
+    tl.fromTo("#s10-e4", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 8.39);
+    tl.fromTo("#s10-e5", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 14.09);
+    tl.fromTo("#s10-e5-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 14.54);
+    tl.fromTo("#s10-e6", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 14.09);
+    tl.fromTo("#s10-e7", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 14.09);
+    tl.fromTo("#s10-e8", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 14.09);
+    tl.fromTo("#s10-e9", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 14.09);
+    tl.fromTo("#s10-e10", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 14.09);
+    tl.fromTo("#s10-e11", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 16.53);
+    tl.fromTo("#s10-e11-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 16.98);
+    tl.fromTo("#s10-e12", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 17.75);
+    tl.fromTo("#s10-e12-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 18.20);
+    tl.fromTo("#s10-e13", { opacity: 0, scale: 0.85, rotation: -4.5 }, { opacity: 1, scale: 1, rotation: 1.5, duration: 0.5, ease: "back.out(1.6)" }, 17.75);
+    tl.to("#s10-root", { opacity: 0, duration: 0.35 }, 24.10);
+    window.__timelines["s10"] = tl;
+  </script>
+</template>

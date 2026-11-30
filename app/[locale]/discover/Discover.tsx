@@ -142,7 +142,7 @@ function DiscoverFlow() {
       <div className="card anim-rise p-4" key={key}>
         {key === "photos" && (
           <fieldset>
-            <Art name="hero-discover" hero className="mb-3 rounded-xl" alt={t("heroAlt")} />
+            <Art name="hero-discover" priority className="mb-3 rounded-xl" alt={t("heroAlt")} />
             <legend className="text-lg font-bold">{t("photosQ")}</legend>
             <p className="mb-3 text-sm text-muted">{t("photosHint")}</p>
             <div className="grid grid-cols-2 gap-2">

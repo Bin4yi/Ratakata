@@ -38,7 +38,7 @@ export function NoProject() {
   const t = useTranslations("common");
   return (
     <div className="card flex flex-col items-center gap-3 p-6 text-center">
-      <Wali mood="sleep" size="lg" />
+      <Wali mood="sleep" size="lg" priority />
       <p>{t("noProject")}</p>
       <Link href="/discover" className="btn btn-primary">
         {t("goDiscover")}

@@ -296,7 +296,7 @@ input, select, textarea {
   position: absolute;
   top: 0; bottom: 0; width: 40%;
   background: linear-gradient(100deg, transparent, rgb(255 255 255 / 0.05), transparent);
-  animation: lace-sweep 8s linear infinite;
+  animation: lace-sweep 8s linear 6s infinite;
 }
 .petal {
   position: fixed;

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>How Ratakata is built — team tutorial</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #FAF7F0; }
+      #board-bg {
+        position: absolute; inset: 0;
+        background-color: #FAF7F0;
+        background-image: linear-gradient(rgba(14,94,99,.06) 1px, transparent 1px), linear-gradient(90deg, rgba(14,94,99,.06) 1px, transparent 1px);
+        background-size: 48px 48px;
+        box-shadow: inset 0 0 0 18px #E9E1D0, inset 0 0 0 22px #CDBF9F;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="317.28" data-width="1920" data-height="1080">
+      <div id="board-bg"></div>
+      <div id="s01" data-composition-id="s01" data-composition-src="compositions/s01.html" data-start="0" data-duration="27.95" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s01-voice" class="clip" src="assets/voice/s01.mp3" data-start="0.20" data-duration="27.05" data-track-index="2" data-volume="1"></audio>
+      <div id="s02" data-composition-id="s02" data-composition-src="compositions/s02.html" data-start="27.95" data-duration="35.96" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s02-voice" class="clip" src="assets/voice/s02.mp3" data-start="28.15" data-duration="35.06" data-track-index="2" data-volume="1"></audio>
+      <div id="s03" data-composition-id="s03" data-composition-src="compositions/s03.html" data-start="63.91" data-duration="30.66" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s03-voice" class="clip" src="assets/voice/s03.mp3" data-start="64.11" data-duration="29.76" data-track-index="2" data-volume="1"></audio>
+      <div id="s04" data-composition-id="s04" data-composition-src="compositions/s04.html" data-start="94.57" data-duration="28.76" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s04-voice" class="clip" src="assets/voice/s04.mp3" data-start="94.77" data-duration="27.86" data-track-index="2" data-volume="1"></audio>
+      <div id="s05" data-composition-id="s05" data-composition-src="compositions/s05.html" data-start="123.33" data-duration="26.65" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s05-voice" class="clip" src="assets/voice/s05.mp3" data-start="123.53" data-duration="25.75" data-track-index="2" data-volume="1"></audio>
+      <div id="s06" data-composition-id="s06" data-composition-src="compositions/s06.html" data-start="149.98" data-duration="27.30" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s06-voice" class="clip" src="assets/voice/s06.mp3" data-start="150.18" data-duration="26.40" data-track-index="2" data-volume="1"></audio>
+      <div id="s07" data-composition-id="s07" data-composition-src="compositions/s07.html" data-start="177.28" data-duration="24.98" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s07-voice" class="clip" src="assets/voice/s07.mp3" data-start="177.48" data-duration="24.08" data-track-index="2" data-volume="1"></audio>
+      <div id="s08" data-composition-id="s08" data-composition-src="compositions/s08.html" data-start="202.26" data-duration="25.14" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s08-voice" class="clip" src="assets/voice/s08.mp3" data-start="202.46" data-duration="24.24" data-track-index="2" data-volume="1"></audio>
+      <div id="s09" data-composition-id="s09" data-composition-src="compositions/s09.html" data-start="227.4" data-duration="16.69" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s09-voice" class="clip" src="assets/voice/s09.mp3" data-start="227.60" data-duration="15.79" data-track-index="2" data-volume="1"></audio>
+      <div id="s10" data-composition-id="s10" data-composition-src="compositions/s10.html" data-start="244.09" data-duration="24.50" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s10-voice" class="clip" src="assets/voice/s10.mp3" data-start="244.29" data-duration="23.60" data-track-index="2" data-volume="1"></audio>
+      <div id="s11" data-composition-id="s11" data-composition-src="compositions/s11.html" data-start="268.59" data-duration="28.09" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s11-voice" class="clip" src="assets/voice/s11.mp3" data-start="268.79" data-duration="27.19" data-track-index="2" data-volume="1"></audio>
+      <div id="s12" data-composition-id="s12" data-composition-src="compositions/s12.html" data-start="296.68" data-duration="20.60" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <audio id="s12-voice" class="clip" src="assets/voice/s12.mp3" data-start="296.88" data-duration="19.70" data-track-index="2" data-volume="1"></audio>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

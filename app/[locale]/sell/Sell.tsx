@@ -12,6 +12,8 @@ export function Sell() {
   return (
     <div className="space-y-4">
       <StepIntro mood="ship" title={t("title")} intro={t("intro")} step={4} />
+      {/* Reserve space until stored data has loaded, so nothing jumps (CLS). */}
+      {!hydrated && <div className="skeleton h-80" aria-hidden="true" />}
       {hydrated && !project && <NoProject />}
       <ProjectPicker />
       <PriceCalculator key={project?.id ?? "none"} project={project} />

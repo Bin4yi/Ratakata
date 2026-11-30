@@ -66,6 +66,8 @@ export function Learn() {
   return (
     <div className="space-y-4">
       <StepIntro mood="learn" title={t("title")} intro={t("intro")} step={2} />
+      {/* Reserve space until stored data has loaded, so nothing jumps (CLS). */}
+      {!hydrated && <div className="skeleton h-80" aria-hidden="true" />}
       {hydrated && !project && <NoProject />}
       <ProjectPicker />
 

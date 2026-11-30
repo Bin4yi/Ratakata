@@ -1,0 +1,48 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s12-board { position: absolute; inset: 0; }
+    #s12-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s12-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s12-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s12-root .txt { position: absolute; line-height: 1.15; }
+    #s12-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s12-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s12-root .pic { position: absolute; object-fit: contain; }
+    #s12-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s12-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s12-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s12" data-composition-id="s12" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s12-root" style="position:absolute;inset:0">
+      <div id="s12-chap" class="chap">Ship it</div>
+      <div id="s12-num" class="num">12 / 12</div>
+      <svg id="s12-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s12-e0" class="ink" d="M132.5 299.5 L464.7 298.8 Q480 300 479.8 315.2 L479.5 426.1 Q480 440 464.7 439.7 L134 439 Q120 440 121.3 424.9 L119 314.6 Q120 300 140 299.3" stroke="#0E5E63" stroke-width="5"/><path id="s12-e1" class="ink" d="M490 370 Q563.8 368.8 640 370" stroke="#6B6158" stroke-width="5"/><path id="s12-e1-h" class="ink" d="M620.2 360.4 L640 370 L620.2 379.6" stroke="#6B6158" stroke-width="5"/><path id="s12-e2" class="ink" d="M663.9 301.2 L995 301.4 Q1010 300 1009.1 313.9 L1009.5 424.8 Q1010 440 994.9 438.8 L664.8 440.5 Q650 440 648.9 427.3 L651.1 313.4 Q650 300 670 299.2" stroke="#1E1A17" stroke-width="5"/><path id="s12-e3" class="ink" d="M1020 370 Q1091.9 365.6 1170 370" stroke="#6B6158" stroke-width="5"/><path id="s12-e3-h" class="ink" d="M1150.2 360.4 L1170 370 L1150.2 379.6" stroke="#6B6158" stroke-width="5"/><path id="s12-e4" class="ink" d="M1192.7 289.5 L1684.9 290.7 Q1700 290 1701.3 303.5 L1699.1 436.3 Q1700 450 1687.4 449.9 L1193.8 451.5 Q1180 450 1179.6 435.6 L1181 302.8 Q1180 290 1200 290.9" stroke="#2F6A2B" stroke-width="5"/><path id="s12-e8" class="ink" d="M120 860 Q645 874 1170 856" stroke="#B87C06" stroke-width="9" opacity="0.85"/></svg>
+      <div id="s12-e0-l" class="label" style="left:120px;top:300px;width:360px;height:140px;color:#0E5E63">🐳 Docker image</div><div id="s12-e2-l" class="label" style="left:650px;top:300px;width:360px;height:140px;color:#1E1A17">Cloud Build</div><div id="s12-e4-l" class="label" style="left:1180px;top:290px;width:520px;height:160px;color:#2F6A2B">Cloud Run · Mumbai</div><div id="s12-e5" class="note" style="left:1200px;top:500px;width:480px;height:120px;background:#C9F0E8;font-size:44px"><span>🔑 Secret Manager</span></div><div id="s12-e6" class="txt " style="left:650px;top:530px;width:520px;font-size:46px;color:#2F6A2B">/api/health ✓</div><div id="s12-e7" class="txt head" style="left:120px;top:720px;width:1200px;font-size:110px;color:#7A1F1F">Ratakata — for the world</div><img id="s12-e9" class="pic " src="assets/img/wali-celebrate.png" alt="" style="left:1420px;top:640px;width:380px;height:380px"/>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s12-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s12-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 2.48);
+    tl.fromTo("#s12-e0-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 2.93);
+    tl.fromTo("#s12-e1", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 0.73);
+    tl.fromTo("#s12-e1-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 1.18);
+    tl.fromTo("#s12-e2", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 0.73);
+    tl.fromTo("#s12-e2-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 1.18);
+    tl.fromTo("#s12-e3", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 4.23);
+    tl.fromTo("#s12-e3-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 4.68);
+    tl.fromTo("#s12-e4", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 4.23);
+    tl.fromTo("#s12-e4-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 4.68);
+    tl.fromTo("#s12-e5", { opacity: 0, scale: 0.85, rotation: -4 }, { opacity: 1, scale: 1, rotation: 2, duration: 0.5, ease: "back.out(1.6)" }, 9.04);
+    tl.fromTo("#s12-e6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 10.79);
+    tl.fromTo("#s12-e7", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 16.92);
+    tl.fromTo("#s12-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.6, ease: "power1.inOut" }, 19.11);
+    tl.fromTo("#s12-e9", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 16.92);
+    tl.to("#s12-root", { opacity: 0, duration: 0.35 }, 20.20);
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

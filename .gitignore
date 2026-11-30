@@ -51,3 +51,12 @@ next-env.d.ts
 /playwright-report/
 /scripts/.asset-cache/
 /data/fetch-trends.log
+
+# rendered videos and scratch (large; regenerate with the scripts)
+/docs/e2e-video/*.mp4
+/docs/tutorial/*.mp4
+/docs/tutorial/render.log
+/docs/tutorial/_snap/
+/docs/tutorial/video/.hyperframes/
+/docs/tutorial/video/renders/
+/data/eval/run.log

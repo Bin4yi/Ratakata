@@ -1,0 +1,52 @@
+<template>
+  <style>
+    @font-face { font-family: "Caveat"; src: url("assets/fonts/Caveat.woff2") format("woff2"); font-weight: 700; }
+    @font-face { font-family: "Patrick Hand"; src: url("assets/fonts/PatrickHand.woff2") format("woff2"); }
+    #root { position: absolute; inset: 0; font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s03-board { position: absolute; inset: 0; }
+    #s03-root { font-family: "Patrick Hand", sans-serif; color: #1E1A17; }
+    #s03-root .ink { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 4000; }
+    #s03-root .label { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 44px; line-height: 1.1; padding: 0 18px; }
+    #s03-root .txt { position: absolute; line-height: 1.15; }
+    #s03-root .txt.head { font-family: "Caveat", "Patrick Hand", sans-serif; font-weight: 700; }
+    #s03-root .note { position: absolute; display: flex; align-items: center; justify-content: center; text-align: center; padding: 16px 26px; line-height: 1.15; box-shadow: 4px 6px 0 rgba(30,26,23,.12); }
+    #s03-root .pic { position: absolute; object-fit: contain; }
+    #s03-root .pic.framed { object-fit: cover; object-position: top; border: 6px solid #fff; box-shadow: 0 10px 30px rgba(30,26,23,.22); border-radius: 10px; }
+    #s03-root .chap { position: absolute; left: 110px; top: 46px; font-family: "Caveat", sans-serif; font-weight: 700; font-size: 64px; color: #7A1F1F; }
+    #s03-root .num { position: absolute; right: 110px; top: 54px; font-size: 40px; color: #6B6158; }
+  </style>
+  <div id="s03" data-composition-id="s03" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="s03-root" style="position:absolute;inset:0">
+      <div id="s03-chap" class="chap">The phone</div>
+      <div id="s03-num" class="num">3 / 12</div>
+      <svg id="s03-board" viewBox="0 0 1920 1080" width="1920" height="1080" data-layout-ignore><path id="s03-e0" class="ink" d="M162.5 170.8 L555.2 169 Q570 170 569 185.1 L570.3 975.8 Q570 990 556.2 990.8 L165.2 988.6 Q150 990 150.3 976.7 L150.2 183.1 Q150 170 170 169.1" stroke="#1E1A17" stroke-width="5"/><circle id="s03-e3" cx="700" cy="360" r="34" fill="#7A1F1F"/><circle id="s03-e4" cx="790" cy="360" r="34" fill="#E3A21A"/><circle id="s03-e5" cx="880" cy="360" r="34" fill="#0E5E63"/><path id="s03-e8" class="ink" d="M693.7 641.1 L996.7 639.8 Q1010 640 1011.2 654.2 L1009.8 725.4 Q1010 740 995.5 740 L694.6 741.4 Q680 740 679.6 725.1 L679.3 653.6 Q680 640 700 640.4" stroke="#0E5E63" stroke-width="5"/><path id="s03-e9" class="ink" d="M1063.1 640.8 L1364.9 640 Q1380 640 1379.2 653.3 L1380.2 726.3 Q1380 740 1364.6 740.1 L1065.4 740.1 Q1050 740 1050.9 725.3 L1050.1 653.4 Q1050 640 1070 640.2" stroke="#0E5E63" stroke-width="5"/><path id="s03-e10" class="ink" d="M1432.8 640.6 L1785.2 639.6 Q1800 640 1800.4 655 L1799.3 727.1 Q1800 740 1786.8 739.8 L1433.7 738.7 Q1420 740 1421.2 727.1 L1418.9 654 Q1420 640 1440 639.3" stroke="#2F6A2B" stroke-width="5"/><path id="s03-e11" class="ink" d="M694.9 831.1 L995.2 828.8 Q1010 830 1011.2 843.4 L1009.2 917.4 Q1010 930 996.6 930.1 L692.7 930.8 Q680 930 680.4 917.1 L681.3 843.8 Q680 830 700 829.3" stroke="#B87C06" stroke-width="5"/><path id="s03-e12" class="ink" d="M1020 880 Q1206.6 877.3 1400 880" stroke="#B87C06" stroke-width="5"/><path id="s03-e12-h" class="ink" d="M1380.2 870.4 L1400 880 L1380.2 889.6" stroke="#B87C06" stroke-width="5"/></svg>
+      <img id="s03-e1" class="pic " src="assets/img/home.png" alt="" style="left:180px;top:200px;width:360px;height:760px"/><div id="s03-e2" class="txt " style="left:680px;top:200px;width:1100px;font-size:54px;color:#7A1F1F">Next.js 16 · React 19 · TypeScript</div><div id="s03-e6" class="txt " style="left:950px;top:330px;width:820px;font-size:42px;color:#1E1A17">Tailwind CSS variables</div><div id="s03-e7" class="note" style="left:680px;top:450px;width:560px;height:120px;background:#C9F0E8;font-size:44px"><span>next-intl: /si · /ta · /en</span></div><div id="s03-e8-l" class="label" style="left:680px;top:640px;width:330px;height:100px;color:#0E5E63">localStorage</div><div id="s03-e9-l" class="label" style="left:1050px;top:640px;width:330px;height:100px;color:#0E5E63">IndexedDB</div><div id="s03-e10-l" class="label" style="left:1420px;top:640px;width:380px;height:100px;color:#2F6A2B">service worker</div><div id="s03-e11-l" class="label" style="left:680px;top:830px;width:330px;height:100px;color:#B87C06">outbox</div><div id="s03-e13" class="txt " style="left:1420px;top:850px;width:400px;font-size:44px;color:#1E1A17">server (online)</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s03-chap", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: "power2.out" }, 0.1);
+    tl.fromTo("#s03-num", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 0.2);
+    tl.fromTo("#s03-e0", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 0.30);
+    tl.fromTo("#s03-e1", { opacity: 0, scale: 0.92, rotation: -3 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "power2.out" }, 0.30);
+    tl.fromTo("#s03-e2", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 1.58);
+    tl.fromTo("#s03-e3", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 7.61);
+    tl.fromTo("#s03-e4", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 8.04);
+    tl.fromTo("#s03-e5", { scale: 0, transformOrigin: "50% 50%" }, { scale: 1, duration: 0.35, ease: "back.out(2)" }, 8.91);
+    tl.fromTo("#s03-e6", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 4.59);
+    tl.fromTo("#s03-e7", { opacity: 0, scale: 0.85, rotation: -7.5 }, { opacity: 1, scale: 1, rotation: -1.5, duration: 0.5, ease: "back.out(1.6)" }, 9.77);
+    tl.fromTo("#s03-e8", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 17.53);
+    tl.fromTo("#s03-e8-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 17.98);
+    tl.fromTo("#s03-e9", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 20.12);
+    tl.fromTo("#s03-e9-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 20.57);
+    tl.fromTo("#s03-e10", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 21.42);
+    tl.fromTo("#s03-e10-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 21.87);
+    tl.fromTo("#s03-e11", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.8, ease: "power1.inOut" }, 26.16);
+    tl.fromTo("#s03-e11-l", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 26.61);
+    tl.fromTo("#s03-e12", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.5, ease: "power1.inOut" }, 27.02);
+    tl.fromTo("#s03-e12-h", { strokeDashoffset: (k, el) => el.getTotalLength() }, { strokeDashoffset: 0, duration: 0.2 }, 27.47);
+    tl.fromTo("#s03-e13", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, 27.02);
+    tl.to("#s03-root", { opacity: 0, duration: 0.35 }, 30.26);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>
