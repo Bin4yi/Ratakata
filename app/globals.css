@@ -282,7 +282,7 @@ input, select, textarea {
 
 .anim-vine path.vine { stroke-dasharray: var(--len, 1200); animation: vine-draw 2.4s ease-out both; }
 .anim-vine .circuit { stroke-dasharray: var(--len, 400); animation: vine-draw 1.6s ease-out 1.8s both; }
-.anim-vine .node { animation: node-glow 2.4s ease-in-out 3s infinite both; }
+.anim-vine .node { animation: node-glow 2.4s ease-in-out 3s 3 both; }
 .anim-spin { animation: lotus-spin 2.4s linear infinite; transform-origin: center; }
 .anim-bloom { animation: petal-bloom 420ms cubic-bezier(.2,.8,.2,1.2) both; }
 .anim-rise { animation: rise 240ms ease-out both; }

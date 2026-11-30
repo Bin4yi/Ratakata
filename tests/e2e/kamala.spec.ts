@@ -63,7 +63,9 @@ test("Kamala's journey: demo story → market → approvals → sell → scam wa
   await expect(page.getByText(/of 4 steps done/).first()).toBeVisible();
 });
 
-test("works offline after the first load (service worker)", async ({ page, context }) => {
+test.describe("offline", () => {
+  test.use({ serviceWorkers: "allow" });
+  test("works offline after the first load (service worker)", async ({ page, context }) => {
   await page.goto("/en/settings");
   await page.getByRole("button", { name: "Load Kamala's demo story" }).click();
   await expect(page.getByText("Kamala's story is ready")).toBeVisible();
@@ -83,4 +85,5 @@ test("works offline after the first load (service worker)", async ({ page, conte
   await page.goto("/en");
   await expect(page.getByText("Ayubowan, Kamala!")).toBeVisible();
   await context.setOffline(false);
+});
 });

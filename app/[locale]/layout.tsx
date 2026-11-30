@@ -11,9 +11,11 @@ import { TopBar } from "@/components/shell/TopBar";
 import "../globals.css";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
-const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "swap", weight: ["600", "700"] });
-const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], variable: "--font-sinhala", display: "swap", weight: ["400", "600", "700"], preload: false });
-const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", display: "swap", weight: ["400", "600", "700"], preload: false });
+// Display/script fonts use display: optional — on slow networks the first paint keeps the system
+// font (Android ships Noto Sinhala/Tamil), so text never waits for a download (better LCP).
+const fraunces = Fraunces({ subsets: ["latin"], variable: "--font-fraunces", display: "optional", weight: ["700"] });
+const sinhala = Noto_Sans_Sinhala({ subsets: ["sinhala"], variable: "--font-sinhala", display: "optional", weight: ["400", "700"], preload: false });
+const tamil = Noto_Sans_Tamil({ subsets: ["tamil"], variable: "--font-tamil", display: "optional", weight: ["400", "700"], preload: false });
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
