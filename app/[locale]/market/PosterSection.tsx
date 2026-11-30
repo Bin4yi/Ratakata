@@ -2,7 +2,7 @@
 
 import { Clapperboard, Images, Lock } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import { putMedia } from "@/lib/client/media-store";
 import { addDraft, uid, useStore } from "@/lib/client/store";
@@ -22,7 +22,10 @@ export function PosterSection({ project }: { project: Project }) {
   const t = useTranslations("market");
   const tc = useTranslations("common");
   const user = useStore((s) => s.user);
-  const drafts = useStore((s) => s.drafts.filter((d) => d.projectId === project.id && (d.kind === "poster" || d.kind === "animated")));
+  // Select the stable array, then filter: a selector that returns a new array on every read
+  // makes useSyncExternalStore loop forever.
+  const allDrafts = useStore((s) => s.drafts);
+  const drafts = useMemo(() => allDrafts.filter((d) => d.projectId === project.id && (d.kind === "poster" || d.kind === "animated")), [allDrafts, project.id]);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState<null | (() => void)>(null);
   const [anim, setAnim] = useState<(typeof ANIM)[number]>("reveal");

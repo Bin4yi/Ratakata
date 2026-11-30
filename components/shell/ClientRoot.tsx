@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { flushOutbox } from "@/lib/client/api";
 import { useOnline } from "@/lib/client/hooks";
-import { useStore } from "@/lib/client/store";
+import { setState, useStore } from "@/lib/client/store";
 import { DebugDrawer } from "./DebugDrawer";
 
 /**
@@ -59,23 +59,30 @@ export function ClientRoot() {
     return () => clearTimeout(id);
   }, [outboxSize, settings.dataSaver]);
 
-  // A returning user who opens "/" (e.g. the installed app) lands in their own language.
+  // A returning user who opens the app home (e.g. the installed app, which starts at "/" and is
+  // sent to the default Sinhala) lands in their own language — once per session. Any later
+  // language change inside the app becomes the new preference.
   useEffect(() => {
-    if (userLocale && userLocale !== locale && path === "/") router.replace("/", { locale: userLocale });
+    if (!userLocale) return;
+    const first = !sessionStorage.getItem("rk-session");
+    sessionStorage.setItem("rk-session", "1");
+    if (userLocale === locale) return;
+    if (first && path === "/") router.replace("/", { locale: userLocale });
+    else setState((s) => (s.user ? { ...s, user: { ...s.user, locale: locale as typeof userLocale } } : s));
   }, [userLocale, locale, path, router]);
 
   return (
     <>
       {!online && (
-        <div role="status" className="pb-nav fixed inset-x-0 bottom-0 z-30 flex justify-center px-3">
-          <p className="card mb-2 flex items-center gap-2 px-4 py-2 text-sm">
+        <div role="status" className="pointer-events-none fixed inset-x-0 top-[calc(56px+env(safe-area-inset-top))] z-30 flex justify-center px-3">
+          <p className="card mt-2 flex items-center gap-2 px-4 py-2 text-sm">
             <WifiOff size={18} aria-hidden="true" /> {t("offline")}
           </p>
         </div>
       )}
       {online && justBack && (
-        <div role="status" className="pb-nav fixed inset-x-0 bottom-0 z-30 flex justify-center px-3">
-          <p className="card mb-2 px-4 py-2 text-sm">{t("backOnline")}</p>
+        <div role="status" className="pointer-events-none fixed inset-x-0 top-[calc(56px+env(safe-area-inset-top))] z-30 flex justify-center px-3">
+          <p className="card mt-2 px-4 py-2 text-sm">{t("backOnline")}</p>
         </div>
       )}
       {settings.debug && <DebugDrawer />}

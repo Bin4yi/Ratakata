@@ -23,7 +23,8 @@
     "assets:generate": "tsx scripts/generate-assets.ts",
     "animations:build": "tsx scripts/build-animations.ts",
     "contrast:check": "tsx scripts/check-contrast.ts",
-    "clean": "rimraf .next test-results playwright-report"
+    "clean": "rimraf .next test-results playwright-report",
+    "pretest:e2e": "next build"
   },
   "dependencies": {
     "@prisma/client": "^6.19.3",

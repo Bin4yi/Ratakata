@@ -25,7 +25,11 @@ export function Learn() {
   const [failed, setFailed] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => endRef.current?.scrollIntoView({ block: "nearest" }), [chat.length, busy]);
+  // Block body on purpose: newer browsers return a Promise from scrollIntoView(), and React would
+  // treat a returned value as the effect's cleanup function.
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ block: "nearest" });
+  }, [chat.length, busy]);
 
   const push = (m: ChatMsg) => setState((s) => ({ ...s, chats: { ...s.chats, [chatKey]: [...(s.chats[chatKey] ?? []), m] } }));
 

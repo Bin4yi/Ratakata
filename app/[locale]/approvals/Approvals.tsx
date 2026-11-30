@@ -21,7 +21,7 @@ export function Approvals() {
     <div className="space-y-4">
       <section className="mt-2 flex items-center gap-3">
         <Wali mood={justApproved ? "celebrate" : pending.length ? "base" : "sleep"} size="md" priority />
-        <div>
+        <div className="min-w-0">
           <h1 className="text-2xl font-bold text-primary">{t("title")}</h1>
           <p className="text-sm text-muted">{t("intro")}</p>
         </div>

@@ -30,7 +30,7 @@ function extractive(locale: LocaleCode, chunks: (Chunk & { score: number })[], m
 }
 
 export async function askCoach(input: { locale: LocaleCode; question: string; product?: string; history?: { role: "user" | "assistant"; content: string }[] }) {
-  const { chunks, method } = await retrieve(`${input.question}${input.product ? ` (${input.product})` : ""}`, 5);
+  const { chunks, method } = await retrieve(input.question, 5);
   const ids = new Set(chunks.map((c) => c.id));
   const schema = CoachOut.refine((o) => o.citations.every((c) => ids.has(c)), { message: "citations must be ids from CONTEXT" });
 

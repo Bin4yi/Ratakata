@@ -10,7 +10,7 @@ import { postJson } from "@/lib/client/api";
 import { compressImage } from "@/lib/client/image";
 import { isOffline, offlineVision } from "@/lib/client/offline-demo";
 import { startProject, toSnapshot } from "@/lib/client/projects";
-import { setState, useStore } from "@/lib/client/store";
+import { setState, useHydrated, useStore } from "@/lib/client/store";
 import type { DiscoverAnswers, IdeaSnapshot, Locale } from "@/lib/client/types";
 import type { Idea } from "@/lib/services/discover";
 import { Wali } from "@/components/mascot/Wali";
@@ -20,7 +20,13 @@ import { IdeaCard } from "./IdeaCard";
 
 const QUESTIONS = ["photos", "materials", "skills", "extra", "district", "time", "budget"] as const;
 
+/** Remount once local storage is loaded so saved answers and results show up. */
 export function Discover() {
+  const hydrated = useHydrated();
+  return <DiscoverFlow key={hydrated ? "ready" : "ssr"} />;
+}
+
+function DiscoverFlow() {
   const t = useTranslations("discover");
   const tc = useTranslations("common");
   const td = useTranslations("districts");
