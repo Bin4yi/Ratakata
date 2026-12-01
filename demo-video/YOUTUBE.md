@@ -1,6 +1,6 @@
 # YouTube upload
 
-**Video:** `out/ratakata-demo.mp4` (1:49, 1920×1080)
+**Video:** `out/ratakata-demo.mp4` (2:39, 1920×1080)
 **Thumbnail:** render with `npx remotion still src/index.ts Thumbnail out/youtube-thumbnail.png` (1280×720).
 **Published:** https://youtu.be/UiGjLHCsY24
 
@@ -29,16 +29,25 @@ WHAT RATAKATA DOES FOR YOU
 Point your camera at what you already have. Ratakata spots your materials and suggests three products buyers abroad are paying for, backed by five years of real UN Comtrade trade data: demand growth, top buying countries and a fair price range.
 
 📚 LEARN to export, in your language
-Ask anything about exporting. The coach answers only from official Sri Lankan sources, like Sri Lanka Customs and the Export Development Board, and shows you exactly where each answer comes from. No guesswork.
+Ask anything about exporting. The coach answers only from official Sri Lankan sources, like Sri Lanka Customs and the Export Development Board, and shows you exactly where each answer comes from. No guesswork. A simple checklist takes you from quality and packaging to registration, shipping and payment.
 
 📣 MARKET like a pro
-Know who buys and when to sell. Get a polished English product listing with your own language beside it, plus posters and short videos made from your own product photo.
+Know who buys and when to sell. Get a polished English product listing with your own language beside it, plus posters and short videos made from your own product photo. Every maker gets a public page with a QR code, so buyers can meet you and read your story.
 
 🛡️ SELL safely and fairly
-Get a fair dollar price that counts your time, materials and fees, using today's exchange rate. Paste any buyer message and Ratakata flags scams, like fake overpayments by cheque, then drafts a safe reply for you.
+Get a fair dollar price that counts your time, materials and fees, using today's exchange rate. Paste any buyer message and Ratakata flags scams, like fake overpayments by cheque, then drafts a safe reply for you. Genuine buyer messages are translated into your language, with a friendly reply ready to approve.
 
 ✅ YOU stay in control
 The AI prepares. You approve. Nothing is sent or published without your tap.
+
+🐓 MEET WALI
+A friendly Sri Lankan junglefowl guides you through every step and cheers every win.
+
+🤝 BUILT FOR CO-OPS
+Co-op officers get a dashboard to add makers, follow everyone's progress and step in where help is needed.
+
+📶 NO SIGNAL? NO PROBLEM
+Ratakata keeps working offline and syncs your work when you're back online.
 
 ━━━━━━━━━━━━━━━━━━━━
 WHY IT WORKS
@@ -56,15 +65,15 @@ BUILT ON
 Google Gemini API · Google Cloud Run · UN Comtrade · Next.js
 
 ⏱️ CHAPTERS
-0:00 Sri Lanka, island of makers
-0:09 The problem
-0:16 Meet Kamala
-0:27 Step 1: Find the right product
-0:43 Step 2: Learn to export
-0:53 Step 3: Market it & approve
-1:08 Step 4: Sell safely
-1:19 Why AI?
-1:30 How it's built, and for every maker
+0:00 Sri Lanka's makers, and the problem
+0:16 Meet Kamala, and Wali her guide
+0:35 Step 1: Find the right product
+0:51 Step 2: Learn to export + checklist
+1:10 Step 3: Market it + her own QR page
+1:28 You approve, then sell safely
+1:45 Real buyers, co-op officers, offline
+2:08 Why AI?
+2:19 Powered by Google Gemini, for every maker
 
 Ratakata. From your village, to the world. 🇱🇰
 

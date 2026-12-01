@@ -38,6 +38,9 @@ export const Thumbnail: React.FC = () => {
       <div style={{ position: "absolute", left: 50, top: 44, display: "flex", alignItems: "center", gap: 12 }}>
         <Img src={staticFile("brand/logo-mark.png")} style={{ width: 70, height: 70 }} />
         <div style={{ fontFamily: BRAND.font, fontWeight: 700, fontSize: 52, color: BRAND.maroon }}>Ratakata</div>
+        <div style={{ marginLeft: 10, padding: "8px 16px", borderRadius: 999, background: "#FFFDF8", border: "2px solid rgba(30,26,23,0.12)", boxShadow: "0 4px 12px rgba(60,30,10,0.12)", fontFamily: BRAND.body, fontWeight: 800, fontSize: 21, color: BRAND.ink, whiteSpace: "nowrap" }}>
+          <span style={{ color: "#4285F4" }}>✦</span> Powered by Google Gemini
+        </div>
       </div>
       <div style={{ position: "absolute", left: 50, top: 150, whiteSpace: "nowrap" }}>
         <div style={{ fontFamily: BRAND.font, fontWeight: 700, fontSize: 76, lineHeight: 1.02, color: BRAND.ink }}>Sell your craft</div>
@@ -64,13 +67,15 @@ export const Thumbnail: React.FC = () => {
         <span>·</span>
         <span style={{ fontFamily: BRAND.body }}>English</span>
       </div>
-      <div style={{ position: "absolute", left: 54, top: 620, fontFamily: BRAND.body, fontWeight: 700, fontSize: 24, color: "rgba(30,26,23,0.55)" }}>Works on low-end phones · even offline</div>
+      <div style={{ position: "absolute", left: 54, top: 620, fontFamily: BRAND.body, fontWeight: 700, fontSize: 24, color: "rgba(30,26,23,0.55)" }}>QR maker page · co-op dashboard · works offline</div>
 
       {/* Right: the product */}
       <Phone screen="screens/learn-answer.png" x={690} y={150} w={220} r={-9} z={1} />
       <Phone screen="screens/sell-scam.png" x={1040} y={150} w={220} r={9} z={1} />
       <Phone screen="screens/discover.png" x={850} y={70} w={262} r={0} z={2} />
 
+      {/* Wali, the app's guide, peeking over the phones */}
+      <Img src={staticFile("wali/wave.png")} style={{ position: "absolute", left: 1105, top: 4, width: 175, height: 175, objectFit: "contain", zIndex: 5, transform: "rotate(8deg)", filter: "drop-shadow(0 10px 14px rgba(0,0,0,0.35))" }} />
       <Callout x={985} y={300} bg={GREEN} r={-3}>▲ +49.5% demand</Callout>
       <Callout x={668} y={570} bg={TEAL} r={-4}>✓ Official sources</Callout>
       <Callout x={1010} y={610} bg={RED} r={4}>⚠ Scam flagged</Callout>
