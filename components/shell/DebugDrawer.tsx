@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import { useStore } from "@/lib/client/store";
 
-/** "Answered by Meta / OpenAI / Demo" — hidden by default, toggled in Settings for judges. */
+/** "Answered by Gemini / Meta / OpenAI / Demo" — hidden by default, toggled in Settings for judges. */
 export function DebugDrawer() {
   const t = useTranslations("debug");
   const log = useStore((s) => s.aiLog);

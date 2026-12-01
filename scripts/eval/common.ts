@@ -128,6 +128,17 @@ export async function judgeJson<T>(system: string, user: string): Promise<{ data
       /* fall through to Meta */
     }
   }
+  // Gemini judge: the fallback model, so the judge is not the exact model that answered.
+  if (process.env.GEMINI_API_KEY) {
+    try {
+      const { geminiGenerate } = await import("../../lib/ai/gemini");
+      const judge = process.env.GEMINI_FALLBACK_MODEL && process.env.GEMINI_FALLBACK_MODEL !== "none" ? process.env.GEMINI_FALLBACK_MODEL : "gemini-3.5-flash";
+      const r = await geminiGenerate("gemini-backup", judge, { system, messages: [{ role: "user", content: user }], json: true, maxTokens: 3000 });
+      return { data: JSON.parse(r.text.slice(r.text.indexOf("{"), r.text.lastIndexOf("}") + 1)) as T, judge };
+    } catch {
+      /* fall through to Meta */
+    }
+  }
   const metaModel = process.env.META_FALLBACK_MODEL && process.env.META_FALLBACK_MODEL !== "none" ? process.env.META_FALLBACK_MODEL : "muse-spark-1.2";
   const base = (process.env.META_API_BASE_URL || process.env.META_BASE_URL || "https://api.meta.ai/v1").replace(/\/$/, "");
   const res = await fetch(`${base}/chat/completions`, {

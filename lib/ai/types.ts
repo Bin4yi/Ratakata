@@ -7,7 +7,7 @@ export interface Usage {
   inputTokens?: number;
   outputTokens?: number;
 }
-export type ProviderName = "meta" | "meta-backup" | "openai" | "demo" | "gemini";
+export type ProviderName = "gemini" | "gemini-backup" | "meta" | "meta-backup" | "openai" | "demo";
 
 export interface ChatInput {
   system: string;

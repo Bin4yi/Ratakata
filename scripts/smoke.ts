@@ -4,6 +4,7 @@
  * through the router (Discover, Coach, Listing, Buyer reply, Scam check) and prints latency.
  */
 import "dotenv/config";
+import { geminiBackupProvider, geminiProvider } from "../lib/ai/gemini";
 import { metaProvider } from "../lib/ai/meta";
 import { openaiProvider } from "../lib/ai/openai";
 import { extractJson } from "../lib/ai/router";
@@ -46,6 +47,8 @@ async function full() {
 }
 
 (async () => {
+  await provider(geminiProvider);
+  await provider(geminiBackupProvider);
   await provider(metaProvider);
   await provider(openaiProvider);
   if (process.argv.includes("--full")) await full();

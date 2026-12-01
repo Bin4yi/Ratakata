@@ -111,3 +111,10 @@ The header wordmark is replaced by a logo generated with the Meta image model (m
 
 ## Demo video (2026-12-01)
 Remotion project in demo-video/, cut to about 1:50 to keep judges engaged. Real app screens are captured from the live container. Gemini voice, music and Veo clips are the hand-over assets. Motion techniques are adapted from video-shotcraft (Apache-2.0), and SFX are limited to the Mixkit files with a recorded licence. Media assets (clips, voice, music, images, screens, fonts, SFX) are kept out of git; demo-video/README.md lists how to get or rebuild each one. Published at https://youtu.be/UiGjLHCsY24.
+
+## Gemini as the primary AI (2026-12-01)
+The app now runs on the Google Gemini API first: `lib/ai/gemini.ts` calls `models/{model}:generateContent` natively. It sends the system prompt as `systemInstruction`, images inline, JSON mode via `responseMimeType`, and the key in the `x-goog-api-key` header, so it never appears in a URL or a log.
+- **Order:** `gemini` (gemini-3.8-flash), then `gemini-backup` (gemini-3.5-flash), then Meta, then OpenAI, then demo fixtures. Model ids are env-configurable; the defaults come from Google's model docs as of 2026-12-01.
+- **RAG:** `npm run knowledge:build` embeds passages with `gemini-embedding-001` (768 dims, document/query task types). The index records the model, and queries are only embedded with that same model.
+- **Evaluation:** the scam and coach numbers in docs/EVALUATION.md were measured with the Meta model. Re-run them once a Gemini key is set; the Gemini judge uses the backup model.
+- **Tests:** unit tests mock every Gemini call. No live call was made in this change because no Gemini key was available.

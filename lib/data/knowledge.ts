@@ -1,12 +1,12 @@
 import { readdirSync, readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import matter from "gray-matter";
-import { cosine, embed } from "../ai/embeddings";
+import { canEmbedFor, cosine, embed } from "../ai/embeddings";
 
 /**
  * Export coach knowledge base: markdown files in lib/data/knowledge, chunked by "## " section.
  * scripts/build-knowledge.ts embeds the chunks into data/knowledge-index.json.
- * Retrieval: top-k cosine similarity with OpenAI embeddings; keyword overlap when offline or
+ * Retrieval: top-k cosine similarity with Gemini (or OpenAI) embeddings; keyword overlap when offline or
  * in Demo Mode.
  */
 export interface Chunk {
@@ -132,10 +132,10 @@ export function keywordSearch(query: string, k = 4): (Chunk & { score: number })
 
 export async function retrieve(query: string, k = 4, opts: { allowEmbeddings?: boolean } = {}): Promise<{ chunks: (Chunk & { score: number })[]; method: "embeddings" | "keywords" }> {
   const idx = loadIndex();
-  const canEmbed = opts.allowEmbeddings !== false && idx.model && idx.chunks[0]?.vectors && process.env.OPENAI_API_KEY && process.env.DEMO_MODE !== "true";
+  const canEmbed = opts.allowEmbeddings !== false && idx.model && idx.chunks[0]?.vectors && canEmbedFor(idx.model) && process.env.DEMO_MODE !== "true";
   if (canEmbed) {
     try {
-      const [qv] = await embed([query]);
+      const [qv] = await embed([query], "RETRIEVAL_QUERY", idx.model);
       const scored = idx.chunks
         .map((c) => ({ ...c, score: Math.max(...c.vectors!.map((v) => cosine(qv, v))), vectors: undefined }))
         .sort((a, b) => b.score - a.score)

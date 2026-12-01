@@ -1,5 +1,6 @@
 /**
- * Chunks the export coach knowledge base and embeds every chunk with the OpenAI embeddings model.
+ * Chunks the export coach knowledge base and embeds every chunk with Gemini embeddings
+ * (gemini-embedding-001; OpenAI embeddings if only that key is set).
  * Writes data/knowledge-index.json (vectors stored as plain JSON — portable, no vector DB needed).
  *
  * Multilingual retrieval: English embeddings match Sinhala/Tamil questions poorly (tested: cosine
@@ -8,7 +9,7 @@
  * any language is matched against same-language text. The English text stays the source of truth;
  * the coach always cites the original official page.
  *
- * Without OPENAI_API_KEY it writes the chunks without vectors; the coach then uses keyword search.
+ * Without an embeddings key it writes the chunks without vectors; the coach then uses keyword search.
  * Usage: npm run knowledge:build
  */
 import "dotenv/config";
@@ -17,14 +18,21 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { chunkKnowledge, INDEX_FILE } from "../lib/data/knowledge";
 import { embed, EMBED_MODEL } from "../lib/ai/embeddings";
+import { geminiProvider } from "../lib/ai/gemini";
 
 const TR_FILE = join(process.cwd(), "data", "knowledge-translations.json");
 const TR_MODEL = process.env.KNOWLEDGE_TRANSLATE_MODEL || "gpt-5-mini";
 
 type Tr = Record<string, { si: string; ta: string }>;
 
-/** Translate with the Meta API (primary); OpenAI only if Meta is not configured. */
+const TR_SYSTEM = "Translate the text into simple Sinhala (si) and simple Tamil (ta) for rural readers. Keep numbers, names, phone numbers, URLs and terms like CusDec, HS code, EDB, ASYCUDA unchanged. Return JSON {\"si\": string, \"ta\": string}.";
+
+/** Translate with Gemini (primary); the Meta API or OpenAI only if Gemini is not configured. */
 async function translate(text: string): Promise<{ si: string; ta: string }> {
+  if (geminiProvider.available()) {
+    const r = await geminiProvider.chat({ system: TR_SYSTEM, messages: [{ role: "user", content: text }], json: true, maxTokens: 6000 });
+    return JSON.parse(r.text.slice(r.text.indexOf("{"), r.text.lastIndexOf("}") + 1));
+  }
   const meta = Boolean(process.env.META_API_KEY);
   const url = meta ? `${(process.env.META_API_BASE_URL || process.env.META_BASE_URL || "https://api.meta.ai/v1").replace(/\/$/, "")}/chat/completions` : "https://api.openai.com/v1/chat/completions";
   const res = await fetch(url, {
@@ -36,7 +44,7 @@ async function translate(text: string): Promise<{ si: string; ta: string }> {
       max_completion_tokens: 6000,
       response_format: { type: "json_object" },
       messages: [
-        { role: "system", content: "Translate the text into simple Sinhala (si) and simple Tamil (ta) for rural readers. Keep numbers, names, phone numbers, URLs and terms like CusDec, HS code, EDB, ASYCUDA unchanged. Return JSON {\"si\": string, \"ta\": string}." },
+        { role: "system", content: TR_SYSTEM },
         { role: "user", content: text },
       ],
     }),
@@ -49,7 +57,7 @@ async function translate(text: string): Promise<{ si: string; ta: string }> {
 
 async function main() {
   const chunks = chunkKnowledge();
-  if (!process.env.META_API_KEY && !process.env.OPENAI_API_KEY) {
+  if (!process.env.GEMINI_API_KEY && !process.env.META_API_KEY && !process.env.OPENAI_API_KEY) {
     console.warn("No API keys: writing chunks without translations or vectors (keyword search only).");
     writeFileSync(INDEX_FILE, JSON.stringify({ model: null, builtAt: new Date().toISOString(), chunks }));
     return;
@@ -71,9 +79,9 @@ async function main() {
   });
   let vectors: number[][];
   try {
-    vectors = await embed(all);
+    vectors = await embed(all, "RETRIEVAL_DOCUMENT");
   } catch (e) {
-    // The Meta API has no embeddings endpoint; without OpenAI the coach uses keyword search over
+    // No embeddings key (the Meta API has no embeddings endpoint): the coach uses keyword search over
     // the en/si/ta text, which still finds the right passages for the knowledge base size we have.
     console.warn(`Embeddings unavailable (${(e as Error).message}); writing a keyword-search index with si/ta text.`);
     writeFileSync(INDEX_FILE, JSON.stringify({ model: null, builtAt: new Date().toISOString(), chunks }));

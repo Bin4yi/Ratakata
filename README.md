@@ -56,7 +56,7 @@ Works on low-end Android phones: mobile first (360 px), installable PWA, offline
 git clone <your-repo-url> ratakata
 cd ratakata
 npm install
-Copy-Item .env.example .env      # add META_API_KEY and OPENAI_API_KEY (optional: works without them in Demo Mode)
+Copy-Item .env.example .env      # add GEMINI_API_KEY (optional: works without it in Demo Mode)
 npm run setup                    # creates the SQLite database
 npm run db:seed                  # demo officer Nimal / PIN 1234 and 3 demo makers
 npm run dev                      # http://localhost:3000
@@ -73,9 +73,9 @@ Full guide with a step-by-step checklist: **[docs/TESTING.md](docs/TESTING.md)**
 | I want to… | Do this |
 |---|---|
 | See the app with **no keys, no cost** | `.env`: `DEMO_MODE=true` → `npm run dev` → http://localhost:3000 → Settings → *Load Kamala's demo story* |
-| Test the **real AI (live)** | `.env`: `META_API_KEY=…`, `DEMO_MODE=false` → `npm run dev` → check http://localhost:3000/api/health says `demoMode: false` → Settings → turn on *Show AI details* to see **which model answered** |
-| Check every AI task from the terminal | `npm run smoke -- --full` (each line should say `✓ … meta`) |
-| Prove the fallback | `$env:AI_FORCE_FAIL="meta"; npm run dev` → answers now come from **meta-backup** |
+| Test the **real AI (live)** | `.env`: `GEMINI_API_KEY=…`, `DEMO_MODE=false` → `npm run dev` → check http://localhost:3000/api/health says `demoMode: false` → Settings → turn on *Show AI details* to see **which model answered** |
+| Check every AI task from the terminal | `npm run smoke -- --full` (each line should say `✓ … gemini`) |
+| Prove the fallback | `$env:AI_FORCE_FAIL="gemini"; npm run dev` → answers now come from **gemini-backup** |
 | Test on **my phone** | Same Wi-Fi: `npm run dev -- -H 0.0.0.0`, open `http://<your PC's IPv4>:3000` on the phone (`ipconfig` shows the IP). For install/offline use USB + `chrome://inspect` port forwarding — see the guide. |
 | Run the **automated tests** (free) | `npm test` (unit) · `npm run test:e2e` (Playwright on 6 phone/tablet/desktop sizes) |
 | Watch the e2e tests as a **video** | See *Automated tests* in [docs/TESTING.md](docs/TESTING.md) → `docs/e2e-video/ratakata-e2e-tests.mp4` |
@@ -86,15 +86,19 @@ Sample buyer messages for the scam check, the demo officer login (**Nimal / 1234
 
 | Variable | Purpose |
 |---|---|
-| `META_API_KEY`, `META_API_BASE_URL`, `META_MODEL` | Meta Model API (primary AI). Default model `muse-spark-1.3`. |
+| `GEMINI_API_KEY`, `GEMINI_MODEL` | **Google Gemini API (primary AI)**: vision, coach, listings, scam check. Default model `gemini-3.8-flash`. Get a key at https://aistudio.google.com/apikey |
+| `GEMINI_FALLBACK_MODEL` | Second Gemini model tried when the primary fails (`gemini-3.5-flash`; `none` disables it). |
+| `GEMINI_EMBED_MODEL` | Embeddings for the export coach RAG (`gemini-embedding-001`). |
+| `GEMINI_THINKING_LEVEL` | Optional Gemini thinking level (e.g. `low`); empty = model default. |
+| `META_API_KEY`, `META_API_BASE_URL`, `META_MODEL` | Meta Model API (fallback). Default model `muse-spark-1.3`. |
 | `META_REASONING_EFFORT` | Default reasoning effort for Meta (`low`); tasks override it. |
 | `OPENAI_API_KEY`, `OPENAI_TEXT_MODEL` | Fallback AI (`gpt-5-nano`), embeddings, image generation, tutorial voice. |
 | `OPENAI_EMBED_MODEL` | Coach embeddings (`text-embedding-3-small`). |
 | `OPENAI_IMAGE_MODEL`, `ASSET_BUDGET_USD` | Asset generation model and the hard budget ($1.50). |
-| `AI_PROVIDER_ORDER` | `meta,meta-backup,openai` by default. Demo fixtures are always the last fallback. |
-| `META_FALLBACK_MODEL` | Second Meta model tried when the primary fails (`muse-spark-1.2`; `none` disables it). |
+| `AI_PROVIDER_ORDER` | `gemini,gemini-backup,meta,meta-backup,openai` by default; providers without a key are skipped. Demo fixtures are always the last fallback. |
+| `META_FALLBACK_MODEL` | Second Meta model tried when Meta fails (`muse-spark-1.2`; `none` disables it). |
 | `AI_TIMEOUT_MS` | Per-call timeout (30000). |
-| `AI_FORCE_FAIL` | e.g. `meta` — makes a provider fail on purpose to show the fallback. |
+| `AI_FORCE_FAIL` | e.g. `gemini` — makes a provider fail on purpose to show the fallback. |
 | `DEMO_MODE` | `true` = fixtures only, no paid calls. Also automatic when no keys are set. |
 | `COMTRADE_API_KEY` | Optional; the public preview API works without it. |
 | `LKR_PER_USD`, `LKR_PER_USD_DATE` | Fallback exchange rate. The app fetches **today's LKR/USD rate automatically once a day** (`/api/rate`, ExchangeRate-API open endpoint, no key); this value is used only if that fails. |
@@ -143,15 +147,15 @@ This answers *"What happens if you remove the AI?"*
 A small **retrieval-augmented generation** system written for this project — **no framework and no vector database**. Full explanation and team guide: **[docs/RAG.md](docs/RAG.md)**.
 
 - **Knowledge:** 14 Markdown files in `lib/data/knowledge/`, each written from one official page (Sri Lanka Customs, EDB, Central Bank, Sri Lanka Post, Ministry of Industry) with its `source_url`. Each `## heading` is one passage.
-- **Index:** one JSON file, `data/knowledge-index.json`, with every passage in English plus Sinhala and Tamil translations (made once with the Meta API, cached in `data/knowledge-translations.json`).
-- **Retrieval:** OpenAI embeddings + cosine similarity when available; otherwise (now, as the Meta API has no embeddings) **keyword search** over all three languages with synonyms, heading weight and topic hints. Top 5 passages.
-- **Generation:** Meta `muse-spark-1.3` must answer **only** from those passages, cite their ids (checked with zod), or say "I don't know, please ask the EDB".
+- **Index:** one JSON file, `data/knowledge-index.json`, with every passage in English plus Sinhala and Tamil translations (made once with Gemini, or the Meta API when no Gemini key is set; cached in `data/knowledge-translations.json`).
+- **Retrieval:** **Gemini embeddings** (`gemini-embedding-001`, 768 dims, query and document task types) + cosine similarity when the index was built with a Gemini key; otherwise **keyword search** over all three languages with synonyms, heading weight and topic hints. Top 5 passages.
+- **Generation:** Gemini (`gemini-3.8-flash`) must answer **only** from those passages, cite their ids (checked with zod), or say "I don't know, please ask the EDB".
 
 **Reproduce / update it:**
 
 ```powershell
 # 1. add or edit lib/data/knowledge/<name>.md   (front-matter: source_url, topic, verified_by_team, placeholder)
-npm run knowledge:build                 # 2. chunk + translate new passages (Meta) + embeddings if OpenAI works
+npm run knowledge:build                 # 2. chunk + translate new passages + Gemini embeddings (needs GEMINI_API_KEY)
 npx tsx scripts/make-offline-coach.ts   # 3. refresh the offline answer pack
 npx tsx scripts/try-coach.ts            # 4. ask 7 sample questions live (si/ta/en) and see the cited sources
 npx tsx scripts/eval/run-all.ts --only=coach   # 5. 32-question evaluation → docs/EVALUATION.md
@@ -163,8 +167,8 @@ Then commit the `.md` files, `data/knowledge-index.json`, `data/knowledge-transl
 
 See [docs/EVALUATION.md](docs/EVALUATION.md).
 
-- **Scam check** (80 synthetic test messages): rules F1 0.557 (recall 0.425) → AI F1 0.941 → shipped combined **F1 0.930, recall 1.00**.
-- **Export coach** (32 questions, keyword retrieval, Meta judge): correct source cited 100%, "I don't know" on off-topic questions 100%, judged complete-and-correct 84.6% (the misses were correct but shorter than the expected answer).
+- **Scam check** (80 synthetic test messages; measured with the Meta model, re-run with Gemini as above): rules F1 0.557 (recall 0.425) → AI F1 0.941 → shipped combined **F1 0.930, recall 1.00**.
+- **Export coach** (32 questions, keyword retrieval; measured with the Meta model before the move to Gemini, re-run with `npx tsx scripts/eval/run-all.ts` once a Gemini key is set): correct source cited 100%, "I don't know" on off-topic questions 100%, judged complete-and-correct 84.6% (the misses were correct but shorter than the expected answer).
 - **Discover** and **listing quality**: blind rating sheets ready for human experts.
 - **System**: p50 latency coach 3.9 s, scam check 2.4 s, listing 7.9 s, discover 14.8 s; fallback rate 0% during the evaluation.
 
@@ -183,4 +187,4 @@ Google Cloud Run (`asia-south1`) with Secret Manager: see [docs/DEPLOY.md](docs/
 
 ## Built with
 
-Meta Model API · OpenAI (fallback, embeddings, Images API, TTS) · UN Comtrade · Google Cloud Run, Cloud Build, Artifact Registry, Secret Manager · Next.js 16 · React 19 · next-intl · Tailwind CSS · Prisma · zod · sharp · Playwright · Vitest
+**Google Gemini API** (vision, coach, listings, scam check, embeddings) · Google Cloud Run, Cloud Build, Artifact Registry, Secret Manager · Google Fonts (Noto Sans Sinhala / Tamil) · UN Comtrade · Meta Model API and OpenAI (fallbacks) · Next.js 16 · React 19 · next-intl · Tailwind CSS · Prisma · zod · sharp · Playwright · Vitest

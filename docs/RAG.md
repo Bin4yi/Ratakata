@@ -5,11 +5,11 @@ The **Learn** step's coach is a small **retrieval-augmented generation (RAG)** s
 | Part | What we use | Where |
 |---|---|---|
 | Knowledge base | 14 Markdown files written from official Sri Lankan pages, each with its source URL | `lib/data/knowledge/*.md` |
-| Translations | Each passage translated once into Sinhala and Tamil (Meta API; OpenAI was used for the first 30) and cached | `data/knowledge-translations.json` |
+| Translations | Each passage translated once into Sinhala and Tamil (Gemini when `GEMINI_API_KEY` is set; the existing cache was made with the Meta API and OpenAI) and cached | `data/knowledge-translations.json` |
 | "Vector store" | A JSON file with all passages, their si/ta text and (when available) embeddings | `data/knowledge-index.json` |
-| Embeddings | OpenAI `text-embedding-3-small` — **optional**; the Meta API has no embeddings endpoint | `lib/ai/embeddings.ts` |
+| Embeddings | **Gemini `gemini-embedding-001`** (768 dims; `RETRIEVAL_DOCUMENT` for passages, `RETRIEVAL_QUERY` for questions). OpenAI `text-embedding-3-small` if only that key is set. Without either, keyword search | `lib/ai/embeddings.ts` |
 | Retrieval | Cosine similarity over embeddings, **or** keyword search when there are no embeddings | `lib/data/knowledge.ts` |
-| Generation | Meta `muse-spark-1.3` (backup `muse-spark-1.2`, then OpenAI, then demo) through the AI router | `lib/services/coach.ts`, `lib/ai/prompts/coach.ts` |
+| Generation | Gemini `gemini-3.8-flash` (backup `gemini-3.5-flash`, then Meta, then OpenAI, then demo) through the AI router | `lib/services/coach.ts`, `lib/ai/prompts/coach.ts` |
 | Answer checks | zod schema; every citation must be one of the retrieved passage ids | `lib/ai/schemas.ts`, `lib/services/coach.ts` |
 
 **Why no database?** With about 50 passages, the whole index is around 1 MB. Loading a JSON file is instant, works offline, ships inside the Docker image, and needs nothing installed. A vector database (pgvector, Chroma, Pinecone…) becomes worth it at thousands of passages — see "Scaling up" below. The app's SQLite/PostgreSQL database (Prisma) stores users, products and approvals, **not** the knowledge base.
@@ -26,7 +26,7 @@ flowchart LR
   C --> T["Top 5 passages"]
   K --> T
   T --> P["Prompt: answer ONLY from these passages,<br/>cite their ids, or say 'I don't know, ask the EDB'"]
-  P --> M["Meta muse-spark-1.3 → JSON"]
+  P --> M["Gemini gemini-3.8-flash → JSON"]
   M --> V["zod check: citations ⊆ retrieved ids"]
   V --> U["Answer + source chips in the app"]
 ```
@@ -47,7 +47,7 @@ flowchart LR
 
 ## Reproduce / rebuild the RAG (step by step)
 
-Prerequisites: the project is installed (`npm install`) and `.env` has `META_API_KEY`. `OPENAI_API_KEY` with credits is optional (adds embeddings).
+Prerequisites: the project is installed (`npm install`) and `.env` has `GEMINI_API_KEY` (translations, embeddings and answers). Without it the build falls back to the Meta API for translations and keyword search.
 
 ### 1. Add or edit knowledge
 
@@ -87,7 +87,7 @@ npm run knowledge:build
 
 What it does (`scripts/build-knowledge.ts`):
 1. Splits every Markdown file into passages at each `## heading` (ids like `edb-payment-methods#1`).
-2. Translates **new or changed** passages into Sinhala and Tamil with the Meta API (cached by a hash of the text in `data/knowledge-translations.json`, so unchanged passages are never re-translated or re-paid).
+2. Translates **new or changed** passages into Sinhala and Tamil with Gemini (cached by a hash of the text in `data/knowledge-translations.json`, so unchanged passages are never re-translated or re-paid).
 3. Tries OpenAI embeddings for the en/si/ta text of every passage. If that fails (no key or no credits) it writes a keyword-search index instead and says so.
 4. Writes `data/knowledge-index.json`.
 

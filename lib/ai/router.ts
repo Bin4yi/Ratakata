@@ -1,13 +1,13 @@
 import type { ZodType } from "zod";
 import { demoProvider } from "./demo";
-import { geminiProvider } from "./gemini";
+import { geminiBackupProvider, geminiProvider } from "./gemini";
 import { metaBackupProvider, metaProvider } from "./meta";
 import { openaiProvider } from "./openai";
 import { recordCall } from "./log";
 import { ProviderError, type AIProvider, type CallMeta, type ChatResult, type Msg, type ProviderName } from "./types";
 
 /**
- * The only entry point app code uses for AI. Order: meta → openai → demo (configurable with
+ * The only entry point app code uses for AI. Order: gemini → gemini-backup → meta → openai → demo (configurable with
  * AI_PROVIDER_ORDER). Per call: timeout, one retry on 429/5xx with backoff, one "fix your JSON"
  * retry when zod validation fails, then the next provider. Demo fixtures are always last, so
  * the app never crashes because a key is missing or a provider is down.
@@ -17,17 +17,21 @@ const PROVIDERS: Record<ProviderName, AIProvider> = {
   "meta-backup": metaBackupProvider,
   openai: openaiProvider,
   gemini: geminiProvider,
+  "gemini-backup": geminiBackupProvider,
   demo: demoProvider,
 };
 
 export function isDemoMode() {
   if (process.env.DEMO_MODE === "true") return true;
-  return !metaProvider.available() && !openaiProvider.available();
+  return !geminiProvider.available() && !metaProvider.available() && !openaiProvider.available();
 }
+
+/** Gemini first (Google AI), then the Meta and OpenAI fallbacks; providers without a key are skipped. */
+export const DEFAULT_ORDER = "gemini,gemini-backup,meta,meta-backup,openai";
 
 export function providerOrder(): AIProvider[] {
   if (isDemoMode()) return [demoProvider];
-  const names = (process.env.AI_PROVIDER_ORDER || "meta,meta-backup,openai")
+  const names = (process.env.AI_PROVIDER_ORDER || DEFAULT_ORDER)
     .split(",")
     .map((s) => s.trim())
     .filter((s): s is ProviderName => s in PROVIDERS && s !== "demo");
