@@ -6,6 +6,7 @@ import { Subtitles, useFonts } from "./common";
 import { WhipIn } from "./fx";
 import { IntroScene, KamalaScene, OutroScene, ProblemScene } from "./shots/Story";
 import { DiscoverScene } from "./shots/Discover";
+import { BuyerReplyScene, ChecklistScene, MakerPageScene, OfficerScene, OfflineScene, WaliScene } from "./shots/Extra";
 import { ApproveScene, HubScene, LanguagesScene, LearnScene, MarketScene, SellScene, WhyAIScene } from "./shots/Steps";
 
 export type MainProps = { bgm: boolean; subtitles: boolean };
@@ -25,9 +26,15 @@ const SCENE: Record<string, React.FC> = {
   d10: HubScene,
   d11: LanguagesScene,
   d12: OutroScene,
+  e01: WaliScene,
+  e02: ChecklistScene,
+  e03: MakerPageScene,
+  e04: BuyerReplyScene,
+  e05: OfficerScene,
+  e06: OfflineScene,
 };
 // Scenes that arrive with a whip pan (the others cut hard or flash in).
-const WHIP = new Set(["d02", "d05", "d07", "d09", "d10", "d11"]);
+const WHIP = new Set(["d02", "d05", "d07", "d09", "d10", "d11", "e01", "e02", "e04", "e05"]);
 
 // Music ducks under the narration and comes up in the gaps.
 const VOICE_WINDOWS = SCENES.filter((s) => s.voice).map((s) => [s.from + LEAD_FRAMES, s.from + LEAD_FRAMES + Math.round(s.voiceSec * FPS)]);
@@ -62,7 +69,7 @@ export const Main: React.FC<MainProps> = ({ bgm, subtitles }) => {
           </Sequence>
         );
       })}
-      {music && <Audio src={staticFile("music/bgm.mp3")} volume={musicVolume} />}
+      {music && <Audio src={staticFile("music/bgm.mp3")} volume={musicVolume} loop />}
     </AbsoluteFill>
   );
 };

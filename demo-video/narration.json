@@ -19,6 +19,11 @@
       "text": "Meet Kamala from Kalutara. Old saris, coconut husks, a sewing machine. And now, Ratakata: her AI export partner, in Sinhala, Tamil or English."
     },
     {
+      "id": "e01",
+      "title": "Meet Wali",
+      "text": "And she's never alone. Wali, a friendly Sri Lankan junglefowl, guides her through every step, and cheers every win."
+    },
+    {
       "id": "d04",
       "title": "1 · Find the right product",
       "text": "Step one: find the right product. Kamala points her camera at what's around her. Gemini spots her materials, checks five years of real UN trade data, and suggests three products the world is buying, with growth, top buyers and a fair price."
@@ -29,9 +34,19 @@
       "text": "Step two: learn to export. She asks in Sinhala. The coach answers only from official Sri Lankan sources, like Customs and the Export Development Board, and cites every answer."
     },
     {
+      "id": "e02",
+      "title": "Export checklist",
+      "text": "A simple checklist walks her through quality, packaging, labels, registration, pricing, shipping and payment, one tick at a time."
+    },
+    {
       "id": "d06",
       "title": "3 · Market it",
       "text": "Step three: market it. Who buys, and when. An English listing with a translation beside it. And posters, made from her own photo."
+    },
+    {
+      "id": "e03",
+      "title": "Maker page + QR",
+      "text": "Every maker gets her own public page with a QR code. Buyers scan it, meet Kamala, and read her story, only words she approved."
     },
     {
       "id": "d07",
@@ -42,6 +57,21 @@
       "id": "d08",
       "title": "4 · Sell safely",
       "text": "Step four: sell safely. A fair dollar price that counts her hours and fees. And when a fake buyer offers to overpay by cheque, Ratakata flags the scam, and drafts a safe reply."
+    },
+    {
+      "id": "e04",
+      "title": "Real buyers",
+      "text": "And when a real buyer writes in English, Ratakata translates it into Sinhala and drafts a friendly reply for her to approve."
+    },
+    {
+      "id": "e05",
+      "title": "Co-op officers",
+      "text": "Co-op officers get a dashboard too. They add makers, follow every maker's progress, and step in where help is needed."
+    },
+    {
+      "id": "e06",
+      "title": "Works offline",
+      "text": "No signal in the village? Ratakata keeps working offline, and syncs her work when she's back online."
     },
     {
       "id": "d09",

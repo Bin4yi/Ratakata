@@ -13,7 +13,7 @@ type Scene = { id: string; title: string; text: string; minSeconds?: number };
 const VOICE = voiceInfo as Record<string, number>;
 
 export const SCENE_MIN: Record<string, number> = {
-  d01: 9.5, d02: 7, d03: 8, d04: 16.5, d05: 10, d06: 9, d07: 5.5, d08: 11, d09: 10, d10: 9.6, d11: 4.5, d12: 5,
+  d01: 9.5, d02: 7, d03: 8, d04: 16.5, d05: 10, d06: 9, d07: 5.5, d08: 11, d09: 10, d10: 9.6, d11: 4.5, d12: 5, e01: 8, e02: 8, e03: 9.5, e04: 8.5, e05: 8, e06: 7,
 };
 
 export interface TimedScene extends Scene {

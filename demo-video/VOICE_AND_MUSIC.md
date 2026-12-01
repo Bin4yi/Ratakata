@@ -4,7 +4,7 @@ Hand back three kinds of files. The video timing follows the voice recordings, s
 
 | What | Save as |
 |---|---|
-| Voice-over, one clip per line | `voice/incoming/d01.wav` … `d12.wav` (mp3, m4a, ogg and flac also work) |
+| Voice-over, one clip per line | `voice/incoming/d01.wav` … `d12.wav` and `e01.wav` … `e06.wav` (mp3, m4a, ogg and flac also work) |
 | Background music | `music/incoming/bgm.mp3` |
 | Video clips | `public/clips/c01.mp4` … `c08.mp4` |
 
@@ -32,6 +32,12 @@ Then run `npm run build` in `demo-video`.
 | d10 | Powered by Google Gemini, with real UN Comtrade data and Next.js, running on Google Cloud Run. Light enough for low-end phones, and it even works offline. |
 | d11 | Sinhala. Tamil. English. For every maker. |
 | d12 | Ratakata. From your village, to the world. |
+| e01 | Meet Wali (new) | And she's never alone. Wali, a friendly Sri Lankan junglefowl, guides her through every step, and cheers every win. |
+| e02 | Export checklist (new) | A simple checklist walks her through quality, packaging, labels, registration, pricing, shipping and payment, one tick at a time. |
+| e03 | Maker page + QR (new) | Every maker gets her own public page with a QR code. Buyers scan it, meet Kamala, and read her story, only words she approved. |
+| e04 | Real buyers (new) | And when a real buyer writes in English, Ratakata translates it into Sinhala and drafts a friendly reply for her to approve. |
+| e05 | Co-op officers (new) | Co-op officers get a dashboard too. They add makers, follow every maker's progress, and step in where help is needed. |
+| e06 | Works offline (new) | No signal in the village? Ratakata keeps working offline, and syncs her work when she's back online. |
 
 The d09 figures come from [docs/EVALUATION.md](../docs/EVALUATION.md):
 - Rule-only recall on the test split was 42.5%.
