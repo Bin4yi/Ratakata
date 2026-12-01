@@ -61,3 +61,7 @@ next-env.d.ts
 /docs/tutorial/video/renders/
 /data/eval/run.log
 /docs/tutorial/ratakata-tutorial-voice-s01-s12/
+
+# Logo scratch files (only the chosen source is kept)
+assets-src/logo/*
+!assets-src/logo/logo-source.png
