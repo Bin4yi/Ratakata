@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { flushOutbox } from "@/lib/client/api";
 import { useOnline } from "@/lib/client/hooks";
-import { setState, useStore } from "@/lib/client/store";
+import { setState, updateSettings, useStore } from "@/lib/client/store";
 import { DebugDrawer } from "./DebugDrawer";
 
 /**
@@ -58,6 +58,24 @@ export function ClientRoot() {
     const id = setTimeout(() => void flushOutbox(), 1500);
     return () => clearTimeout(id);
   }, [outboxSize, settings.dataSaver]);
+
+  // Daily exchange rate: refresh at most every 12 hours when online and "automatic" is on.
+  useEffect(() => {
+    if (!settings.rateAuto || !online) return;
+    const last = settings.rateCheckedAt ? Date.parse(settings.rateCheckedAt) : 0;
+    if (Date.now() - last < 12 * 60 * 60 * 1000) return;
+    let alive = true;
+    fetch("/api/rate")
+      .then((r) => (r.ok ? r.json() : Promise.reject()))
+      .then((r: { lkrPerUsd: number; date: string; source: string; auto: boolean }) => {
+        if (!alive || !r.auto) return;
+        updateSettings({ lkrPerUsd: r.lkrPerUsd, rateDate: r.date, rateSource: r.source, rateCheckedAt: new Date().toISOString() });
+      })
+      .catch(() => {});
+    return () => {
+      alive = false;
+    };
+  }, [settings.rateAuto, settings.rateCheckedAt, online]);
 
   // A returning user who opens the app home (e.g. the installed app, which starts at "/" and is
   // sent to the default Sinhala) lands in their own language — once per session. Any later

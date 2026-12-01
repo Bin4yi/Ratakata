@@ -23,7 +23,7 @@ const FIELDS: { key: keyof Inputs; label: string; step?: number }[] = [
 export function PriceCalculator({ project }: { project: Project | null }) {
   const t = useTranslations("sell");
   const tc = useTranslations("common");
-  const { lkrPerUsd, rateDate } = useStore((s) => s.settings);
+  const { lkrPerUsd, rateDate, rateAuto, rateSource } = useStore((s) => s.settings);
   const [v, setV] = useState<Inputs>(project?.price ?? DEFAULT_PRICE_INPUT);
   const [saved, setSaved] = useState(false);
   const r = calculatePrice({ ...v, lkrPerUsd });
@@ -75,7 +75,15 @@ export function PriceCalculator({ project }: { project: Project | null }) {
         ) : (
           <p className="text-clay-ink">{tc("error")}</p>
         )}
-        <p className="mt-2 text-xs text-muted">{t("rateNote", { rate: lkrPerUsd, date: rateDate })}</p>
+        <p className="mt-2 text-xs text-muted">
+          {t("rateNote", { rate: lkrPerUsd, date: rateDate })}
+          {rateAuto && rateSource && (
+            <>
+              {" · "}
+              <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">{rateSource}</a>
+            </>
+          )}
+        </p>
       </div>
 
       {project && (

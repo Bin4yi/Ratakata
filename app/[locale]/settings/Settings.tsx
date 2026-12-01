@@ -123,15 +123,23 @@ export function Settings() {
             <label htmlFor="rate" className="label text-sm">
               {t("rate")}
             </label>
-            <input id="rate" className="field" type="number" inputMode="decimal" min={1} value={s.lkrPerUsd} onChange={(e) => set({ lkrPerUsd: Number(e.target.value) || 0 })} />
+            <input id="rate" className="field" type="number" inputMode="decimal" min={1} step="0.01" value={s.lkrPerUsd} onChange={(e) => set({ lkrPerUsd: Number(e.target.value) || 0, rateAuto: false })} />
           </div>
           <div>
             <label htmlFor="rateDate" className="label text-sm">
               {t("rateDate")}
             </label>
-            <input id="rateDate" className="field" type="date" value={s.rateDate} onChange={(e) => set({ rateDate: e.target.value })} />
+            <input id="rateDate" className="field" type="date" value={s.rateDate} onChange={(e) => set({ rateDate: e.target.value, rateAuto: false })} />
           </div>
         </div>
+        <div className="mt-3">
+          <Toggle id="rateAuto" label={t("rateAuto")} hint={t("rateAutoHint")} checked={s.rateAuto} onChange={(v) => set({ rateAuto: v, rateCheckedAt: undefined })} />
+        </div>
+        {s.rateAuto && s.rateSource && (
+          <p className="mt-1 text-xs text-muted">
+            <a href="https://www.exchangerate-api.com" target="_blank" rel="noopener noreferrer">{s.rateSource}</a>
+          </p>
+        )}
       </Card>
 
       {s.debug && health && (

@@ -23,6 +23,10 @@ export interface Settings {
   debug: boolean;
   lkrPerUsd: number;
   rateDate: string;
+  /** Fetch the LKR/USD rate automatically once a day (default on). Manual edits turn it off. */
+  rateAuto: boolean;
+  rateSource?: string;
+  rateCheckedAt?: string;
 }
 
 export const CHECKLIST_STEPS = ["quality", "packaging", "labelling", "registration", "pricing", "shipping", "payment"] as const;

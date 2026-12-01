@@ -18,6 +18,7 @@ export const DEFAULT_SETTINGS: Settings = {
   debug: false,
   lkrPerUsd: Number(process.env.NEXT_PUBLIC_LKR_PER_USD || 300),
   rateDate: process.env.NEXT_PUBLIC_LKR_PER_USD_DATE || "2026-11-30",
+  rateAuto: true,
 };
 
 const initial: AppState = {

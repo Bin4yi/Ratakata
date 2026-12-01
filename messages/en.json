@@ -305,7 +305,9 @@
     "officer": "Co-op officer dashboard",
     "wali": "Wali gallery",
     "about": "About Ratakata",
-    "providers": "AI providers"
+    "providers": "AI providers",
+    "rateAuto": "Update the rate automatically every day",
+    "rateAutoHint": "Uses today's market rate when you are online. Typing your own rate turns this off."
   },
   "officer": {
     "title": "My makers",

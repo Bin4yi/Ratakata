@@ -91,7 +91,8 @@ Sample buyer messages for the scam check, the demo officer login (**Nimal / 1234
 | `AI_FORCE_FAIL` | e.g. `meta` — makes a provider fail on purpose to show the fallback. |
 | `DEMO_MODE` | `true` = fixtures only, no paid calls. Also automatic when no keys are set. |
 | `COMTRADE_API_KEY` | Optional; the public preview API works without it. |
-| `LKR_PER_USD`, `LKR_PER_USD_DATE` | Exchange rate for the price calculator (also editable in Settings). **Update it.** |
+| `LKR_PER_USD`, `LKR_PER_USD_DATE` | Fallback exchange rate. The app fetches **today's LKR/USD rate automatically once a day** (`/api/rate`, ExchangeRate-API open endpoint, no key); this value is used only if that fails. |
+| `RATE_AUTO` | `false` turns the daily rate fetch off on the server. |
 | `DATABASE_URL` | `file:./dev.db` (SQLite). For PostgreSQL see `docs/DEPLOY.md`. |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | `si` |
 | `PUBLIC_URL` | Public base URL used in maker-page QR codes. |
