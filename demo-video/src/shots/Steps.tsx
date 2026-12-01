@@ -47,7 +47,7 @@ export const LearnScene: React.FC = () => {
           <div style={{ fontFamily: BRAND.body, fontWeight: 600, fontSize: 28, opacity: 0.75, marginTop: 8 }}>"How do I register as an exporter?"</div>
         </div>
       )}
-      <Chip at={w(13)} tone="dark" style={{ left: 100, top: 730 }} size={34}>Official sources only</Chip>
+      <Chip at={w(13)} tone="dark" style={{ left: 100, top: 730 }} size={34}>Gemini · official sources only</Chip>
       <Chip at={w(19)} tone="light" style={{ left: 100, top: 830 }} size={34}>Sri Lanka Customs</Chip>
       <Chip at={w(22)} tone="light" style={{ left: 480, top: 830 }} size={34}>Export Development Board</Chip>
       {/* Phone with the real answer */}
@@ -308,6 +308,7 @@ const ScamShot: React.FC<{ base: number; dur: number }> = ({ base, dur }) => {
         ⚠ HIGH RISK · SCAM
       </Slam>
       <ImpactRing at={flag} x={560} y={830} color={RED} size={600} />
+      <Chip at={flag + 10} tone="dark" style={{ left: 130, top: 930 }} size={30}>Flagged by Gemini</Chip>
       <PhoneShot screen="screens/sell-scam.png" width={420} style={{ left: 1300, top: 60, transform: `translateX(${(1 - springAt(f, flag + 6, { damping: 15, stiffness: 170 })) * 800}px)` }} />
       <Chip at={reply} tone="teal" style={{ left: 1140, top: 960 }} size={36}>✓ Safe reply drafted</Chip>
       <Flash at={flag} dur={6} color="#FF6A5E" peak={0.5} />
@@ -365,12 +366,12 @@ export const WhyAIScene: React.FC = () => {
 
 /* ───────────── d10 · Built with (integration hub) ───────────── */
 const NODES = [
-  { t: "Meta Model API", s: "vision · coach · scam check", w: 3 },
-  { t: "UN Comtrade", s: "real trade data", w: 7 },
-  { t: "Next.js PWA", s: "React 19 · Sinhala first", w: 11 },
-  { t: "Google Cloud Run", s: "serverless deploy", w: 14 },
-  { t: "Low-end phones", s: "light, fast, big buttons", w: 20 },
-  { t: "Works offline", s: "service worker + outbox", w: 25 },
+  { t: "Google Gemini", s: "vision · coach · scam check", w: 2 },
+  { t: "UN Comtrade", s: "real trade data", w: 6 },
+  { t: "Next.js PWA", s: "React 19 · Sinhala first", w: 10 },
+  { t: "Google Cloud Run", s: "serverless · Cloud Build", w: 13 },
+  { t: "Low-end phones", s: "light, fast, big buttons", w: 19 },
+  { t: "Works offline", s: "service worker + outbox", w: 24 },
 ];
 export const HubScene: React.FC = () => {
   const f = useCurrentFrame();

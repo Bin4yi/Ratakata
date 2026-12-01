@@ -19,7 +19,7 @@ Your craft deserves a global price. Ratakata gets it there. 🌏
 
 Sri Lanka is full of skilled makers, but most sell to middlemen for very little. Nobody tells them what the world wants to buy, or how to export it. Ratakata changes that.
 
-Ratakata (රටකට) is an AI export partner that fits in your pocket. It speaks Sinhala, Tamil and English, runs on a low-cost phone, and takes you from "what can I sell?" to a safe first sale abroad in four simple steps.
+Ratakata (රටකට) is an AI export partner, powered by Google Gemini, that fits in your pocket. It speaks Sinhala, Tamil and English, runs on a low-cost phone, and takes you from "what can I sell?" to a safe first sale abroad in four simple steps.
 
 ━━━━━━━━━━━━━━━━━━━━
 WHAT RATAKATA DOES FOR YOU
@@ -53,7 +53,7 @@ WHY IT WORKS
 ━━━━━━━━━━━━━━━━━━━━
 BUILT ON
 ━━━━━━━━━━━━━━━━━━━━
-Meta Model API · UN Comtrade · Next.js · Google Cloud Run
+Google Gemini API · Google Cloud Run · UN Comtrade · Next.js
 
 ⏱️ CHAPTERS
 0:00 Sri Lanka, island of makers
@@ -76,7 +76,7 @@ Ratakata. From your village, to the world. 🇱🇰
 
 ## Tags
 
-Ratakata, Sri Lanka, AI export, export from Sri Lanka, rural makers, handmade crafts, small business, women entrepreneurs, Sinhala app, Tamil app, scam detection, UN Comtrade, Meta AI, Next.js, Google Cloud Run, social impact, PWA, offline app
+Ratakata, Sri Lanka, AI export, export from Sri Lanka, rural makers, handmade crafts, small business, women entrepreneurs, Sinhala app, Tamil app, scam detection, UN Comtrade, Google Gemini, Gemini API, Google Cloud, Next.js, Google Cloud Run, social impact, PWA, offline app
 
 ## Settings
 

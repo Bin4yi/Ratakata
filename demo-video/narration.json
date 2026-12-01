@@ -1,6 +1,6 @@
 {
   "voiceStyle": "Energetic, upbeat and confident product-launch narrator presenting to hackathon judges. Punchy and warm, a big smile in the voice, about 165 words per minute, crisp emphasis on key words, very short pauses between sentences. Neutral English pronunciation.",
-  "pronunciation": "Ratakata = RAH-ta-ka-ta · Kalutara = KAH-loo-ta-ra · Sinhala = SIN-ha-la · Comtrade = COM-trade",
+  "pronunciation": "Ratakata = RAH-ta-ka-ta · Kalutara = KAH-loo-ta-ra · Sinhala = SIN-ha-la · Comtrade = COM-trade · Gemini = JEM-in-eye",
   "scenes": [
     {
       "id": "d01",
@@ -21,7 +21,7 @@
     {
       "id": "d04",
       "title": "1 · Find the right product",
-      "text": "Step one: find the right product. Kamala points her camera at what's around her. The AI spots her materials, checks five years of real UN trade data, and suggests three products the world is buying, with growth, top buyers and a fair price."
+      "text": "Step one: find the right product. Kamala points her camera at what's around her. Gemini spots her materials, checks five years of real UN trade data, and suggests three products the world is buying, with growth, top buyers and a fair price."
     },
     {
       "id": "d05",
@@ -51,7 +51,7 @@
     {
       "id": "d10",
       "title": "Built with",
-      "text": "Built on the Meta Model API, real UN Comtrade data and Next.js, running on Google Cloud Run. Light enough for low-end phones, and it even works offline."
+      "text": "Powered by Google Gemini, with real UN Comtrade data and Next.js, running on Google Cloud Run. Light enough for low-end phones, and it even works offline."
     },
     {
       "id": "d11",

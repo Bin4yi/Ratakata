@@ -16,20 +16,20 @@ Then run `npm run build` in `demo-video`.
 
 > Energetic, upbeat and confident product-launch narrator presenting to hackathon judges. Punchy and warm, a big smile in the voice, about 165 words per minute, crisp emphasis on key words, very short pauses between sentences. Neutral English pronunciation.
 
-**Pronunciation:** Ratakata = RAH-ta-ka-ta · Kalutara = KAH-loo-ta-ra · Maruthamunai = ma-ru-tha-MU-nai · Comtrade = COM-trade
+**Pronunciation:** Gemini = JEM-in-eye · Ratakata = RAH-ta-ka-ta · Kalutara = KAH-loo-ta-ra · Maruthamunai = ma-ru-tha-MU-nai · Comtrade = COM-trade
 
 | File | Line |
 |---|---|
 | d01 | Sri Lanka is full of makers. Cinnamon, coir, handloom, baskets, masks, from every corner of the island. |
 | d02 | But most of them sell to middlemen for very little. No one tells them what the world wants to buy, or how to export it. |
 | d03 | Meet Kamala from Kalutara. Old saris, coconut husks, a sewing machine. And now, Ratakata: her AI export partner, in Sinhala, Tamil or English. |
-| d04 | Step one: find the right product. Kamala points her camera at what's around her. The AI spots her materials, checks five years of real UN trade data, and suggests three products the world is buying, with growth, top buyers and a fair price. |
+| d04 | Step one: find the right product. Kamala points her camera at what's around her. Gemini spots her materials, checks five years of real UN trade data, and suggests three products the world is buying, with growth, top buyers and a fair price. |
 | d05 | Step two: learn to export. She asks in Sinhala. The coach answers only from official Sri Lankan sources, like Customs and the Export Development Board, and cites every answer. |
 | d06 | Step three: market it. Who buys, and when. An English listing with a translation beside it. And posters, made from her own photo. |
 | d07 | Nothing goes out without her. The AI prepares. Kamala approves. One tap. |
 | d08 | Step four: sell safely. A fair dollar price that counts her hours and fees. And when a fake buyer offers to overpay by cheque, Ratakata flags the scam, and drafts a safe reply. |
 | d09 | Why AI? Simple rules caught less than half of the scams in our tests. With AI, Ratakata caught every one, and the coach cited the right official source every time. |
-| d10 | Built on the Meta Model API, real UN Comtrade data and Next.js, running on Google Cloud Run. Light enough for low-end phones, and it even works offline. |
+| d10 | Powered by Google Gemini, with real UN Comtrade data and Next.js, running on Google Cloud Run. Light enough for low-end phones, and it even works offline. |
 | d11 | Sinhala. Tamil. English. For every maker. |
 | d12 | Ratakata. From your village, to the world. |
 

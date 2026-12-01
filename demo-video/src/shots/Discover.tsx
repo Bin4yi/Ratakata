@@ -59,7 +59,7 @@ const CameraScan: React.FC<{ dur: number }> = ({ dur }) => {
       {/* Status line */}
       <div style={{ position: "absolute", left: 130, bottom: 92, display: "flex", alignItems: "center", gap: 14, fontFamily: BRAND.body, fontWeight: 800, fontSize: 32, letterSpacing: "0.08em", color: found ? "#FFD36B" : "#FFFAF0" }}>
         <div style={{ width: 18, height: 18, borderRadius: 9, background: found ? "#FFD36B" : "#FF5A4E", opacity: found || f % 16 < 10 ? 1 : 0.3 }} />
-        {found ? "4 MATERIALS FOUND" : "AI SCANNING…"}
+        {found ? "4 MATERIALS FOUND" : "GEMINI VISION · SCANNING…"}
       </div>
       {/* Shutter */}
       <div style={{ position: "absolute", left: 960 - 60, bottom: 54, width: 120, height: 120, borderRadius: 60, border: "8px solid #FFFAF0", display: "grid", placeItems: "center" }}>
@@ -99,10 +99,10 @@ const Analysis: React.FC<{ dur: number; base: number }> = ({ dur, base }) => {
   const w = (i: number) => wordAt("d04", i) - base;
   const chartIn = ramp(f, 0, 14, EASE.snappy);
   const draw = ramp(f, 6, 40, EASE.smooth);
-  const growthAt = w(36);
-  const buyersAt = w(37);
-  const dealAt = w(28);
-  const priceAt = w(40);
+  const growthAt = w(35);
+  const buyersAt = w(36);
+  const dealAt = w(27);
+  const priceAt = w(39);
   const shake = shakeAll(f, [growthAt, dealAt + 10], 10);
   // Chart geometry
   const CX = 150, CY = 300, CW = 640, CH = 300, MAX = 15;
@@ -158,7 +158,7 @@ const Analysis: React.FC<{ dur: number; base: number }> = ({ dur, base }) => {
             );
           })}
         </div>
-        <div style={{ position: "absolute", left: 50, bottom: 22, fontFamily: BRAND.body, fontSize: 20, color: "rgba(30,26,23,0.5)" }}>Source: UN Comtrade · real data, 2020–2024</div>
+        <div style={{ position: "absolute", left: 50, bottom: 22, fontFamily: BRAND.body, fontSize: 20, color: "rgba(30,26,23,0.5)" }}>Source: UN Comtrade · real data, 2020–2024 · ideas by Gemini</div>
       </div>
       {/* Idea cards dealt in */}
       {IDEAS.map((idea, i) => {
