@@ -25,7 +25,7 @@ const Callout: React.FC<{ x: number; y: number; bg: string; fg?: string; childre
   </div>
 );
 
-export const Thumbnail: React.FC = () => {
+export const ThumbnailPitch: React.FC = () => {
   useFonts();
   const steps = ["Find", "Learn", "Market", "Sell"];
   return (
@@ -79,6 +79,74 @@ export const Thumbnail: React.FC = () => {
       <Callout x={985} y={300} bg={GREEN} r={-3}>▲ +49.5% demand</Callout>
       <Callout x={668} y={570} bg={TEAL} r={-4}>✓ Official sources</Callout>
       <Callout x={1010} y={610} bg={RED} r={4}>⚠ Scam flagged</Callout>
+    </AbsoluteFill>
+  );
+};
+
+/**
+ * Main YouTube thumbnail (1280×720): Kamala at her sewing machine, one bold promise, the four
+ * steps, the real app on a phone with Wali on top, and the Gemini badge.
+ */
+export const Thumbnail: React.FC = () => {
+  useFonts();
+  const steps = ["Find", "Learn", "Market", "Sell"];
+  return (
+    <AbsoluteFill style={{ backgroundColor: BRAND.maroon, overflow: "hidden" }}>
+      <Img src={staticFile("img/thumb-kamala.png")} style={{ position: "absolute", left: 400, top: -20, width: 1040, height: 760, objectFit: "cover", objectPosition: "30% 40%", filter: "saturate(1.12) contrast(1.06)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(90deg, #4E0F19 0%, #641723 40%, rgba(100,23,35,0.72) 52%, rgba(100,23,35,0) 64%)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(0deg, rgba(20,8,6,0.5) 0%, rgba(20,8,6,0) 32%)" }} />
+      {/* Warm glow behind the headline */}
+      <div style={{ position: "absolute", left: -120, top: 120, width: 760, height: 420, borderRadius: "50%", background: "radial-gradient(closest-side, rgba(227,162,26,0.22), rgba(227,162,26,0))" }} />
+
+      {/* Brand + Gemini badge */}
+      <div style={{ position: "absolute", left: 48, top: 36, display: "flex", alignItems: "center", gap: 14 }}>
+        <div style={{ width: 74, height: 74, borderRadius: 37, background: "#FFF6E6", display: "grid", placeItems: "center", boxShadow: "0 6px 18px rgba(0,0,0,0.35)" }}>
+          <Img src={staticFile("brand/logo-mark.png")} style={{ width: 62, height: 62 }} />
+        </div>
+        <div style={{ fontFamily: BRAND.font, fontWeight: 700, fontSize: 46, color: "#FFF6E6" }}>Ratakata</div>
+        <div style={{ marginLeft: 8, padding: "8px 16px", borderRadius: 999, background: "#FFFFFF", boxShadow: "0 6px 16px rgba(0,0,0,0.3)", fontFamily: BRAND.body, fontWeight: 800, fontSize: 21, color: "#1F1F1F", whiteSpace: "nowrap" }}>
+          <span style={{ color: "#4285F4" }}>✦</span> Powered by Google Gemini
+        </div>
+      </div>
+
+      {/* Headline */}
+      <div style={{ position: "absolute", left: 48, top: 150, whiteSpace: "nowrap" }}>
+        <div style={{ fontFamily: BRAND.font, fontWeight: 700, fontSize: 72, lineHeight: 1.0, color: "#FFF6E6", textShadow: "0 4px 20px rgba(0,0,0,0.45)" }}>From her village</div>
+        <div style={{ fontFamily: BRAND.font, fontWeight: 700, fontSize: 112, lineHeight: 1.06, color: "#F2B533", textShadow: "0 4px 24px rgba(0,0,0,0.45)" }}>to the world</div>
+      </div>
+
+      <div style={{ position: "absolute", left: 48, top: 392, padding: "13px 26px", borderRadius: 999, background: BRAND.amber, color: BRAND.ink, fontFamily: BRAND.body, fontWeight: 800, fontSize: 34, boxShadow: "0 8px 24px rgba(0,0,0,0.35)" }}>
+        Your AI export partner
+      </div>
+
+      {/* Four steps */}
+      <div style={{ position: "absolute", left: 48, top: 486, display: "flex", gap: 10 }}>
+        {steps.map((s, i) => (
+          <div key={s} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 16px 8px 8px", borderRadius: 999, background: "rgba(255,246,230,0.95)", boxShadow: "0 6px 16px rgba(0,0,0,0.3)", fontFamily: BRAND.body, fontWeight: 800, fontSize: 25, color: BRAND.ink }}>
+            <span style={{ width: 34, height: 34, borderRadius: 17, background: BRAND.maroon, color: "#FFF6E6", display: "grid", placeItems: "center", fontSize: 20 }}>{i + 1}</span>
+            {s}
+          </div>
+        ))}
+      </div>
+
+      <div style={{ position: "absolute", left: 52, top: 580, fontWeight: 700, fontSize: 34, color: "#FFF6E6", display: "flex", gap: 18, alignItems: "baseline", textShadow: "0 2px 10px rgba(0,0,0,0.4)" }}>
+        <span style={{ fontFamily: '"Noto Sans Sinhala"' }}>සිංහල</span>
+        <span style={{ opacity: 0.6 }}>·</span>
+        <span style={{ fontFamily: '"Noto Sans Tamil"' }}>தமிழ்</span>
+        <span style={{ opacity: 0.6 }}>·</span>
+        <span style={{ fontFamily: BRAND.body }}>English</span>
+      </div>
+
+      {/* Real app on a phone, Wali on top, one proof point */}
+      <div style={{ position: "absolute", left: 1020, top: 190, width: 236, height: 500, borderRadius: 38, padding: 7, background: "linear-gradient(145deg,#3a332c,#1b1714 40%,#4a4038 70%,#1b1714)", transform: "rotate(7deg)", boxShadow: "0 24px 50px rgba(0,0,0,0.55)" }}>
+        <div style={{ width: "100%", height: "100%", borderRadius: 32, overflow: "hidden", background: BRAND.paper }}>
+          <Img src={staticFile("screens/discover.png")} style={{ width: "100%", display: "block" }} />
+        </div>
+      </div>
+      <Img src={staticFile("wali/wave.png")} style={{ position: "absolute", left: 1105, top: 40, width: 165, height: 165, objectFit: "contain", transform: "rotate(9deg)", filter: "drop-shadow(0 10px 14px rgba(0,0,0,0.4))" }} />
+      <div style={{ position: "absolute", left: 905, top: 612, padding: "11px 20px", borderRadius: 999, background: "#2E7D32", color: "#FFF", border: "3px solid #FFF6E6", fontFamily: BRAND.body, fontWeight: 800, fontSize: 27, transform: "rotate(-4deg)", boxShadow: "0 10px 24px rgba(0,0,0,0.4)", whiteSpace: "nowrap" }}>
+        ▲ +49.5% demand
+      </div>
     </AbsoluteFill>
   );
 };

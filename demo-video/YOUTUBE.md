@@ -1,7 +1,7 @@
 # YouTube upload
 
 **Video:** `out/ratakata-demo.mp4` (2:39, 1920×1080)
-**Thumbnail:** render with `npx remotion still src/index.ts Thumbnail out/youtube-thumbnail.png` (1280×720).
+**Thumbnail:** `npx remotion still src/index.ts Thumbnail out/youtube-thumbnail.png` (1280×720, Kamala photo). Alternative: `ThumbnailPitch` (product-pitch layout).
 **Published:** https://youtu.be/UiGjLHCsY24
 
 ## Title

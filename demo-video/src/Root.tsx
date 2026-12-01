@@ -1,6 +1,6 @@
 import React from "react";
 import { Composition, Still } from "remotion";
-import { Thumbnail } from "./Thumbnail";
+import { Thumbnail, ThumbnailPitch } from "./Thumbnail";
 import { Main, type MainProps } from "./Main";
 import { FPS, TOTAL } from "./timeline";
 
@@ -16,5 +16,6 @@ export const RemotionRoot: React.FC = () => (
     defaultProps={{ bgm: true, subtitles: true } satisfies MainProps}
   />
   <Still id="Thumbnail" component={Thumbnail} width={1280} height={720} />
+  <Still id="ThumbnailPitch" component={ThumbnailPitch} width={1280} height={720} />
   </>
 );
