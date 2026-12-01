@@ -67,9 +67,14 @@ await shot("sell-price");
 await page.getByRole("button", { name: "Demo 1" }).click();
 await page.getByRole("button", { name: /පරීක්ෂා කර/ }).click();
 await page.getByText("ඉහළ අවදානම").waitFor({ timeout: 20000 });
-await page.getByText("ඉහළ අවදානම").scrollIntoViewIfNeeded();
-await page.evaluate(() => window.scrollBy(0, -120));
-await shot("sell-scam", { wait: 1500 });
+// The page scrolls the result in smoothly; let that finish, then pin the verdict near the top.
+await page.waitForTimeout(2000);
+await page.getByText("ඉහළ අවදානම").first().evaluate((el) => {
+  const y = el.getBoundingClientRect().top + window.scrollY - 140;
+  window.scrollTo({ top: y, behavior: "instant" });
+});
+await shot("sell-scam", { wait: 1200 });
+await shot("sell-scam-full", { full: true });
 
 // Posters rendered by the app from the product photo (square + story).
 for (const template of ["square", "story"]) {

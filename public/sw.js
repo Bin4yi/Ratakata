@@ -5,7 +5,7 @@
  * - GET /api/trends and /api/health: stale-while-revalidate.
  * - AI POST calls are never cached; the app falls back to on-device demo fixtures when offline.
  */
-const VERSION = "rk-v4";
+const VERSION = "rk-v5";
 const SHELL = `${VERSION}-shell`;
 const STATIC = `${VERSION}-static`;
 const DATA = `${VERSION}-data`;
