@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratakata · How Ratakata fits together</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #fffaf0; color: #1e1a17; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5a4d40; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; aspect-ratio: 960 / 384; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · Ratakata</p>
+    <h1>How Ratakata fits together</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 108 960 384" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="architecture-title architecture-desc">
+  <title id="architecture-title">How Ratakata fits together</title>
+  <desc id="architecture-desc">The maker's phone saves everything locally and syncs through an outbox to Next.js API routes on Google Cloud Run, which use plain code, data snapshots and a database, and reach Google Gemini through one AI router with Meta, OpenAI and demo fixtures as fallbacks.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a4d40"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a1f1f"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e5e63"/></marker>
+  </defs>
+  <rect x="0" y="108" width="960" height="384" fill="#fffaf0"/>
+
+  <rect x="32" y="132" width="200" height="276" rx="8" fill="rgba(30,26,23,0.02)" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <rect x="44" y="136" width="124" height="12" rx="2" fill="#fffaf0"/>
+  <text x="106" y="145" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">PHONE · OFFLINE FIRST</text>
+
+  <rect x="272" y="132" width="496" height="276" rx="8" fill="rgba(30,26,23,0.02)" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <rect x="284" y="136" width="152" height="12" rx="2" fill="#fffaf0"/>
+  <text x="360" y="145" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">GOOGLE CLOUD RUN · NEXT.JS</text>
+
+  <rect x="784" y="132" width="160" height="276" rx="8" fill="rgba(30,26,23,0.02)" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <rect x="796" y="136" width="60" height="12" rx="2" fill="#fffaf0"/>
+  <text x="826" y="145" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">AI MODELS</text>
+
+  <path d="M 132,228 V 320" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 208,196 H 296" fill="none" stroke="#0e5e63" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+  <path d="M 208,352 H 248 Q 256,352 256,344 V 228 Q 256,220 264,220 H 296" fill="none" stroke="#5a4d40" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <path d="M 448,208 H 560" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 336,240 V 336" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 372,240 V 284 Q 372,292 380,292 H 496 Q 504,292 504,300 V 336" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 408,240 V 260 Q 408,268 416,268 H 640 Q 648,268 648,276 V 336" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 712,196 H 808" fill="none" stroke="#7a1f1f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+  <path d="M 712,220 H 740 Q 748,220 748,228 V 344 Q 748,352 756,352 H 808" fill="none" stroke="#5a4d40" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+
+  <rect x="56" y="268" width="68" height="12" rx="2" fill="#fffaf0"/>
+  <text x="90" y="277" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">SAVE FIRST</text>
+
+  <rect x="172" y="292" width="72" height="12" rx="2" fill="#fffaf0"/>
+  <text x="208" y="301" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">OUTBOX SYNC</text>
+
+  <rect x="224" y="176" width="40" height="12" rx="2" fill="#fffaf0"/>
+  <text x="244" y="185" fill="#0e5e63" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">HTTPS</text>
+
+  <rect x="490" y="188" width="28" height="12" rx="2" fill="#fffaf0"/>
+  <text x="504" y="197" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ASK</text>
+
+  <rect x="734" y="176" width="52" height="12" rx="2" fill="#fffaf0"/>
+  <text x="760" y="185" fill="#7a1f1f" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">PRIMARY</text>
+
+  <rect x="756" y="278" width="68" height="12" rx="2" fill="#fffaf0"/>
+  <text x="790" y="287" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ON FAILURE</text>
+
+  <rect x="56" y="164" width="152" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="56" y="164" width="152" height="64" rx="6" fill="rgba(90,77,64,0.10)" stroke="#6b5a48" stroke-width="1"/>
+  <rect x="64" y="170" width="28" height="12" rx="2" fill="transparent" stroke="rgba(107,90,72,0.40)" stroke-width="0.8"/>
+  <text x="78" y="179" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">PWA</text>
+  <text x="132" y="200" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Maker's phone</text>
+  <text x="132" y="216" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Next.js PWA · si/ta/en</text>
+
+  <rect x="56" y="320" width="152" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="56" y="320" width="152" height="64" rx="6" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <rect x="64" y="326" width="40" height="12" rx="2" fill="transparent" stroke="rgba(90,77,64,0.50)" stroke-width="0.8"/>
+  <text x="84" y="335" fill="#5a4d40" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">STORE</text>
+  <text x="132" y="356" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">On-device store</text>
+  <text x="132" y="372" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">localStorage · outbox</text>
+
+  <rect x="296" y="176" width="152" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="296" y="176" width="152" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="304" y="182" width="28" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="318" y="191" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+  <text x="372" y="212" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">API routes</text>
+  <text x="372" y="228" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">/api/* · zod · services</text>
+
+  <rect x="560" y="176" width="152" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="560" y="176" width="152" height="64" rx="6" fill="rgba(122,31,31,0.07)" stroke="#7a1f1f" stroke-width="1"/>
+  <rect x="568" y="182" width="24" height="12" rx="2" fill="transparent" stroke="rgba(122,31,31,0.50)" stroke-width="0.8"/>
+  <text x="580" y="191" fill="#7a1f1f" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">AI</text>
+  <text x="636" y="212" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AI router</text>
+  <text x="636" y="228" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">timeout · retry · zod</text>
+
+  <rect x="296" y="336" width="128" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="296" y="336" width="128" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="304" y="342" width="36" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="322" y="351" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CODE</text>
+  <text x="360" y="372" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Plain code</text>
+  <text x="360" y="388" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">price · scam rules</text>
+
+  <rect x="440" y="336" width="128" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="440" y="336" width="128" height="64" rx="6" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <rect x="448" y="342" width="36" height="12" rx="2" fill="transparent" stroke="rgba(90,77,64,0.50)" stroke-width="0.8"/>
+  <text x="466" y="351" fill="#5a4d40" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DATA</text>
+  <text x="504" y="372" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Data snapshots</text>
+  <text x="504" y="388" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Comtrade · RAG index</text>
+
+  <rect x="584" y="336" width="128" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="584" y="336" width="128" height="64" rx="6" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <rect x="592" y="342" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,77,64,0.50)" stroke-width="0.8"/>
+  <text x="604" y="351" fill="#5a4d40" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+  <text x="648" y="372" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Database</text>
+  <text x="648" y="388" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Prisma · SQLite/PG</text>
+
+  <rect x="808" y="164" width="128" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="808" y="164" width="128" height="64" rx="6" fill="rgba(14,94,99,0.07)" stroke="#0e5e63" stroke-width="1"/>
+  <rect x="816" y="170" width="28" height="12" rx="2" fill="transparent" stroke="rgba(14,94,99,0.50)" stroke-width="0.8"/>
+  <text x="830" y="179" fill="#0e5e63" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+  <text x="872" y="200" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Google Gemini</text>
+  <text x="872" y="216" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">3.8 flash · embed</text>
+
+  <rect x="808" y="320" width="128" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="808" y="320" width="128" height="64" rx="6" fill="rgba(30,26,23,0.03)" stroke="rgba(30,26,23,0.30)" stroke-width="1"/>
+  <rect x="816" y="326" width="28" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.22)" stroke-width="0.8"/>
+  <text x="830" y="335" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+  <text x="872" y="356" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Fallbacks</text>
+  <text x="872" y="372" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Meta · OpenAI · demo</text>
+<line x1="32" y1="428" x2="928" y2="428" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <text x="40" y="446" fill="#5a4d40" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+  <rect x="40" y="456" width="14" height="10" rx="2" fill="rgba(90,77,64,0.10)" stroke="#6b5a48" stroke-width="1"/>
+  <text x="60" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Maker's device</text>
+  <rect x="163.60000000000002" y="456" width="14" height="10" rx="2" fill="rgba(122,31,31,0.07)" stroke="#7a1f1f" stroke-width="1"/>
+  <text x="183.60000000000002" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Only door to a model</text>
+  <rect x="319.6" y="456" width="14" height="10" rx="2" fill="rgba(14,94,99,0.07)" stroke="#0e5e63" stroke-width="1"/>
+  <text x="339.6" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Google service</text>
+  <rect x="443.20000000000005" y="456" width="14" height="10" rx="2" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <text x="463.20000000000005" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Stored data</text>
+  <rect x="550.6" y="456" width="14" height="10" rx="2" fill="rgba(30,26,23,0.03)" stroke="rgba(30,26,23,0.30)" stroke-width="1"/>
+  <text x="570.6" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Other providers</text>
+  <line x1="679.6" y1="461" x2="703.6" y2="461" stroke="#7a1f1f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <text x="711.6" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Primary path</text>
+  <line x1="804.4000000000001" y1="461" x2="828.4000000000001" y2="461" stroke="#5a4d40" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#arrow)"/>
+  <text x="836.4000000000001" y="464" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Async / fallback</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

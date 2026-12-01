@@ -118,3 +118,6 @@ The app now runs on the Google Gemini API first: `lib/ai/gemini.ts` calls `model
 - **RAG:** `npm run knowledge:build` embeds passages with `gemini-embedding-001` (768 dims, document/query task types). The index records the model, and queries are only embedded with that same model.
 - **Evaluation:** the scam and coach numbers in docs/EVALUATION.md were measured with the Meta model. Re-run them once a Gemini key is set; the Gemini judge uses the backup model.
 - **Tests:** unit tests mock every Gemini call. No live call was made in this change because no Gemini key was available.
+
+## Architecture diagrams (2026-12-01)
+The README shows three diagrams in the diagram-design style (https://github.com/cathrynlavery/diagram-design, MIT): the system architecture, the AI router fallback flowchart, and the export coach RAG. They use the app's own palette (ola paper, maroon focal, peacock for Google services). `scripts/diagrams/build.mjs` writes the HTML/SVG sources to docs/diagrams/, and `scripts/diagrams/export.mjs` renders the PNGs that the README embeds, because GitHub cannot render the HTML. Both of the skill's checks (self_check, verify_geometry) pass. docs/ARCHITECTURE.md was updated to the Gemini-first provider order.

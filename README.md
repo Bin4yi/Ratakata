@@ -50,6 +50,22 @@ Every mood, still and animated: `/en/settings/wali` in the app. Transparent anim
 
 Works on low-end Android phones: mobile first (360 px), installable PWA, offline app shell, Data Saver, photos compressed on the phone, Sinhala default.
 
+## Architecture
+
+The phone saves everything first and syncs through an outbox. The server runs on Google Cloud Run, and every model call goes through one AI router: Google Gemini first, other providers only on failure.
+
+![Ratakata architecture: phone, Cloud Run API, AI router, Google Gemini](docs/diagrams/architecture.png)
+
+The router only returns JSON that passes a zod schema. If a provider fails, it tries the next one, and demo fixtures are the last fallback, so the app always has an answer.
+
+![AI router flowchart: next provider, call, validate, fix-your-JSON turn, demo fixtures](docs/diagrams/ai-router.png)
+
+The Learn coach answers only from official Sri Lankan sources, which are indexed once in English, Sinhala and Tamil. The committed index is keyword-only. Run `npm run knowledge:build` with a `GEMINI_API_KEY` to add Gemini vectors; keyword search remains the backup.
+
+![Export coach RAG: knowledge files to a trilingual index, question to retrieved passages to a grounded Gemini answer](docs/diagrams/rag-coach.png)
+
+The diagrams are drawn in the [diagram-design](https://github.com/cathrynlavery/diagram-design) style; their sources are in [docs/diagrams/](docs/diagrams/). Rebuild them with `node scripts/diagrams/build.mjs` and `node scripts/diagrams/export.mjs`. Layer-by-layer details: [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
 ## Quick start (Windows PowerShell)
 
 ```powershell

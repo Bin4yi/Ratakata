@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratakata · Every AI answer goes through one router</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #fffaf0; color: #1e1a17; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 920px; width: 100%; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5a4d40; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 840px; aspect-ratio: 840 / 900; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Flowchart · lib/ai/router.ts</p>
+    <h1>Every AI answer goes through one router</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 0 840 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ai-router-title ai-router-desc">
+  <title id="ai-router-title">Every AI answer goes through one router</title>
+  <desc id="ai-router-desc">Each AI task tries providers in order, with a timeout, one retry and one fix-your-JSON turn; only zod-validated JSON is returned, and demo fixtures are the last fallback.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a4d40"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a1f1f"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e5e63"/></marker>
+  </defs>
+  <rect x="0" y="0" width="840" height="900" fill="#fffaf0"/>
+
+  <path d="M 300,88 V 128" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 300,192 V 232" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 300,296 V 336" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 388,384 H 560" fill="none" stroke="#7a1f1f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+  <path d="M 300,432 V 472" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 300,536 V 576" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 388,624 H 616 Q 624,624 624,616 V 408" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 300,672 V 692" fill="none" stroke="#5a4d40" stroke-width="1.2"/>
+
+  <path d="M 300,700 V 720" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 200,264 H 160 Q 152,264 152,272 V 688 Q 152,696 160,696 H 296" fill="none" stroke="#5a4d40" stroke-width="1.2"/>
+
+  <path d="M 212,768 H 108 Q 100,768 100,760 V 168 Q 100,160 108,160 H 200" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 388,768 H 616" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 696,744 V 408" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+<circle cx="300" cy="696" r="4" fill="#1e1a17"/>
+
+  <rect x="460" y="364" width="28" height="12" rx="2" fill="#fffaf0"/>
+  <text x="474" y="373" fill="#7a1f1f" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+
+  <rect x="306" y="446" width="24" height="12" rx="2" fill="#fffaf0"/>
+  <text x="318" y="455" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+
+  <rect x="486" y="604" width="28" height="12" rx="2" fill="#fffaf0"/>
+  <text x="500" y="613" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES</text>
+
+  <rect x="306" y="676" width="24" height="12" rx="2" fill="#fffaf0"/>
+  <text x="318" y="685" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+
+  <rect x="160" y="436" width="40" height="12" rx="2" fill="#fffaf0"/>
+  <text x="180" y="445" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">ERROR</text>
+
+  <rect x="24" y="456" width="68" height="12" rx="2" fill="#fffaf0"/>
+  <text x="58" y="465" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">YES · NEXT</text>
+
+  <rect x="488" y="748" width="24" height="12" rx="2" fill="#fffaf0"/>
+  <text x="500" y="757" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">NO</text>
+
+  <rect x="220" y="40" width="160" height="48" rx="20" fill="#fffaf0"/>
+  <rect x="220" y="40" width="160" height="48" rx="20" fill="rgba(90,77,64,0.10)" stroke="#6b5a48" stroke-width="1"/>
+  
+  <text x="300" y="68" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">AI task</text>
+  
+
+  <rect x="200" y="128" width="200" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="200" y="128" width="200" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="208" y="134" width="40" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="228" y="143" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">ORDER</text>
+  <text x="300" y="164" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Next provider</text>
+  <text x="300" y="180" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Gemini → Meta → OpenAI</text>
+
+  <rect x="200" y="232" width="200" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="200" y="232" width="200" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="208" y="238" width="36" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="226" y="247" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">CALL</text>
+  <text x="300" y="268" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Call the model</text>
+  <text x="300" y="284" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">30 s timeout · 1 retry</text>
+
+  <polygon points="300,336 388,384 300,432 212,384" fill="#fffaf0"/>
+  <polygon points="300,336 388,384 300,432 212,384" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <text x="300" y="384" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Valid JSON?</text>
+  <text x="300" y="399" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">zod schema</text>
+
+  <rect x="560" y="360" width="200" height="48" rx="20" fill="#fffaf0"/>
+  <rect x="560" y="360" width="200" height="48" rx="20" fill="rgba(122,31,31,0.07)" stroke="#7a1f1f" stroke-width="1"/>
+  
+  <text x="660" y="388" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Result + log</text>
+  
+
+  <rect x="200" y="472" width="200" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="200" y="472" width="200" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="208" y="478" width="44" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="230" y="487" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">REPAIR</text>
+  <text x="300" y="508" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">“Fix your JSON”</text>
+  <text x="300" y="524" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">same model, once</text>
+
+  <polygon points="300,576 388,624 300,672 212,624" fill="#fffaf0"/>
+  <polygon points="300,576 388,624 300,672 212,624" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <text x="300" y="628" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Valid now?</text>
+  
+
+  <polygon points="300,720 388,768 300,816 212,768" fill="#fffaf0"/>
+  <polygon points="300,720 388,768 300,816 212,768" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <text x="300" y="772" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Providers left?</text>
+  
+
+  <rect x="616" y="744" width="160" height="48" rx="6" fill="#fffaf0"/>
+  <rect x="616" y="744" width="160" height="48" rx="6" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  
+  <text x="696" y="772" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Demo fixtures</text>
+  
+<line x1="32" y1="840" x2="808" y2="840" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <text x="40" y="858" fill="#5a4d40" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+  <rect x="40" y="868" width="14" height="10" rx="5" fill="rgba(90,77,64,0.10)" stroke="#6b5a48" stroke-width="1"/>
+  <text x="60" y="876" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Start</text>
+  <rect x="115" y="868" width="14" height="10" rx="5" fill="rgba(122,31,31,0.07)" stroke="#7a1f1f" stroke-width="1"/>
+  <text x="135" y="876" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Validated result (provider + latency logged)</text>
+  <rect x="400.6" y="868" width="14" height="10" rx="2" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <text x="420.6" y="876" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Always-valid fallback</text>
+  <line x1="562" y1="873" x2="586" y2="873" stroke="#7a1f1f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+  <text x="594" y="876" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Happy path</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

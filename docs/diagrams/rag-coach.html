@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ratakata · How the export coach answers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Geist', system-ui, sans-serif; background: #fffaf0; color: #1e1a17; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 3rem 2rem; }
+    .frame { max-width: 1040px; width: 100%; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, monospace; font-size: 0.66rem; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #5a4d40; margin-bottom: 0.5rem; }
+    h1 { font-family: 'Instrument Serif', serif; font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem); font-weight: 400; letter-spacing: -0.02em; line-height: 1.15; margin-bottom: 1.5rem; }
+    .diagram-container { width: 100%; overflow-x: auto; }
+    svg { width: 100%; min-width: 960px; aspect-ratio: 960 / 388; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Data flow · Learn step</p>
+    <h1>How the export coach answers</h1>
+    <div class="diagram-container">
+    <svg viewBox="0 48 960 388" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="rag-coach-title rag-coach-desc">
+  <title id="rag-coach-title">How the export coach answers</title>
+  <desc id="rag-coach-desc">Official Customs, EDB and CBSL pages are chunked, translated and embedded once into a trilingual index; each question retrieves the closest passages and Gemini answers only from them, citing sources, or says to ask the EDB.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#5a4d40"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#7a1f1f"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#0e5e63"/></marker>
+  </defs>
+  <rect x="0" y="48" width="960" height="388" fill="#fffaf0"/>
+
+  <rect x="24" y="72" width="912" height="120" rx="8" fill="rgba(30,26,23,0.02)" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <rect x="36" y="76" width="204" height="12" rx="2" fill="#fffaf0"/>
+  <text x="138" y="85" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">BUILD TIME · NPM RUN KNOWLEDGE:BUILD</text>
+
+  <rect x="24" y="232" width="912" height="120" rx="8" fill="rgba(30,26,23,0.02)" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <rect x="36" y="236" width="172" height="12" rx="2" fill="#fffaf0"/>
+  <text x="122" y="245" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.14em">EVERY QUESTION · /API/AI/COACH</text>
+
+  <path d="M 224,136 H 272" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 456,136 H 504" fill="none" stroke="#0e5e63" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+  <path d="M 688,136 H 736" fill="none" stroke="#0e5e63" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+  <path d="M 828,168 V 208 Q 828,216 820,216 H 372 Q 364,216 364,224 V 264" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 224,296 H 272" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <path d="M 456,296 H 504" fill="none" stroke="#7a1f1f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+
+  <path d="M 688,296 H 736" fill="none" stroke="#5a4d40" stroke-width="1.2" marker-end="url(#arrow)"/>
+
+  <rect x="562" y="198" width="68" height="12" rx="2" fill="#fffaf0"/>
+  <text x="596" y="207" fill="#6b5a48" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.06em">READ INDEX</text>
+
+  <rect x="40" y="104" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="40" y="104" width="184" height="64" rx="6" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <rect x="48" y="110" width="24" height="12" rx="2" fill="transparent" stroke="rgba(90,77,64,0.50)" stroke-width="0.8"/>
+  <text x="60" y="119" fill="#5a4d40" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">MD</text>
+  <text x="132" y="140" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Knowledge files</text>
+  <text x="132" y="156" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">14 .md · Customs · EDB · CBSL</text>
+
+  <rect x="272" y="104" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="272" y="104" width="184" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="280" y="110" width="40" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="300" y="119" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">BUILD</text>
+  <text x="364" y="140" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Chunk + translate</text>
+  <text x="364" y="156" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">by section · si + ta once</text>
+
+  <rect x="504" y="104" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="504" y="104" width="184" height="64" rx="6" fill="rgba(14,94,99,0.07)" stroke="#0e5e63" stroke-width="1"/>
+  <rect x="512" y="110" width="28" height="12" rx="2" fill="transparent" stroke="rgba(14,94,99,0.50)" stroke-width="0.8"/>
+  <text x="526" y="119" fill="#0e5e63" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+  <text x="596" y="140" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Gemini embeddings</text>
+  <text x="596" y="156" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">gemini-embedding-001</text>
+
+  <rect x="736" y="104" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="736" y="104" width="184" height="64" rx="6" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <rect x="744" y="110" width="40" height="12" rx="2" fill="transparent" stroke="rgba(90,77,64,0.50)" stroke-width="0.8"/>
+  <text x="764" y="119" fill="#5a4d40" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">INDEX</text>
+  <text x="828" y="140" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Knowledge index</text>
+  <text x="828" y="156" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">en/si/ta vectors · JSON</text>
+
+  <rect x="40" y="264" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="40" y="264" width="184" height="64" rx="6" fill="rgba(90,77,64,0.10)" stroke="#6b5a48" stroke-width="1"/>
+  <rect x="48" y="270" width="36" height="12" rx="2" fill="transparent" stroke="rgba(107,90,72,0.40)" stroke-width="0.8"/>
+  <text x="66" y="279" fill="#6b5a48" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+  <text x="132" y="300" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Maker's question</text>
+  <text x="132" y="316" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">Sinhala · Tamil · English</text>
+
+  <rect x="272" y="264" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="272" y="264" width="184" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="280" y="270" width="28" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="294" y="279" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">RAG</text>
+  <text x="364" y="300" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Retrieve passages</text>
+  <text x="364" y="316" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">top-5 cosine · keyword backup</text>
+
+  <rect x="504" y="264" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="504" y="264" width="184" height="64" rx="6" fill="rgba(122,31,31,0.07)" stroke="#7a1f1f" stroke-width="1"/>
+  <rect x="512" y="270" width="28" height="12" rx="2" fill="transparent" stroke="rgba(122,31,31,0.50)" stroke-width="0.8"/>
+  <text x="526" y="279" fill="#7a1f1f" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+  <text x="596" y="300" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Gemini answers</text>
+  <text x="596" y="316" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">only from those passages</text>
+
+  <rect x="736" y="264" width="184" height="64" rx="6" fill="#fffaf0"/>
+  <rect x="736" y="264" width="184" height="64" rx="6" fill="#ffffff" stroke="#1e1a17" stroke-width="1"/>
+  <rect x="744" y="270" width="28" height="12" rx="2" fill="transparent" stroke="rgba(30,26,23,0.40)" stroke-width="0.8"/>
+  <text x="758" y="279" fill="#1e1a17" font-size="7" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle" letter-spacing="0.08em">OUT</text>
+  <text x="828" y="300" fill="#1e1a17" font-size="12" font-weight="600" font-family="'Geist', system-ui, sans-serif" text-anchor="middle">Answer + sources</text>
+  <text x="828" y="316" fill="#5a4d40" font-size="9" font-family="'Geist Mono', ui-monospace, monospace" text-anchor="middle">or “please ask the EDB”</text>
+<line x1="32" y1="372" x2="928" y2="372" stroke="rgba(30,26,23,0.10)" stroke-width="0.8"/>
+  <text x="40" y="390" fill="#5a4d40" font-size="8" font-family="'Geist Mono', ui-monospace, monospace" letter-spacing="0.18em">LEGEND</text>
+  <rect x="40" y="400" width="14" height="10" rx="2" fill="rgba(122,31,31,0.07)" stroke="#7a1f1f" stroke-width="1"/>
+  <text x="60" y="408" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Grounded answer, cites passage ids</text>
+  <rect x="271.6" y="400" width="14" height="10" rx="2" fill="rgba(14,94,99,0.07)" stroke="#0e5e63" stroke-width="1"/>
+  <text x="291.6" y="408" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Google Gemini API</text>
+  <rect x="411.40000000000003" y="400" width="14" height="10" rx="2" fill="rgba(30,26,23,0.05)" stroke="#5a4d40" stroke-width="1"/>
+  <text x="431.40000000000003" y="408" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Files in the repo / image</text>
+  <line x1="594.4000000000001" y1="405" x2="618.4000000000001" y2="405" stroke="#0e5e63" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+  <text x="626.4000000000001" y="408" fill="#5a4d40" font-size="9" font-family="'Geist', system-ui, sans-serif">Gemini call</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

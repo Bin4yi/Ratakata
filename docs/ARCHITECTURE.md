@@ -2,6 +2,10 @@
 
 Ratakata has five layers. The phone does as much as possible on its own (offline first); the server adds AI, trade data and sync.
 
+![Ratakata architecture](diagrams/architecture.png)
+
+The AI router and the export coach RAG are drawn in [diagrams/ai-router.png](diagrams/ai-router.png) and [diagrams/rag-coach.png](diagrams/rag-coach.png). The full layer map:
+
 ```mermaid
 flowchart TB
   subgraph UI["1 · UI layer (phone, PWA)"]
@@ -18,11 +22,12 @@ flowchart TB
   end
   subgraph AI["3 · AI / model layer"]
     router["Router: order, timeout, retry, JSON repair, logging"]
-    meta["Meta Model API<br/>muse-spark-1.3 (primary)"]
-    metab["Meta muse-spark-1.2<br/>(backup)"]
+    gem["Google Gemini<br/>gemini-3.8-flash (primary)"]
+    gemb["Gemini 3.5 flash<br/>(backup)"]
+    meta["Meta Model API<br/>muse-spark-1.3 / 1.2"]
     oai["OpenAI gpt-5-nano<br/>(fallback)"]
     demo["Demo fixtures<br/>(always last)"]
-    emb["OpenAI embeddings<br/>(knowledge index, build time + query)"]
+    emb["Gemini embeddings<br/>gemini-embedding-001 (index + query)"]
   end
   subgraph DATA["4 · Data layer"]
     comtrade["UN Comtrade snapshot<br/>data/trends-snapshot.json"]
@@ -42,9 +47,10 @@ flowchart TB
   api --> zod --> svc
   svc --> plain
   svc --> router
-  router --> meta
-  router -- "on failure" --> metab
-  metab -- "on failure" --> oai
+  router --> gem
+  gem -- "on failure" --> gemb
+  gemb -- "on failure" --> meta
+  meta -- "on failure" --> oai
   router -- "on failure / Demo Mode" --> demo
   svc --> comtrade & hs & kb
   kb --> emb
@@ -68,7 +74,7 @@ Route handlers are thin: validate with zod (`lib/ai/schemas.ts`), call a service
 
 `lib/ai/router.ts` is the only door to a model.
 
-1. Provider order from `AI_PROVIDER_ORDER` (default `meta,meta-backup,openai`: Meta `muse-spark-1.3`, then Meta `muse-spark-1.2`, then OpenAI); Demo fixtures are always appended last. No keys or `DEMO_MODE=true` → Demo only.
+1. Provider order from `AI_PROVIDER_ORDER` (default `gemini,gemini-backup,meta,meta-backup,openai`: Gemini `gemini-3.8-flash`, then `gemini-3.5-flash`, then Meta `muse-spark-1.3` / `1.2`, then OpenAI); providers without a key are skipped and Demo fixtures are always appended last. No keys or `DEMO_MODE=true` → Demo only.
 2. Per call: 30 s timeout, one retry on HTTP 429/5xx, then the next provider.
 3. Every task asks for **JSON**; the reply is parsed and validated with zod. If it fails, the same model gets one "fix your JSON" turn, then the next provider is tried.
 4. Each call is logged (memory + `AiCallLog` table) for `/api/health` and the evaluation.
