@@ -108,3 +108,6 @@ Plan (written before the follow-up work started; the first prompt and the follow
 
 ## Logo: Sri Lanka island mark (2026-12-01)
 The header wordmark is replaced by a logo generated with the Meta image model (muse-image-1.0): the island of Sri Lanka with a saffron craft stitch ending in a needle eye. Chosen from three candidates (scripts/gen-logo.mjs). scripts/make-logo-assets.py cuts it out to a transparent PNG and builds the app icons; the app name stays in the header for screen readers. Service worker cache bumped to rk-v5.
+
+## Demo video (2026-12-01)
+Remotion project in demo-video/, cut to about 1:50 to keep judges engaged. Real app screens are captured from the live container. Gemini voice, music and Veo clips are the hand-over assets. Motion techniques are adapted from video-shotcraft (Apache-2.0), and SFX are limited to the Mixkit files with a recorded licence. Media assets (clips, voice, music, images, screens, fonts, SFX) are kept out of git; demo-video/README.md lists how to get or rebuild each one. Published at https://youtu.be/UiGjLHCsY24.

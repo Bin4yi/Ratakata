@@ -4,6 +4,12 @@
 
 *The AI prepares, the human approves.* Nothing is published, sent or saved as final without one tap from the maker.
 
+## ▶ Demo video
+
+[![Watch the Ratakata demo on YouTube](https://img.youtube.com/vi/UiGjLHCsY24/maxresdefault.jpg)](https://youtu.be/UiGjLHCsY24)
+
+**[Watch the 2-minute demo on YouTube →](https://youtu.be/UiGjLHCsY24)** The video's source (Remotion) is in [demo-video/](demo-video/README.md).
+
 <p>
   <img src="docs/screenshots/home.png" width="180" alt="Home in Sinhala">
   <img src="docs/screenshots/discover.png" width="180" alt="Discover: 3 product ideas">

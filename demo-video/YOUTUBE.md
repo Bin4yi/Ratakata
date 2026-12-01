@@ -1,0 +1,85 @@
+# YouTube upload
+
+**Video:** `out/ratakata-demo.mp4` (1:49, 1920×1080)
+**Thumbnail:** render with `npx remotion still src/index.ts Thumbnail out/youtube-thumbnail.png` (1280×720).
+**Published:** https://youtu.be/UiGjLHCsY24
+
+## Title
+
+Ratakata: The AI Export Partner Helping Sri Lankan Makers Sell to the World
+
+Other options:
+- From a Sri Lankan Village to the World: Meet Ratakata, Your AI Export Partner
+- How AI Helps Rural Sri Lankan Makers Export Their Crafts | Ratakata
+
+## Description
+
+```
+Your craft deserves a global price. Ratakata gets it there. 🌏
+
+Sri Lanka is full of skilled makers, but most sell to middlemen for very little. Nobody tells them what the world wants to buy, or how to export it. Ratakata changes that.
+
+Ratakata (රටකට) is an AI export partner that fits in your pocket. It speaks Sinhala, Tamil and English, runs on a low-cost phone, and takes you from "what can I sell?" to a safe first sale abroad in four simple steps.
+
+━━━━━━━━━━━━━━━━━━━━
+WHAT RATAKATA DOES FOR YOU
+━━━━━━━━━━━━━━━━━━━━
+
+🔍 FIND what sells
+Point your camera at what you already have. Ratakata spots your materials and suggests three products buyers abroad are paying for, backed by five years of real UN Comtrade trade data: demand growth, top buying countries and a fair price range.
+
+📚 LEARN to export, in your language
+Ask anything about exporting. The coach answers only from official Sri Lankan sources, like Sri Lanka Customs and the Export Development Board, and shows you exactly where each answer comes from. No guesswork.
+
+📣 MARKET like a pro
+Know who buys and when to sell. Get a polished English product listing with your own language beside it, plus posters and short videos made from your own product photo.
+
+🛡️ SELL safely and fairly
+Get a fair dollar price that counts your time, materials and fees, using today's exchange rate. Paste any buyer message and Ratakata flags scams, like fake overpayments by cheque, then drafts a safe reply for you.
+
+✅ YOU stay in control
+The AI prepares. You approve. Nothing is sent or published without your tap.
+
+━━━━━━━━━━━━━━━━━━━━
+WHY IT WORKS
+━━━━━━━━━━━━━━━━━━━━
+
+✔ Caught 100% of the scam messages in our tests, where simple rules caught less than half
+✔ Cited the right official source on every export question we tested
+✔ Real trade data, not guesses
+✔ Works on low-end phones, and even offline
+✔ Sinhala, Tamil and English from the first screen
+
+━━━━━━━━━━━━━━━━━━━━
+BUILT ON
+━━━━━━━━━━━━━━━━━━━━
+Meta Model API · UN Comtrade · Next.js · Google Cloud Run
+
+⏱️ CHAPTERS
+0:00 Sri Lanka, island of makers
+0:09 The problem
+0:16 Meet Kamala
+0:27 Step 1: Find the right product
+0:43 Step 2: Learn to export
+0:53 Step 3: Market it & approve
+1:08 Step 4: Sell safely
+1:19 Why AI?
+1:30 How it's built, and for every maker
+
+Ratakata. From your village, to the world. 🇱🇰
+
+👉 Explore the project: https://github.com/Bin4yi/Ratakata
+👍 Like and share this with a maker who deserves a bigger market.
+
+#Ratakata #SriLanka #AI #Export #Handmade #SmallBusiness #SocialImpact
+```
+
+## Tags
+
+Ratakata, Sri Lanka, AI export, export from Sri Lanka, rural makers, handmade crafts, small business, women entrepreneurs, Sinhala app, Tamil app, scam detection, UN Comtrade, Meta AI, Next.js, Google Cloud Run, social impact, PWA, offline app
+
+## Settings
+
+- Category: Science & Technology (or Nonprofits & Activism)
+- Language: English. Upload the burned-in captions as-is; YouTube auto-captions will also work.
+- Altered or synthetic content: the video uses generated footage and a generated voice, so YouTube's upload form asks you to tick "Yes" under *Altered content*.

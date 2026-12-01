@@ -1,0 +1,17 @@
+node_modules/
+out/
+_gen/
+# Raw hand-over files.
+ratakata_demo_assets/
+voice/incoming/
+music/incoming/
+# Media assets are not kept in git (see README.md → "Assets").
+public/clips/
+public/voice/*.mp3
+public/music/
+public/img/
+public/screens/
+public/sfx/*.mp3
+public/fonts/
+public/brand/*.png
+youtube-thumbnail.jpg

@@ -1,0 +1,67 @@
+{
+  "voiceStyle": "Energetic, upbeat and confident product-launch narrator presenting to hackathon judges. Punchy and warm, a big smile in the voice, about 165 words per minute, crisp emphasis on key words, very short pauses between sentences. Neutral English pronunciation.",
+  "pronunciation": "Ratakata = RAH-ta-ka-ta · Kalutara = KAH-loo-ta-ra · Sinhala = SIN-ha-la · Comtrade = COM-trade",
+  "scenes": [
+    {
+      "id": "d01",
+      "title": "Sri Lanka map",
+      "text": "Sri Lanka is full of makers. Cinnamon, coir, handloom, baskets, masks, from every corner of the island.",
+      "minSeconds": 5
+    },
+    {
+      "id": "d02",
+      "title": "The problem",
+      "text": "But most of them sell to middlemen for very little. No one tells them what the world wants to buy, or how to export it."
+    },
+    {
+      "id": "d03",
+      "title": "Meet Kamala",
+      "text": "Meet Kamala from Kalutara. Old saris, coconut husks, a sewing machine. And now, Ratakata: her AI export partner, in Sinhala, Tamil or English."
+    },
+    {
+      "id": "d04",
+      "title": "1 · Find the right product",
+      "text": "Step one: find the right product. Kamala points her camera at what's around her. The AI spots her materials, checks five years of real UN trade data, and suggests three products the world is buying, with growth, top buyers and a fair price."
+    },
+    {
+      "id": "d05",
+      "title": "2 · Learn to export",
+      "text": "Step two: learn to export. She asks in Sinhala. The coach answers only from official Sri Lankan sources, like Customs and the Export Development Board, and cites every answer."
+    },
+    {
+      "id": "d06",
+      "title": "3 · Market it",
+      "text": "Step three: market it. Who buys, and when. An English listing with a translation beside it. And posters, made from her own photo."
+    },
+    {
+      "id": "d07",
+      "title": "Human in control",
+      "text": "Nothing goes out without her. The AI prepares. Kamala approves. One tap."
+    },
+    {
+      "id": "d08",
+      "title": "4 · Sell safely",
+      "text": "Step four: sell safely. A fair dollar price that counts her hours and fees. And when a fake buyer offers to overpay by cheque, Ratakata flags the scam, and drafts a safe reply."
+    },
+    {
+      "id": "d09",
+      "title": "Why AI",
+      "text": "Why AI? Simple rules caught less than half of the scams in our tests. With AI, Ratakata caught every one, and the coach cited the right official source every time."
+    },
+    {
+      "id": "d10",
+      "title": "Built with",
+      "text": "Built on the Meta Model API, real UN Comtrade data and Next.js, running on Google Cloud Run. Light enough for low-end phones, and it even works offline."
+    },
+    {
+      "id": "d11",
+      "title": "For every maker",
+      "text": "Sinhala. Tamil. English. For every maker."
+    },
+    {
+      "id": "d12",
+      "title": "Ratakata",
+      "text": "Ratakata. From your village, to the world."
+    }
+  ]
+}
